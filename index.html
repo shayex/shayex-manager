@@ -3361,6 +3361,296 @@
     .header { flex-direction: column; align-items: flex-start; }
     .org-form-row { grid-template-columns: 1fr; }
   }
+
+/* ===================== V2 : design, animations, fonctionnalités ===================== */
+
+  /* =====================================================================
+     V2 — Idées 2 à 9 : toasts, confettis, dashboard vivant, Kanban,
+     radar, frise des contrats, fiche joueur, mobile, transitions
+     ===================================================================== */
+
+  /* ---------- Toasts empilés (idée 7) ---------- */
+  .toast { display: none !important; }
+  .v2-toasts {
+    position: fixed; right: 24px; bottom: 24px; z-index: 1200;
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+    pointer-events: none; max-width: calc(100vw - 32px);
+  }
+  .v2-toast {
+    pointer-events: auto; position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 12px;
+    min-width: 280px; max-width: 420px; padding: 12px 14px;
+    background: var(--bg-2); border: 1px solid var(--border-strong);
+    border-radius: 14px; color: var(--text); font-size: 13px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+    animation: v2ToastIn .5s cubic-bezier(.2,1,.3,1) both;
+    cursor: pointer;
+  }
+  .v2-toast.leaving { animation: v2ToastOut .3s ease forwards; }
+  @keyframes v2ToastIn { from { transform: translateX(60px); opacity: 0; } }
+  @keyframes v2ToastOut { to { transform: translateX(60px); opacity: 0; } }
+  .v2-toast .ic {
+    width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .v2-toast.success .ic { background: rgba(57,255,132,0.12); color: var(--neon-green); }
+  .v2-toast.error .ic { background: rgba(255,82,82,0.12); color: var(--neon-red); }
+  .v2-toast.info .ic { background: rgba(162,89,255,0.14); color: var(--neon-purple); }
+  .v2-toast.celebrate .ic { background: rgba(255,210,61,0.14); color: var(--neon-yellow); }
+  .v2-toast.celebrate { border-color: rgba(255,210,61,0.45); box-shadow: 0 14px 40px rgba(0,0,0,0.45), 0 0 30px rgba(255,210,61,0.15); }
+  .v2-toast.error { border-color: rgba(255,82,82,0.4); }
+  .v2-toast .msg { flex: 1; min-width: 0; line-height: 1.4; }
+  .v2-toast .msg b { display: block; font-size: 13.5px; }
+  .v2-toast .msg span { color: var(--text-dim); font-size: 12px; }
+  .v2-toast .act {
+    flex: 0 0 auto; font: inherit; font-size: 12px; font-weight: 700;
+    color: var(--neon-purple); background: none; border: 0; cursor: pointer;
+    padding: 8px 6px; border-radius: 8px;
+  }
+  .v2-toast .act:hover { background: var(--bg-3); }
+  .v2-toast .prog {
+    position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+    transform-origin: left; animation: v2Prog linear forwards;
+  }
+  @keyframes v2Prog { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  .v2-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 1300; }
+
+  /* ---------- Dashboard vivant (idée 2) ---------- */
+  .dash-stat .v2-spark { display: block; width: 100%; height: 40px; margin-top: 10px; overflow: visible; }
+  .v2-spark .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: v2Draw 1.4s ease-out forwards; }
+  @keyframes v2Draw { to { stroke-dashoffset: 0; } }
+  .v2-spark .area { opacity: 0; animation: v2Fade .8s .5s ease forwards; }
+  @keyframes v2Fade { to { opacity: 1; } }
+  .v2-goals-panel { margin-bottom: 28px; }
+  .v2-goals { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin-top: 6px; }
+  .v2-goal { text-align: center; padding: 6px 4px; cursor: pointer; border-radius: 12px; transition: background .2s; }
+  .v2-goal:hover { background: var(--bg-3); }
+  .v2-goal svg { width: 92px; height: 92px; display: block; margin: 0 auto; }
+  .v2-goal .arc { transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); }
+  .v2-goal .who { font-size: 12.5px; font-weight: 600; margin-top: 6px; }
+  .v2-goal .what { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; }
+
+  /* ---------- Kanban négociations (idée 3) ---------- */
+  .v2-pipe { margin-bottom: 28px; }
+  .v2-pipe-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .v2-pipe-head h3 { font-size: 14px; font-weight: 600; margin-right: auto; }
+  .v2-seg { display: inline-flex; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+  .v2-seg button {
+    font: inherit; font-size: 12px; font-weight: 600; color: var(--text-dim);
+    background: none; border: 0; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+  }
+  .v2-seg button.on { background: var(--bg-3); color: var(--text); }
+  .v2-kanban { display: grid; grid-template-columns: repeat(5, minmax(210px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+  .v2-col {
+    background: var(--bg-1); border: 1px solid var(--border); border-radius: 14px;
+    padding: 10px; min-height: 220px; display: flex; flex-direction: column; gap: 8px;
+    transition: border-color .15s, background .15s;
+  }
+  .v2-col.drop-target { border-color: var(--neon-purple); background: rgba(162,89,255,0.06); }
+  .v2-col-h { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; padding: 2px 2px 6px; }
+  .v2-col-h .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+  .v2-col-h .n { color: var(--text-mute); font-weight: 500; }
+  .v2-col-h .sum { margin-left: auto; font-size: 11px; color: var(--text-dim); background: var(--bg-3); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+  .v2-col-empty { font-size: 11.5px; color: var(--text-mute); text-align: center; padding: 18px 6px; border: 1px dashed var(--border); border-radius: 10px; }
+  .v2-deal {
+    background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+    cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .v2-deal:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .v2-deal.won { border-color: rgba(57,255,132,0.35); }
+  .v2-deal.lost { opacity: .65; }
+  .v2-deal.placeholder { opacity: .25; }
+  .v2-deal-ghost {
+    position: fixed; z-index: 1250; pointer-events: none; cursor: grabbing;
+    transform: rotate(-3deg); box-shadow: 0 24px 50px rgba(0,0,0,.55), 0 0 0 1.5px var(--neon-purple);
+    background: var(--bg-3);
+  }
+  .v2-deal .top { display: flex; align-items: center; gap: 8px; }
+  .v2-mini-av {
+    width: 26px; height: 26px; border-radius: 8px; flex: 0 0 auto; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; color: #fff; text-transform: uppercase;
+  }
+  .v2-mini-av img { width: 100%; height: 100%; object-fit: cover; }
+  .v2-deal .who { font-size: 13px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v2-deal .org { font-size: 11.5px; color: var(--text-dim); margin-top: 7px; display: flex; justify-content: space-between; gap: 8px; }
+  .v2-deal .org span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v2-deal .bar { height: 4px; background: var(--bg-3); border-radius: 4px; margin-top: 9px; overflow: hidden; }
+  .v2-deal .bar i { display: block; height: 100%; border-radius: 4px; }
+  .v2-deal .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; color: var(--text-mute); margin-top: 6px; }
+  .v2-deal .meta .late { color: var(--neon-orange); font-weight: 600; }
+  .v2-deal .btn { margin-top: 8px; width: 100%; justify-content: center; }
+  .v2-view-orgs-kanban .v2-neg-col { display: none; }
+  .v2-view-orgs-kanban > .dash-twocol { grid-template-columns: 1fr; }
+  .v2-pipe.hidden { display: none; }
+
+  /* ---------- Radar comparateur (idée 4) ---------- */
+  .v2-radar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: center; margin: 6px 0 22px; }
+  .v2-radar svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; overflow: visible; }
+  .v2-radar .poly { transform-box: view-box; transform-origin: 200px 190px; animation: v2Grow 1s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes v2Grow { from { transform: scale(0); opacity: 0; } }
+  .v2-cmp-rows { display: flex; flex-direction: column; gap: 10px; }
+  .v2-cmp-row .lbl { font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .v2-cmp-bars { display: flex; flex-direction: column; gap: 3px; }
+  .v2-cmp-bar { display: grid; grid-template-columns: 1fr 78px; gap: 8px; align-items: center; font-size: 12px; }
+  .v2-cmp-bar .track { height: 7px; background: var(--bg-3); border-radius: 6px; overflow: hidden; }
+  .v2-cmp-bar .track i { display: block; height: 100%; border-radius: 6px; transform-origin: left; animation: v2Bar .9s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes v2Bar { from { transform: scaleX(0); } }
+  .v2-cmp-bar .v { text-align: right; font-weight: 600; white-space: nowrap; }
+  .v2-cmp-bar .v.win { color: var(--neon-green); }
+  .v2-legend { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 12px; margin-top: 8px; }
+  .v2-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .v2-legend i { width: 10px; height: 10px; border-radius: 3px; }
+  .v2-verdict {
+    grid-column: 1 / -1; padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5;
+    background: linear-gradient(90deg, rgba(162,89,255,.14), rgba(34,211,238,.08)); border: 1px solid rgba(162,89,255,.3);
+  }
+  @media (max-width: 700px) { .v2-radar { grid-template-columns: 1fr; } }
+
+  /* ---------- Frise des contrats (idée 5) ---------- */
+  .v2-tl { margin-bottom: 24px; }
+  .v2-tl-scroll { overflow-x: auto; }
+  .v2-tl-inner { min-width: 720px; position: relative; padding-top: 26px; }
+  .v2-tl-months { display: grid; grid-template-columns: 150px repeat(12, minmax(0, 1fr)); font-size: 11px; color: var(--text-mute); padding-bottom: 8px; border-bottom: 1px solid var(--border); text-transform: capitalize; }
+  .v2-tl-months span { padding-left: 5px; }
+  .v2-tl-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; height: 46px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .v2-tl-row:hover { background: rgba(255,255,255,0.02); }
+  .v2-tl-who { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; min-width: 0; }
+  .v2-tl-who > div { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v2-tl-who small { display: block; color: var(--text-mute); font-weight: 500; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+  .v2-tl-track { position: relative; height: 100%; background-image: linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+  .v2-tl-bar {
+    position: absolute; top: 10px; height: 26px; box-sizing: border-box; border-radius: 7px;
+    display: flex; align-items: center; padding: 0 9px; font-size: 11px; font-weight: 600;
+    white-space: nowrap; overflow: hidden; color: var(--text);
+  }
+  .v2-tl-bar.ok { background: linear-gradient(90deg, rgba(162,89,255,.35), rgba(162,89,255,.15)); border: 1px solid rgba(162,89,255,.55); }
+  .v2-tl-bar.warn { background: linear-gradient(90deg, rgba(255,138,61,.35), rgba(255,138,61,.14)); border: 1px solid rgba(255,138,61,.6); }
+  .v2-tl-bar.crit { background: linear-gradient(90deg, rgba(255,82,82,.4), rgba(255,82,82,.14)); border: 1px solid rgba(255,82,82,.7); animation: v2Blink 1.6s ease-in-out infinite; }
+  .v2-tl-bar.past { background: var(--bg-3); border: 1px solid var(--border); color: var(--text-dim); }
+  .v2-tl-bar.offer { background: repeating-linear-gradient(45deg, rgba(34,211,238,.10) 0 6px, transparent 6px 12px); border: 1px dashed rgba(34,211,238,.65); color: var(--neon-cyan); }
+  .v2-tl-bar.free { background: transparent; border: 1px dashed var(--border-strong); color: var(--text-mute); }
+  @keyframes v2Blink { 50% { box-shadow: 0 0 16px rgba(255,82,82,.5); } }
+  .v2-tl-today { position: absolute; top: 26px; bottom: 0; width: 2px; background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); pointer-events: none; }
+  .v2-tl-today span { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 700; color: #fff; background: var(--neon-pink); padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+  .v2-tl-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 11.5px; color: var(--text-dim); }
+  .v2-tl-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .v2-tl-legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+  /* ---------- Fiche joueur (idée 6) ---------- */
+  #detailModal .modal-close { z-index: 3; }
+  .v2-hero-banner {
+    margin: -28px -28px 0; height: 120px; border-radius: 20px 20px 0 0; position: relative; overflow: hidden;
+    background: radial-gradient(380px 180px at 18% 130%, var(--hero-glow, rgba(255,62,165,.5)), transparent 70%),
+                radial-gradient(460px 200px at 85% -30%, rgba(34,211,238,.35), transparent 70%),
+                linear-gradient(120deg, #1d0b33, #0b1830);
+  }
+  .v2-hero-banner::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 26px 26px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent);
+  }
+  .detail-header.v2-hero { margin-top: -46px; position: relative; z-index: 1; align-items: flex-end; }
+  .detail-header.v2-hero .avatar { width: 96px; height: 96px; border-radius: 24px; border: 4px solid var(--bg-1); font-size: 34px; }
+  .v2-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: -10px 0 16px; }
+  .v2-tag { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: var(--bg-3); color: var(--text-dim); border: 1px solid var(--border); }
+  .v2-tag.good { color: var(--neon-green); border-color: rgba(57,255,132,.3); }
+  .v2-tag.warn { color: var(--neon-orange); border-color: rgba(255,138,61,.35); }
+  .v2-tag.gold { color: var(--neon-yellow); border-color: rgba(255,210,61,.35); }
+  .v2-palmares { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .v2-palmares div { background: var(--bg-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 11px; color: var(--text-dim); }
+  .v2-palmares b { display: block; font-size: 18px; color: var(--text); margin-bottom: 2px; }
+  .v2-prchart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .v2-prchart .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: v2Draw 1.8s ease-out forwards; }
+  .v2-prchart .mk { cursor: default; }
+  @media (max-width: 600px) { .v2-palmares { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* ---------- Transitions (idée 9) ---------- */
+  .tabs-row.v2-ind-on { position: relative; }
+  .tabs-row.v2-ind-on .tab { position: relative; z-index: 1; }
+  .tabs-row.v2-ind-on .tab.active { background: transparent; box-shadow: none; }
+  .v2-tab-ind {
+    position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 9px; z-index: 0;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    box-shadow: 0 0 16px rgba(162,89,255,0.3);
+    transition: transform .45s cubic-bezier(.3,1.25,.5,1), width .45s cubic-bezier(.3,1.25,.5,1);
+  }
+  .v2-rise { animation: v2Rise .55s cubic-bezier(.2,.9,.3,1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+  @keyframes v2Rise { from { transform: translateY(14px); opacity: 0; } }
+  .v2-sk { background: linear-gradient(90deg, var(--bg-2) 0%, var(--bg-3) 40%, var(--bg-2) 80%); background-size: 200% 100%; animation: v2Shimmer 1.4s linear infinite; border-radius: 8px; }
+  @keyframes v2Shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .v2-sk-card { pointer-events: none; }
+
+  /* ---------- Mobile (idée 8) ---------- */
+  .v2-bottomnav, .v2-sheet-wrap { display: none; }
+  .v2-swipe { position: relative; border-radius: 20px; }
+  .v2-swipe-tray { display: none; }
+  @media (max-width: 700px) {
+    .app { padding-bottom: 120px; }
+    .tabs-row { display: none; }
+    .v2-toasts { left: 16px; right: 16px; bottom: 96px; align-items: stretch; }
+    .v2-toast { min-width: 0; max-width: none; }
+    .v2-bottomnav {
+      display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 90;
+      height: 64px; border-radius: 22px; align-items: center; justify-content: space-around;
+      background: color-mix(in srgb, var(--bg-2) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong); box-shadow: 0 10px 40px rgba(0,0,0,.45);
+    }
+    .v2-bn {
+      font: inherit; background: none; border: 0; color: var(--text-mute); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 600;
+      min-width: 56px; min-height: 48px; justify-content: center;
+    }
+    .v2-bn.on { color: var(--text); }
+    .v2-bn.on svg { stroke: var(--neon-pink); filter: drop-shadow(0 0 6px var(--neon-pink)); }
+    .v2-fab {
+      width: 54px; height: 54px; border-radius: 18px; border: 0; margin-top: -30px; cursor: pointer;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); color: #fff;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(255,62,165,.5);
+      transition: transform .25s cubic-bezier(.3,1.4,.5,1);
+    }
+    .v2-fab.open { transform: rotate(45deg); }
+    .v2-sheet-wrap { display: block; position: fixed; inset: 0; z-index: 95; pointer-events: none; }
+    .v2-sheet-wrap.open { pointer-events: auto; }
+    .v2-sheet-dim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .3s; }
+    .v2-sheet-wrap.open .v2-sheet-dim { opacity: 1; }
+    .v2-sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 18px calc(100px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg-2); border-radius: 26px 26px 0 0; border-top: 1px solid var(--border-strong);
+      transform: translateY(100%); transition: transform .45s cubic-bezier(.2,1,.3,1);
+    }
+    .v2-sheet-wrap.open .v2-sheet { transform: translateY(0); }
+    .v2-sheet .grab { width: 40px; height: 5px; border-radius: 4px; background: var(--border-strong); margin: 0 auto 14px; }
+    .v2-sheet h4 { font-size: 17px; font-weight: 800; }
+    .v2-sheet p { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+    .v2-qa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .v2-qa button {
+      font: inherit; text-align: left; color: var(--text); cursor: pointer;
+      background: var(--bg-3); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px;
+      font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 8px; min-height: 78px;
+    }
+    .v2-swipe { overflow: hidden; }
+    .v2-swipe > .card { transition: transform .25s ease; position: relative; z-index: 1; }
+    .v2-swipe.dragging > .card { transition: none; }
+    .v2-swipe-tray {
+      display: flex; position: absolute; top: 0; right: 0; bottom: 0; z-index: 0; border-radius: 20px; overflow: hidden;
+    }
+    .v2-swipe-tray button {
+      width: 72px; border: 0; color: #fff; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v2-rise, .v2-spark .line, .v2-spark .area, .v2-radar .poly, .v2-cmp-bar .track i,
+    .v2-prchart .line, .v2-tl-bar.crit, .v2-toast, .v2-sk { animation: none !important; }
+    .v2-spark .line, .v2-prchart .line { stroke-dashoffset: 0; }
+    .v2-spark .area { opacity: 1; }
+    .v2-tab-ind, .v2-goal .arc, .v2-sheet, .v2-fab { transition: none !important; }
+  }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -10681,6 +10971,1246 @@ function dismissInstallBanner() {
   document.getElementById('installBanner').classList.remove('active');
   try { localStorage.setItem('pwa_install_dismissed', '1'); } catch (e) {}
 }
+
+/* ============================================================
+   V2 — dashboard vivant, Kanban, radar, frise, profil, toasts, mobile, transitions
+   ============================================================ */
+
+/* =====================================================================
+   V2 — Idées 2 à 9
+   Toasts animés + confettis, dashboard vivant, négociations en Kanban,
+   radar dans le comparateur, frise des contrats, fiche joueur façon
+   profil esport, version mobile, transitions entre onglets.
+   Tout est ajouté par-dessus l'existant (même principe de wrappers).
+   ===================================================================== */
+const V2_REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const V2_DAY = 86400000;
+const V2_PALETTE = ['#a259ff', '#22d3ee', '#ff8a3d'];
+
+function v2Esc(s) { return escapeHtml(s == null ? '' : String(s)); }
+function v2DateMs(iso) { return iso ? new Date(iso + 'T00:00:00').getTime() : NaN; }
+function v2TodayMs() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function v2PlayerColor(p) { return (COLORS.find(c => c.name === (p && p.color)) || COLORS[0]); }
+function v2MiniAvatar(p) {
+  if (!p) return '<span class="v2-mini-av" style="background:var(--bg-3);color:var(--text-dim);">?</span>';
+  const c = v2PlayerColor(p);
+  const inner = p.photo ? '<img src="' + escapeAttr(p.photo) + '" alt="" />' : v2Esc((p.pseudo || '?').slice(0, 2));
+  return '<span class="v2-mini-av" style="background:linear-gradient(135deg,' + c.val + ',var(--bg-3));">' + inner + '</span>';
+}
+function v2Money(n) {
+  const v = Number(n) || 0;
+  if (Math.abs(v) >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace('.', ',').replace(/,0$/, '') + 'k€';
+  return Math.round(v) + '€';
+}
+function v2PlacementNum(placement) {
+  const n = parseInt(String(placement || '').replace(/[^\d]/g, ''), 10);
+  return n > 0 ? n : null;
+}
+function v2IsWin(placement) {
+  return /^\s*(#|top\s*)?1\s*(er|re|ère|st|e)?\s*$/i.test(String(placement || ''));
+}
+
+/* ---------------------------------------------------------------------
+   IDÉE 7 — Toasts empilés + confettis
+   --------------------------------------------------------------------- */
+const V2_TOAST_ICONS = {
+  success: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  error: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  celebrate: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
+};
+
+function v2ToastStack() {
+  let el = document.getElementById('v2Toasts');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'v2Toasts';
+    el.className = 'v2-toasts';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+showToast = function(message, type, opts) {
+  opts = opts || {};
+  if (!V2_TOAST_ICONS[type]) type = 'info';
+  const stack = v2ToastStack();
+  const duration = opts.duration || (type === 'celebrate' ? 6500 : type === 'error' ? 4500 : 3500);
+  const t = document.createElement('div');
+  t.className = 'v2-toast ' + type;
+  t.innerHTML =
+    '<div class="ic">' + V2_TOAST_ICONS[type] + '</div>' +
+    '<div class="msg">' + (opts.title ? '<b>' + v2Esc(opts.title) + '</b><span>' + v2Esc(message) + '</span>' : v2Esc(message)) + '</div>' +
+    '<div class="prog" style="animation-duration:' + duration + 'ms"></div>';
+
+  let timer = null;
+  const dismiss = () => {
+    if (!t.isConnected || t.classList.contains('leaving')) return;
+    clearTimeout(timer);
+    t.classList.add('leaving');
+    setTimeout(() => t.remove(), 300);
+  };
+  const addAction = (label, fn) => {
+    if (t.querySelector('.act')) return;
+    const b = document.createElement('button');
+    b.className = 'act';
+    b.type = 'button';
+    b.textContent = label;
+    b.onclick = (e) => { e.stopPropagation(); dismiss(); fn(); };
+    t.insertBefore(b, t.querySelector('.prog'));
+  };
+
+  if (opts.action) {
+    addAction(opts.action.label, opts.action.onClick);
+  } else if (type === 'success' && /supprim/i.test(String(message)) && typeof undoStack !== 'undefined') {
+    // L'annulation est enregistrée juste après le toast par les wrappers existants :
+    // on n'affiche « Annuler » que si une entrée a bien été ajoutée.
+    const len0 = undoStack.length;
+    let tries = 0;
+    const poll = setInterval(() => {
+      tries++;
+      if (!t.isConnected || tries > 15) { clearInterval(poll); return; }
+      if (undoStack.length > len0) { clearInterval(poll); addAction('Annuler', () => undoLast()); }
+    }, 100);
+  }
+
+  t.addEventListener('click', dismiss);
+  stack.appendChild(t);
+  while (stack.children.length > 4) stack.firstChild.remove();
+  timer = setTimeout(dismiss, duration);
+};
+
+function v2Confetti(opts) {
+  if (V2_REDUCED) return;
+  opts = opts || {};
+  const W = window.innerWidth, H = window.innerHeight;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const c = document.createElement('canvas');
+  c.className = 'v2-confetti';
+  c.width = W * dpr; c.height = H * dpr;
+  c.style.width = W + 'px'; c.style.height = H + 'px';
+  document.body.appendChild(c);
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const colors = ['#a259ff', '#ff3ea5', '#22d3ee', '#39ff84', '#ffd23d', '#ff8a3d'];
+  const ox = opts.x != null ? opts.x : W / 2;
+  const oy = opts.y != null ? opts.y : H * 0.35;
+  const parts = [];
+  const count = opts.count || 150;
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 4 + Math.random() * 10;
+    parts.push({
+      x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 7,
+      w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+      r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.35,
+      c: colors[i % colors.length], round: i % 4 === 0,
+    });
+  }
+  const life = 3200, t0 = performance.now();
+  function frame(now) {
+    const el = now - t0;
+    ctx.clearRect(0, 0, W, H);
+    const alpha = Math.max(0, 1 - Math.max(0, el - life * 0.6) / (life * 0.4));
+    parts.forEach(p => {
+      p.vy += 0.28; p.vx *= 0.985; p.vy *= 0.985;
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.c;
+      if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 6.283); ctx.fill(); }
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * 0.6);
+      ctx.restore();
+    });
+    if (el < life) requestAnimationFrame(frame); else c.remove();
+  }
+  requestAnimationFrame(frame);
+}
+
+function v2Celebrate(title, message, action) {
+  v2Confetti();
+  showToast(message, 'celebrate', { title, action });
+}
+
+// Contrat activé → confettis
+const _v2ConfirmActivate = confirmActivateContract;
+confirmActivateContract = async function(e) {
+  const n = activatingNegId ? negotiations.find(x => x.id === activatingNegId) : null;
+  const was = n ? !!n.activated : true;
+  const result = await _v2ConfirmActivate.apply(this, arguments);
+  if (n && !was && n.activated) {
+    const p = players.find(x => x.id === n.playerId);
+    v2Celebrate('Contrat signé !', (p ? p.pseudo : 'Le joueur') + ' rejoint ' + n.orgName);
+  }
+  return result;
+};
+
+// Nouveau record de PR → confettis
+const _v2SubmitRanking = submitRanking;
+submitRanking = async function(playerId) {
+  const p = players.find(x => x.id === playerId);
+  const wasEdit = !!editingRankingId;
+  const prev = p ? (p.rankings || []).map(r => Number(r.value) || 0) : [];
+  const prevMax = prev.length ? Math.max.apply(null, prev) : null;
+  const val = Number((document.getElementById('newRankValue') || {}).value);
+  const before = p ? (p.rankings || []).length : 0;
+  const result = await _v2SubmitRanking.apply(this, arguments);
+  if (p && !wasEdit && prevMax != null && (p.rankings || []).length > before && val > prevMax) {
+    v2Celebrate('Nouveau record de PR', p.pseudo + ' atteint ' + formatPoints(val) + ' (+' + formatPointsCompact(val - prevMax) + ')');
+  }
+  return result;
+};
+
+// Victoire en cup → confettis
+const _v2SubmitPerformance = submitPerformance;
+submitPerformance = async function(playerId) {
+  const p = players.find(x => x.id === playerId);
+  const wasEdit = !!editingPerfId;
+  const placement = (document.getElementById('newPerfPlacement') || {}).value || '';
+  const cup = ((document.getElementById('newPerfCup') || {}).value || '').trim();
+  const before = p ? (p.performances || []).length : 0;
+  const result = await _v2SubmitPerformance.apply(this, arguments);
+  if (p && !wasEdit && (p.performances || []).length > before && v2IsWin(placement)) {
+    v2Celebrate('Victoire en cup !', p.pseudo + ' remporte ' + cup);
+  }
+  return result;
+};
+
+/* ---------------------------------------------------------------------
+   IDÉE 2 — Dashboard vivant
+   --------------------------------------------------------------------- */
+let v2DashAnimate = true;
+
+function v2SparkSvg(values, color) {
+  const w = 200, h = 40, pad = 3;
+  const min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+  const range = max - min || 1;
+  const pts = values.map((v, i) => [
+    (i / (values.length - 1)) * w,
+    h - pad - ((v - min) / range) * (h - pad * 2),
+  ]);
+  const line = 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L');
+  const area = line + ' L' + w + ',' + h + ' L0,' + h + ' Z';
+  return '<svg class="v2-spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path class="area" d="' + area + '" fill="' + color + '" fill-opacity="0.13" />' +
+    '<path class="line" pathLength="1" d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />' +
+  '</svg>';
+}
+
+// Séries sur 6 mois (13 points) pour les mini-courbes des cartes
+function v2SeriesTimes() {
+  const now = Date.now();
+  const out = [];
+  for (let i = 12; i >= 0; i--) out.push(now - i * 15 * V2_DAY);
+  return out;
+}
+function v2SeriesFor(label) {
+  const times = v2SeriesTimes();
+  const L = label.toLowerCase();
+  if (L === 'joueurs') {
+    return times.map(t => players.filter(p => (p.createdAt || 0) <= t).length);
+  }
+  if (L.indexOf('gains') === 0) {
+    const perfs = players.flatMap(p => p.performances || []);
+    return times.map(t => perfs.reduce((s, x) => s + (v2DateMs(x.date) <= t ? (Number(x.cash) || 0) : 0), 0));
+  }
+  if (L.indexOf('pr moyen') === 0) {
+    const withPts = players.map(playerPoints).filter(pts => pts.length > 0);
+    if (withPts.length === 0) return null;
+    const serie = times.map(t => {
+      const vals = withPts.filter(pts => pts[0].dateMs <= t).map(pts => interpolateInPoints(pts, t));
+      return vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null;
+    }).filter(v => v != null);
+    return serie;
+  }
+  if (L.indexOf('négociations') === 0) {
+    return times.map(t => negotiations.filter(n => {
+      const ms = n.createdAt || v2DateMs(n.date);
+      return ms && ms <= t;
+    }).length);
+  }
+  return null;
+}
+
+function v2CountUp(el) {
+  const txt = el.textContent;
+  const m = txt.match(/\d[\d\s  .,]*/);
+  if (!m) return;
+  const raw = m[0].replace(/[\s  .,]+$/, '');
+  let decimals = 0, decSep = ',', num;
+  const dec = raw.match(/^(\d+)([.,])(\d{1,2})$/);
+  const hasGroup = /[\s  ]/.test(raw);
+  if (dec) {
+    decimals = dec[3].length; decSep = dec[2];
+    num = parseFloat(dec[1] + '.' + dec[3]);
+  } else {
+    num = parseFloat(raw.replace(/[^\d]/g, ''));
+  }
+  if (!isFinite(num) || num === 0) return;
+  const pre = txt.slice(0, m.index), post = txt.slice(m.index + raw.length);
+  const fmt = (v) => hasGroup
+    ? new Intl.NumberFormat('fr-FR', { maximumFractionDigits: decimals, minimumFractionDigits: decimals }).format(v)
+    : v.toFixed(decimals).replace('.', decSep);
+  const t0 = performance.now(), dur = 1200;
+  (function tick(now) {
+    const k = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    if (!el.isConnected) return;
+    el.textContent = k < 1 ? pre + fmt(num * e) + post : txt;
+    if (k < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+
+function v2GoalsPanel() {
+  const items = [];
+  let achieved = 0;
+  players.forEach(p => (p.objectives || []).forEach(o => {
+    if (o.achieved) { achieved++; return; }
+    const pr = objectiveProgress(p, o);
+    if (pr) items.push({ p, o, pr });
+  }));
+  items.sort((a, b) => b.pr.pct - a.pr.pct);
+  const top = items.slice(0, 6);
+  const sub = achieved > 0 ? achieved + ' atteint' + (achieved > 1 ? 's' : '') : 'en cours';
+  let body;
+  if (top.length === 0) {
+    body = '<p style="color:var(--text-mute);font-size:13px;text-align:center;padding:14px;">' +
+      (achieved > 0 ? 'Tous les objectifs chiffrés sont atteints. Bravo !' : 'Aucun objectif chiffré en cours. Ouvre la fiche d\'un joueur pour en fixer un.') + '</p>';
+  } else {
+    const colors = { pr: 'var(--neon-purple)', cash: 'var(--neon-green)', cup_count: 'var(--neon-cyan)' };
+    body = '<div class="v2-goals">' + top.map(it => {
+      const pct = Math.round(it.pr.pct);
+      const C = 2 * Math.PI * 42;
+      let what;
+      if (it.o.type === 'pr') what = formatPointsCompact(it.pr.current) + ' / ' + formatPointsCompact(it.pr.target) + ' pts';
+      else if (it.o.type === 'cash') what = v2Money(it.pr.current) + ' / ' + v2Money(it.pr.target);
+      else what = it.pr.current + ' / ' + it.pr.target + ' cups';
+      return '<div class="v2-goal" role="button" tabindex="0" onclick="openDetail(\'' + it.p.id + '\')" onkeydown="if(event.key===\'Enter\')openDetail(\'' + it.p.id + '\')">' +
+        '<svg viewBox="0 0 100 100" role="img" aria-label="' + pct + ' %">' +
+          '<circle cx="50" cy="50" r="42" fill="none" stroke="var(--bg-3)" stroke-width="9" />' +
+          '<circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="' + (colors[it.o.type] || 'var(--neon-pink)') + '" stroke-width="9" stroke-linecap="round" ' +
+            'stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-target="' + (C * (1 - pct / 100)).toFixed(1) + '" transform="rotate(-90 50 50)" />' +
+          '<text x="50" y="56" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="700">' + pct + '%</text>' +
+        '</svg>' +
+        '<div class="who">' + v2Esc(it.p.pseudo) + '</div>' +
+        '<div class="what">' + v2Esc(what) + '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+  return '<div class="dash-panel v2-goals-panel"><h4>Objectifs <span style="color:var(--text-mute);font-size:11px;font-weight:400;">' + v2Esc(sub) + '</span></h4>' + body + '</div>';
+}
+
+function v2EnhanceDashboard() {
+  const dash = document.getElementById('dashboardContent');
+  if (!dash) return;
+  const grid = dash.querySelector('.dash-stat-grid');
+  if (grid) {
+    grid.querySelectorAll('.dash-stat').forEach(card => {
+      if (card.querySelector('.v2-spark')) return;
+      const lbl = (card.querySelector('.stat-lbl') || {}).textContent || '';
+      const serie = v2SeriesFor(lbl.trim());
+      if (!serie || serie.length < 2) return;
+      if (Math.max.apply(null, serie) === Math.min.apply(null, serie) && serie[0] === 0) return;
+      const color = (card.style.getPropertyValue('--accent') || '#a259ff').trim();
+      card.insertAdjacentHTML('beforeend', v2SparkSvg(serie, color));
+    });
+    if (!dash.querySelector('.v2-goals-panel')) grid.insertAdjacentHTML('afterend', v2GoalsPanel());
+  }
+  // Anneaux : on part de 0 puis on remplit
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    dash.querySelectorAll('.v2-goal .arc').forEach(a => a.setAttribute('stroke-dashoffset', a.dataset.target));
+  }));
+  if (v2DashAnimate && !V2_REDUCED) {
+    dash.querySelectorAll('.dash-stat .stat-val').forEach(v2CountUp);
+  }
+  v2DashAnimate = false;
+}
+
+const _v2RenderDashboard = renderDashboard;
+renderDashboard = function() {
+  _v2RenderDashboard.apply(this, arguments);
+  try { v2EnhanceDashboard(); } catch (e) { console.error(e); }
+};
+
+/* ---------------------------------------------------------------------
+   IDÉE 3 — Négociations en Kanban (glisser-déposer)
+   Champs ajoutés à une négociation : stage, amount, probability, followUp
+   --------------------------------------------------------------------- */
+const V2_COLS = [
+  { id: 'prospect', label: 'Prospect',      color: 'var(--text-mute)',   prob: 20 },
+  { id: 'contact',  label: 'Contact',       color: 'var(--neon-cyan)',   prob: 40 },
+  { id: 'offer',    label: 'Offre envoyée', color: 'var(--neon-orange)', prob: 70 },
+  { id: 'accepted', label: 'Accepté',       color: 'var(--neon-green)',  prob: 100 },
+  { id: 'refused',  label: 'Refusé',        color: 'var(--neon-red)',    prob: 0 },
+];
+let v2NegView = (function() { try { return localStorage.getItem('v2_neg_view') || 'kanban'; } catch (e) { return 'kanban'; } })();
+
+function v2NegCol(n) {
+  if (n.status === 'accepted') return 'accepted';
+  if (n.status === 'refused') return 'refused';
+  return ['prospect', 'contact', 'offer'].indexOf(n.stage) >= 0 ? n.stage : 'contact';
+}
+function v2NegProb(n) {
+  const col = v2NegCol(n);
+  if (col === 'accepted') return 100;
+  if (col === 'refused') return 0;
+  const v = Number(n.probability);
+  if (n.probability !== '' && n.probability != null && isFinite(v)) return Math.max(0, Math.min(100, v));
+  return V2_COLS.find(c => c.id === col).prob;
+}
+
+function v2SetupPipeline() {
+  const view = document.getElementById('view-orgs');
+  if (!view || document.getElementById('v2Pipe')) return;
+  const twocol = view.querySelector('.dash-twocol');
+  if (twocol && twocol.children[1]) twocol.children[1].classList.add('v2-neg-col');
+  const pipe = document.createElement('div');
+  pipe.id = 'v2Pipe';
+  pipe.className = 'v2-pipe';
+  pipe.innerHTML =
+    '<div class="v2-pipe-head">' +
+      '<h3>Pipeline des négociations</h3>' +
+      '<div class="v2-seg" role="group" aria-label="Affichage des négociations">' +
+        '<button type="button" data-v="kanban" onclick="v2SetNegView(\'kanban\')">Kanban</button>' +
+        '<button type="button" data-v="list" onclick="v2SetNegView(\'list\')">Liste</button>' +
+      '</div>' +
+      '<button class="btn btn-primary btn-sm" onclick="openNegFormModal()">' +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg> Ajouter' +
+      '</button>' +
+    '</div>' +
+    '<div id="v2Kanban" class="v2-kanban"></div>';
+  view.insertBefore(pipe, view.firstChild);
+  v2BindKanbanDrag(document.getElementById('v2Kanban'));
+  v2ApplyNegView();
+}
+
+function v2SetNegView(v) {
+  v2NegView = v;
+  try { localStorage.setItem('v2_neg_view', v); } catch (e) {}
+  v2ApplyNegView();
+  v2RenderKanban();
+}
+function v2ApplyNegView() {
+  const view = document.getElementById('view-orgs');
+  const pipe = document.getElementById('v2Pipe');
+  if (!view || !pipe) return;
+  const k = v2NegView === 'kanban';
+  view.classList.toggle('v2-view-orgs-kanban', k);
+  document.getElementById('v2Kanban').style.display = k ? '' : 'none';
+  pipe.querySelectorAll('.v2-seg button').forEach(b => b.classList.toggle('on', b.dataset.v === v2NegView));
+}
+
+function v2DealHtml(n) {
+  const p = players.find(x => x.id === n.playerId);
+  const col = v2NegCol(n);
+  const prob = v2NegProb(n);
+  const colDef = V2_COLS.find(c => c.id === col);
+  const amount = Number(n.amount) || 0;
+  let left;
+  if (col === 'accepted') left = n.activated ? 'Contrat activé' : 'À activer';
+  else if (col === 'refused') left = 'Refusé';
+  else left = prob + ' % de chances';
+  let right = '';
+  if (n.followUp && col !== 'accepted' && col !== 'refused') {
+    const d = v2DateMs(n.followUp), today = v2TodayMs();
+    if (d < today) right = '<span class="late">Relance en retard</span>';
+    else if (d === today) right = '<span class="late">Relance aujourd\'hui</span>';
+    else right = 'Relance : ' + v2Esc(formatDateShort(n.followUp));
+  } else if (n.date) {
+    right = v2Esc(formatDateShort(n.date));
+  }
+  return '<div class="v2-deal' + (col === 'accepted' ? ' won' : '') + (col === 'refused' ? ' lost' : '') + '" data-id="' + n.id + '" tabindex="0" ' +
+      'aria-label="' + escapeAttr((p ? p.pseudo : 'Joueur') + ' avec ' + n.orgName + ', ' + colDef.label) + '">' +
+    '<div class="top">' + v2MiniAvatar(p) + '<span class="who">' + v2Esc(p ? p.pseudo : '(joueur supprimé)') + '</span></div>' +
+    '<div class="org"><span>' + v2Esc(n.orgName) + '</span><span>' + (amount ? v2Esc(v2Money(amount)) : '') + '</span></div>' +
+    '<div class="bar"><i style="width:' + prob + '%;background:' + colDef.color + ';"></i></div>' +
+    '<div class="meta"><span>' + v2Esc(left) + '</span><span>' + right + '</span></div>' +
+    (col === 'accepted' && !n.activated
+      ? '<button class="btn btn-primary btn-sm" type="button" onclick="event.stopPropagation();openActivateContractModal(\'' + n.id + '\')">Activer le contrat</button>'
+      : '') +
+  '</div>';
+}
+
+function v2RenderKanban() {
+  const box = document.getElementById('v2Kanban');
+  if (!box || v2NegView !== 'kanban') return;
+  const byCol = {};
+  V2_COLS.forEach(c => byCol[c.id] = []);
+  negotiations.forEach(n => byCol[v2NegCol(n)].push(n));
+  box.innerHTML = V2_COLS.map(c => {
+    const list = byCol[c.id].slice().sort((a, b) => (a.followUp || a.date || '').localeCompare(b.followUp || b.date || ''));
+    const sum = list.reduce((s, n) => s + (Number(n.amount) || 0), 0);
+    return '<div class="v2-col" data-col="' + c.id + '">' +
+      '<div class="v2-col-h"><span class="dot" style="background:' + c.color + ';"></span>' + v2Esc(c.label) +
+        '<span class="n">· ' + list.length + '</span>' + (sum ? '<span class="sum">' + v2Esc(v2Money(sum)) + '</span>' : '') + '</div>' +
+      (list.length ? list.map(v2DealHtml).join('') : '<div class="v2-col-empty">Glisse une carte ici</div>') +
+    '</div>';
+  }).join('');
+}
+
+async function v2MoveNeg(id, colId) {
+  const n = negotiations.find(x => x.id === id);
+  if (!n) return;
+  const from = v2NegCol(n);
+  if (from === colId) return;
+  const prev = { status: n.status, stage: n.stage };
+  if (colId === 'accepted') n.status = 'accepted';
+  else if (colId === 'refused') n.status = 'refused';
+  else { n.status = 'pending'; n.stage = colId; }
+  try {
+    await saveNegKey(n);
+  } catch (err) {
+    Object.assign(n, prev);
+    showToast(err.message || 'Erreur', 'error');
+    v2RenderKanban();
+    return;
+  }
+  renderNegList(); renderDashboard(); updateNotifications();
+  const label = V2_COLS.find(c => c.id === colId).label;
+  try { await logActivity('edit', 'negotiation', { name: n.orgName }); } catch (e) {}
+  pushUndo('Déplacement de la négo ' + n.orgName, async () => {
+    Object.assign(n, prev);
+    await saveNegKey(n);
+    renderNegList(); renderDashboard(); updateNotifications();
+  });
+  const p = players.find(x => x.id === n.playerId);
+  if (colId === 'accepted') {
+    v2Celebrate('Offre acceptée !', (p ? p.pseudo : 'Le joueur') + ' × ' + n.orgName,
+      n.activated ? null : { label: 'Activer le contrat', onClick: () => openActivateContractModal(n.id) });
+  } else {
+    showToast('Déplacée vers « ' + label + ' »', 'success', { action: { label: 'Annuler', onClick: () => undoLast() } });
+  }
+}
+
+// Glisser-déposer aux pointeurs (souris : tout de suite ; tactile : appui long)
+function v2BindKanbanDrag(box) {
+  let drag = null;
+  const clear = () => {
+    if (!drag) return;
+    clearTimeout(drag.timer);
+    if (drag.ghost) drag.ghost.remove();
+    drag.card.classList.remove('placeholder');
+    box.querySelectorAll('.v2-col.drop-target').forEach(c => c.classList.remove('drop-target'));
+    drag = null;
+  };
+  const start = (x, y) => {
+    if (!drag || drag.started) return;
+    drag.started = true;
+    const r = drag.card.getBoundingClientRect();
+    drag.offX = x - r.left; drag.offY = y - r.top;
+    const g = drag.card.cloneNode(true);
+    g.classList.add('v2-deal-ghost');
+    g.style.width = r.width + 'px';
+    g.style.left = r.left + 'px'; g.style.top = r.top + 'px';
+    document.body.appendChild(g);
+    drag.ghost = g;
+    drag.card.classList.add('placeholder');
+    if (navigator.vibrate && drag.type !== 'mouse') { try { navigator.vibrate(10); } catch (e) {} }
+  };
+  const colAt = (x, y) => {
+    const el = document.elementFromPoint(x, y);
+    return el ? el.closest('#v2Kanban .v2-col') : null;
+  };
+  box.addEventListener('pointerdown', (e) => {
+    const card = e.target.closest('.v2-deal');
+    if (!card || e.button > 0 || e.target.closest('button, a')) return;
+    drag = { card, id: card.dataset.id, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, started: false, type: e.pointerType };
+    if (e.pointerType !== 'mouse') drag.timer = setTimeout(() => start(drag ? drag.x : 0, drag ? drag.y : 0), 320);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    drag.x = e.clientX; drag.y = e.clientY;
+    const dist = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
+    if (!drag.started) {
+      if (drag.type === 'mouse' && dist > 6) start(e.clientX, e.clientY);
+      else if (drag.type !== 'mouse' && dist > 10) { clearTimeout(drag.timer); drag = null; }
+      return;
+    }
+    drag.ghost.style.left = (e.clientX - drag.offX) + 'px';
+    drag.ghost.style.top = (e.clientY - drag.offY) + 'px';
+    const col = colAt(e.clientX, e.clientY);
+    box.querySelectorAll('.v2-col').forEach(c => c.classList.toggle('drop-target', c === col));
+  });
+  window.addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    const d = drag;
+    if (d.started) {
+      const col = colAt(e.clientX, e.clientY);
+      clear();
+      if (col) v2MoveNeg(d.id, col.dataset.col);
+    } else {
+      clear();
+      if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 6) openNegFormModal(d.id);
+    }
+  });
+  window.addEventListener('pointercancel', clear);
+  // Empêche le défilement pendant un glisser tactile
+  box.addEventListener('touchmove', (e) => { if (drag && drag.started) e.preventDefault(); }, { passive: false });
+  box.addEventListener('contextmenu', (e) => { if (drag) e.preventDefault(); });
+  box.addEventListener('keydown', (e) => {
+    const card = e.target.closest && e.target.closest('.v2-deal');
+    if (card && e.key === 'Enter') openNegFormModal(card.dataset.id);
+  });
+}
+
+// Champs supplémentaires dans le formulaire de négociation
+function v2SetupNegForm() {
+  const status = document.getElementById('negStatus');
+  if (!status || document.getElementById('negStage')) return;
+  const group = status.closest('.form-group');
+  const wrap = document.createElement('div');
+  wrap.innerHTML =
+    '<div class="form-row">' +
+      '<div class="form-group"><label for="negStage">Étape (si en attente)</label>' +
+        '<select id="negStage"><option value="prospect">Prospect</option><option value="contact">Contact</option><option value="offer">Offre envoyée</option></select></div>' +
+      '<div class="form-group"><label for="negFollowUp">Date de relance</label><input type="date" id="negFollowUp" /></div>' +
+    '</div>' +
+    '<div class="form-row">' +
+      '<div class="form-group"><label for="negAmount">Montant de l\'offre (€)</label><input type="number" min="0" step="100" id="negAmount" placeholder="25000" /></div>' +
+      '<div class="form-group"><label for="negProbability">Chances de signature (%)</label><input type="number" min="0" max="100" step="5" id="negProbability" placeholder="50" /></div>' +
+    '</div>';
+  const frag = document.createDocumentFragment();
+  while (wrap.firstChild) frag.appendChild(wrap.firstChild);
+  group.parentNode.insertBefore(frag, group.nextSibling);
+}
+
+const _v2OpenNegFormModal = openNegFormModal;
+openNegFormModal = function(id) {
+  v2SetupNegForm();
+  _v2OpenNegFormModal.apply(this, arguments);
+  const n = id ? negotiations.find(x => x.id === id) : null;
+  document.getElementById('negStage').value = n ? (['prospect', 'contact', 'offer'].indexOf(n.stage) >= 0 ? n.stage : 'contact') : 'contact';
+  document.getElementById('negFollowUp').value = n && n.followUp ? n.followUp : '';
+  document.getElementById('negAmount').value = n && n.amount ? n.amount : '';
+  document.getElementById('negProbability').value = n && n.probability !== '' && n.probability != null ? n.probability : '';
+};
+
+const _v2SaveNegotiation = saveNegotiation;
+saveNegotiation = async function(e) {
+  const editId = editingNegId;
+  const before = editId ? negotiations.find(x => x.id === editId) : null;
+  const prevStatus = before ? before.status : null;
+  const knownIds = new Set(negotiations.map(n => n.id));
+  const extra = {
+    stage: (document.getElementById('negStage') || {}).value || 'contact',
+    followUp: (document.getElementById('negFollowUp') || {}).value || '',
+    amount: (document.getElementById('negAmount') || {}).value || '',
+    probability: (document.getElementById('negProbability') || {}).value || '',
+  };
+  const result = await _v2SaveNegotiation.apply(this, arguments);
+  const n = editId ? negotiations.find(x => x.id === editId) : negotiations.find(x => !knownIds.has(x.id));
+  if (n) {
+    Object.assign(n, extra);
+    try { await saveNegKey(n); } catch (err) {}
+    renderNegList();
+    if (n.status === 'accepted' && prevStatus !== 'accepted') {
+      const p = players.find(x => x.id === n.playerId);
+      v2Celebrate('Offre acceptée !', (p ? p.pseudo : 'Le joueur') + ' × ' + n.orgName,
+        n.activated ? null : { label: 'Activer le contrat', onClick: () => openActivateContractModal(n.id) });
+    }
+  }
+  return result;
+};
+
+const _v2RenderNegList = renderNegList;
+renderNegList = function() {
+  _v2RenderNegList.apply(this, arguments);
+  try { v2SetupPipeline(); v2RenderKanban(); } catch (e) { console.error(e); }
+};
+
+/* ---------------------------------------------------------------------
+   IDÉE 4 — Radar dans le comparateur
+   --------------------------------------------------------------------- */
+function v2Metrics(p) {
+  const pts = playerPoints(p);
+  const latest = pts.length ? pts[pts.length - 1].value : 0;
+  let prog = 0;
+  if (pts.length >= 2) {
+    const target = Date.now() - 30 * V2_DAY;
+    const old = pts[0].dateMs > target ? pts[0].value : interpolateInPoints(pts, target);
+    prog = latest - old;
+  }
+  const perfs = p.performances || [];
+  const cash = perfs.reduce((s, x) => s + (Number(x.cash) || 0), 0);
+  const places = perfs.map(x => v2PlacementNum(x.placement)).filter(Boolean);
+  const since = Date.now() - 90 * V2_DAY;
+  const activity = (p.rankings || []).concat(perfs).filter(x => v2DateMs(x.date) >= since).length;
+  return { pr: latest, cups: perfs.length, best: places.length ? Math.min.apply(null, places) : null, cash, activity, prog };
+}
+
+const V2_AXES = [
+  { k: 'pr',       label: 'Power Ranking',    fmt: v => v ? formatPointsCompact(v) + ' pts' : '—' },
+  { k: 'cups',     label: 'Cups jouées',      fmt: v => String(v) },
+  { k: 'best',     label: 'Meilleure place',  fmt: v => v ? (v === 1 ? '1re' : v + 'e') : '—', lower: true },
+  { k: 'cash',     label: 'Gains',            fmt: v => v2Money(v) },
+  { k: 'activity', label: 'Activité 90 j',    fmt: v => v + ' saisie' + (v > 1 ? 's' : '') },
+  { k: 'prog',     label: 'Progression 30 j', fmt: v => (v > 0 ? '+' : '') + formatPointsCompact(v) + ' pts', signed: true },
+];
+
+function v2AxisScores(ax, vals) {
+  if (ax.lower) {
+    const ok = vals.filter(v => v != null);
+    const min = ok.length ? Math.min.apply(null, ok) : null;
+    return vals.map(v => v == null || min == null ? 0 : min / v);
+  }
+  if (ax.signed) {
+    const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (max === min) return vals.map(v => v > 0 ? 1 : (v < 0 ? 0.2 : 0));
+    return vals.map(v => 0.15 + 0.85 * (v - min) / (max - min));
+  }
+  const max = Math.max.apply(null, vals);
+  return vals.map(v => max > 0 ? v / max : 0);
+}
+
+function v2RadarHtml(picked) {
+  const ms = picked.map(v2Metrics);
+  const cx = 200, cy = 190, R = 125;
+  const ang = i => -Math.PI / 2 + i * Math.PI / 3;
+  const pt = (i, r) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
+  const scores = V2_AXES.map(ax => v2AxisScores(ax, ms.map(m => m[ax.k])));
+  const winners = V2_AXES.map((ax, ai) => {
+    const s = scores[ai];
+    const max = Math.max.apply(null, s);
+    if (max <= 0 || s.every(v => v === max)) return -1;
+    return s.indexOf(max);
+  });
+
+  let grid = '';
+  [1, 0.75, 0.5, 0.25].forEach(f => {
+    grid += '<polygon points="' + [0, 1, 2, 3, 4, 5].map(i => pt(i, R * f).map(n => n.toFixed(1)).join(',')).join(' ') + '" fill="none" stroke="var(--border-strong)" />';
+  });
+  [0, 1, 2, 3, 4, 5].forEach(i => {
+    const e = pt(i, R);
+    grid += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="var(--border)" />';
+  });
+  const polys = picked.map((p, pi) => {
+    const col = V2_PALETTE[pi];
+    const points = V2_AXES.map((ax, ai) => pt(ai, R * (0.08 + 0.92 * scores[ai][pi])).map(n => n.toFixed(1)).join(',')).join(' ');
+    return '<polygon class="poly" style="animation-delay:' + (pi * 0.18) + 's" points="' + points + '" fill="' + col + '" fill-opacity="0.2" stroke="' + col + '" stroke-width="2.5" stroke-linejoin="round" />';
+  }).join('');
+  const labels = V2_AXES.map((ax, i) => {
+    const p = pt(i, R + 20);
+    const c = Math.cos(ang(i));
+    const anchor = Math.abs(c) < 0.2 ? 'middle' : (c > 0 ? 'start' : 'end');
+    return '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '" fill="var(--text-dim)" font-size="12.5" font-weight="600">' + v2Esc(ax.label) + '</text>';
+  }).join('');
+
+  const svg = '<svg viewBox="-60 24 520 330" role="img" aria-label="Radar comparatif de ' + escapeAttr(picked.map(p => p.pseudo).join(', ')) + '">' + grid + polys + labels + '</svg>';
+  const legend = '<div class="v2-legend">' + picked.map((p, i) => '<span><i style="background:' + V2_PALETTE[i] + ';"></i>' + v2Esc(p.pseudo) + '</span>').join('') + '</div>';
+
+  const rows = V2_AXES.map((ax, ai) =>
+    '<div class="v2-cmp-row"><div class="lbl">' + v2Esc(ax.label) + '</div><div class="v2-cmp-bars">' +
+      picked.map((p, pi) =>
+        '<div class="v2-cmp-bar"><div class="track"><i style="width:' + Math.max(2, Math.round(scores[ai][pi] * 100)) + '%;background:' + V2_PALETTE[pi] + ';animation-delay:' + (ai * 0.06) + 's;"></i></div>' +
+        '<span class="v' + (winners[ai] === pi ? ' win' : '') + '">' + v2Esc(ax.fmt(ms[pi][ax.k])) + '</span></div>'
+      ).join('') +
+    '</div></div>'
+  ).join('');
+
+  // Verdict
+  const wins = picked.map((_, pi) => winners.filter(w => w === pi).length);
+  const hasData = ms.some(m => m.pr || m.cups || m.cash || m.activity);
+  let verdict;
+  if (!hasData) {
+    verdict = 'Pas encore assez de données. Saisis des rankings et des cups dans l\'onglet Données pour un comparatif parlant.';
+  } else {
+    const best = Math.max.apply(null, wins);
+    const leaders = picked.filter((_, i) => wins[i] === best);
+    if (leaders.length > 1) {
+      verdict = '<b>' + leaders.map(p => v2Esc(p.pseudo)).join('</b> et <b>') + '</b> sont au coude à coude (' + best + ' critères chacun).';
+    } else {
+      verdict = '<b>' + v2Esc(leaders[0].pseudo) + '</b> l\'emporte sur ' + best + ' critère' + (best > 1 ? 's' : '') + ' sur 6.';
+    }
+    const progs = ms.map(m => m.prog);
+    const maxProg = Math.max.apply(null, progs);
+    if (maxProg > 0) {
+      const fast = picked[progs.indexOf(maxProg)];
+      if (leaders.length === 1 && fast === leaders[0]) verdict += ' C\'est aussi le joueur qui progresse le plus vite (+' + v2Esc(formatPointsCompact(maxProg)) + ' pts en 30 jours).';
+      else verdict += ' <b>' + v2Esc(fast.pseudo) + '</b> progresse le plus vite (+' + v2Esc(formatPointsCompact(maxProg)) + ' pts en 30 jours) : à surveiller.';
+    }
+  }
+
+  return '<div class="v2-radar"><div>' + svg + legend + '</div><div class="v2-cmp-rows">' + rows + '</div><div class="v2-verdict">' + verdict + '</div></div>';
+}
+
+const _v2RenderCompareContent = renderCompareContent;
+renderCompareContent = function() {
+  _v2RenderCompareContent.apply(this, arguments);
+  try {
+    const picked = comparePicks.filter(Boolean).map(id => players.find(p => p.id === id)).filter(Boolean);
+    if (picked.length < 2) return;
+    const box = document.getElementById('compareContent');
+    const grid = box.querySelector('.compare-grid');
+    if (grid) grid.insertAdjacentHTML('beforebegin', v2RadarHtml(picked));
+  } catch (e) { console.error(e); }
+};
+
+/* ---------------------------------------------------------------------
+   IDÉE 5 — Frise des contrats (onglet Calendrier)
+   --------------------------------------------------------------------- */
+function v2TimelineHtml() {
+  if (!players.length) return '';
+  const now = new Date();
+  const startD = new Date(now.getFullYear(), now.getMonth() - 2, 1);
+  const endD = new Date(startD.getFullYear(), startD.getMonth() + 12, 1);
+  const S = startD.getTime(), E = endD.getTime(), span = E - S;
+  const today = v2TodayMs();
+  const pct = ms => Math.max(0, Math.min(100, (ms - S) / span * 100));
+  const bar = (s, e, cls, label) => {
+    if (!isFinite(s) || !isFinite(e) || e <= S || s >= E || e <= s) return '';
+    const l = pct(s), r = pct(e);
+    return '<div class="v2-tl-bar ' + cls + '" style="left:' + l.toFixed(2) + '%;width:' + Math.max(0.8, r - l).toFixed(2) + '%;" title="' + escapeAttr(label) + '">' + v2Esc(label) + '</div>';
+  };
+
+  let months = '<span></span>';
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(startD.getFullYear(), startD.getMonth() + i, 1);
+    let lbl = d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '');
+    if (d.getMonth() === 0) lbl += ' ' + String(d.getFullYear()).slice(2);
+    months += '<span>' + v2Esc(lbl) + '</span>';
+  }
+
+  const sortKey = p => {
+    if (!p.organization) return Infinity;
+    if (p.contractIndefinite) return 1e15;
+    const e = v2DateMs(p.contractEnd);
+    return isFinite(e) ? e : 1e15;
+  };
+  const rows = players.slice().sort((a, b) => sortKey(a) - sortKey(b)).map(p => {
+    let bars = '';
+    let lastHistEnd = null;
+    (p.contractHistory || []).forEach(h => {
+      const s = v2DateMs(h.contractStart);
+      const e = h.contractIndefinite ? (h.archivedAt || Date.now()) : v2DateMs(h.contractEnd);
+      if (isFinite(e)) lastHistEnd = Math.max(lastHistEnd || 0, e);
+      bars += bar(isFinite(s) ? s : S, e, 'past', h.organization || 'Ancien contrat');
+    });
+    let curEnd = null;
+    if (p.organization) {
+      const s0 = v2DateMs(p.contractStart);
+      const s = isFinite(s0) ? s0 : S;
+      let e, cls, label;
+      if (p.contractIndefinite) { e = E; cls = 'ok'; label = p.organization + ' · CDI'; }
+      else if (isFinite(v2DateMs(p.contractEnd))) {
+        const endMs = v2DateMs(p.contractEnd);
+        const days = Math.round((endMs - today) / V2_DAY);
+        e = endMs + V2_DAY;
+        cls = days <= 30 ? 'crit' : (days <= 90 ? 'warn' : 'ok');
+        label = p.organization + ' · ' + (days < 0 ? 'expiré' : (days === 0 ? 'expire aujourd\'hui' : 'J-' + days));
+      } else { e = E; cls = 'ok'; label = p.organization + ' · fin non renseignée'; }
+      bars += bar(s, e, cls, label);
+      curEnd = e;
+    } else {
+      const s = lastHistEnd && lastHistEnd > S ? lastHistEnd : S;
+      bars += bar(s, today + V2_DAY, 'free', 'Free agent');
+    }
+    const offers = negotiations.filter(n => n.playerId === p.id && (n.status === 'pending' || (n.status === 'accepted' && !n.activated)));
+    if (offers.length) {
+      const os = p.organization ? Math.max(today, curEnd || E) : today + V2_DAY;
+      if (os < E) bars += bar(os, Math.min(E, os + 120 * V2_DAY), 'offer', 'Offre · ' + offers[0].orgName + (offers.length > 1 ? ' +' + (offers.length - 1) : ''));
+    }
+    return '<div class="v2-tl-row" role="button" tabindex="0" onclick="openDetail(\'' + p.id + '\')" onkeydown="if(event.key===\'Enter\')openDetail(\'' + p.id + '\')">' +
+      '<div class="v2-tl-who">' + v2MiniAvatar(p) + '<div>' + v2Esc(p.pseudo) + '<small>' + v2Esc(p.organization || 'Free agent') + '</small></div></div>' +
+      '<div class="v2-tl-track">' + bars + '</div>' +
+    '</div>';
+  }).join('');
+
+  const frac = (today - S) / span;
+  return '<div class="dash-panel v2-tl">' +
+    '<h4>Frise des contrats <span style="color:var(--text-mute);font-size:11px;font-weight:400;">12 mois · clique sur une ligne pour ouvrir la fiche</span></h4>' +
+    '<div class="v2-tl-scroll"><div class="v2-tl-inner">' +
+      '<div class="v2-tl-months">' + months + '</div>' + rows +
+      '<div class="v2-tl-today" style="left:calc(150px + (100% - 150px) * ' + frac.toFixed(4) + ');"><span>Aujourd\'hui</span></div>' +
+    '</div></div>' +
+    '<div class="v2-tl-legend">' +
+      '<span><i style="background:rgba(162,89,255,.55);"></i>Actif</span>' +
+      '<span><i style="background:rgba(255,138,61,.7);"></i>Moins de 90 jours</span>' +
+      '<span><i style="background:rgba(255,82,82,.8);"></i>Moins de 30 jours ou expiré</span>' +
+      '<span><i style="border:1px dashed var(--neon-cyan);"></i>Offre en cours</span>' +
+      '<span><i style="border:1px dashed var(--border-strong);"></i>Sans contrat</span>' +
+      '<span><i style="background:var(--bg-3);"></i>Ancien contrat</span>' +
+    '</div>' +
+  '</div>';
+}
+
+const _v2RenderCalendar = renderCalendar;
+renderCalendar = function() {
+  _v2RenderCalendar.apply(this, arguments);
+  try {
+    const cc = document.getElementById('calendarContent');
+    if (cc && !cc.querySelector('.v2-tl')) cc.insertAdjacentHTML('afterbegin', v2TimelineHtml());
+  } catch (e) { console.error(e); }
+};
+
+/* ---------------------------------------------------------------------
+   IDÉE 6 — Fiche joueur façon profil esport
+   --------------------------------------------------------------------- */
+function v2PrChartSvg(p, width) {
+  const pts = playerPoints(p);
+  if (pts.length < 2) {
+    return '<p style="color:var(--text-mute);font-size:12px;text-align:center;padding:14px 6px;">Ajoute au moins 2 rankings dans l\'onglet Données pour voir la courbe.</p>';
+  }
+  const W = Math.max(260, Math.round(width || 600)), H = 170, padT = 38, padB = 12;
+  const t0 = pts[0].dateMs, t1 = pts[pts.length - 1].dateMs || t0 + 1;
+  const vals = pts.map(x => x.value);
+  const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), range = max - min || 1;
+  const X = t => t1 === t0 ? W / 2 : (t - t0) / (t1 - t0) * W;
+  const Y = v => padT + (1 - (v - min) / range) * (H - padT - padB);
+  const line = 'M' + pts.map(q => X(q.dateMs).toFixed(1) + ',' + Y(q.value).toFixed(1)).join(' L');
+  const area = line + ' L' + W + ',' + H + ' L0,' + H + ' Z';
+  const gid = 'v2prg' + p.id.replace(/[^a-zA-Z0-9]/g, '');
+
+  const marks = (p.performances || [])
+    .map(x => ({ x, ms: v2DateMs(x.date), place: v2PlacementNum(x.placement), cash: Number(x.cash) || 0 }))
+    .filter(m => isFinite(m.ms) && m.ms >= t0 && m.ms <= t1 && ((m.place && m.place <= 10) || m.cash > 0))
+    .sort((a, b) => (a.place || 999) - (b.place || 999) || b.cash - a.cash)
+    .slice(0, 3)
+    .sort((a, b) => a.ms - b.ms);
+  const markSvg = marks.map((m, i) => {
+    const cx = X(m.ms), cy = Y(interpolateInPoints(pts, m.ms));
+    const win = m.place === 1;
+    const col = win ? 'var(--neon-yellow)' : 'var(--neon-green)';
+    let label = (m.x.cup || 'Cup');
+    if (label.length > 20) label = label.slice(0, 19) + '…';
+    if (m.place) label += ' · ' + (m.place === 1 ? '1re' : m.place + 'e');
+    const bw = Math.min(200, label.length * 6.4 + 18);
+    const bx = Math.max(0, Math.min(W - bw, cx - bw / 2));
+    const by = Math.max(0, cy - 34 - (i % 2) * 4);
+    return '<g class="mk"><line x1="' + cx.toFixed(1) + '" y1="' + (by + 22).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="' + col + '" stroke-opacity=".5" />' +
+      '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="22" rx="6" fill="var(--bg-1)" stroke="' + col + '" stroke-opacity=".6" />' +
+      '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 15).toFixed(1) + '" text-anchor="middle" fill="' + col + '" font-size="11" font-weight="700">' + v2Esc(label) + '</text>' +
+      '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5" fill="var(--bg-1)" stroke="' + col + '" stroke-width="2.5" /></g>';
+  }).join('');
+  const last = pts[pts.length - 1];
+  const pulse = V2_REDUCED ? '' : '<animate attributeName="r" values="4;8;4" dur="1.6s" repeatCount="indefinite" />';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Évolution du Power Ranking de ' + escapeAttr(p.pseudo) + '">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff3ea5" stop-opacity=".3"/><stop offset="1" stop-color="#a259ff" stop-opacity="0"/></linearGradient></defs>' +
+    '<path d="' + area + '" fill="url(#' + gid + ')" />' +
+    '<path class="line" pathLength="1" d="' + line + '" fill="none" stroke="var(--neon-pink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />' +
+    markSvg +
+    '<circle cx="' + X(last.dateMs).toFixed(1) + '" cy="' + Y(last.value).toFixed(1) + '" r="4" fill="var(--neon-pink)">' + pulse + '</circle>' +
+  '</svg>' +
+  '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-mute);margin-top:4px;"><span>' + v2Esc(formatDateShort(new Date(t0).toISOString().slice(0, 10))) + '</span><span>' + v2Esc(formatPointsCompact(min)) + ' → ' + v2Esc(formatPointsCompact(last.value)) + ' pts</span><span>' + v2Esc(formatDateShort(new Date(t1).toISOString().slice(0, 10))) + '</span></div>';
+}
+
+function v2ProfileSection(p) {
+  const m = v2Metrics(p);
+  return '<div class="detail-section"><h4>Palmarès &amp; Power Ranking</h4>' +
+    '<div class="v2-palmares">' +
+      '<div><b style="color:var(--neon-purple);">' + (m.pr ? v2Esc(formatPointsCompact(m.pr)) : '—') + '</b>PR actuel</div>' +
+      '<div><b style="color:var(--neon-cyan);">' + m.cups + '</b>Cups jouées</div>' +
+      '<div><b style="color:var(--neon-yellow);">' + v2Esc(m.best ? (m.best === 1 ? '1re' : m.best + 'e') : '—') + '</b>Meilleure place</div>' +
+      '<div><b style="color:var(--neon-green);">' + v2Esc(v2Money(m.cash)) + '</b>Gains</div>' +
+    '</div>' +
+    '<div class="v2-prchart" style="margin-top:14px;">' + v2PrChartSvg(p) + '</div>' +
+  '</div>';
+}
+
+function v2TagsHtml(p) {
+  const m = v2Metrics(p);
+  const tags = [];
+  if (m.prog > 0) tags.push(['good', 'En forme · +' + formatPointsCompact(m.prog) + ' pts sur 30 j']);
+  else if (m.prog < 0) tags.push(['warn', 'En baisse · ' + formatPointsCompact(m.prog) + ' pts sur 30 j']);
+  if ((p.performances || []).some(x => v2IsWin(x.placement))) tags.push(['gold', 'Vainqueur de cup']);
+  const cd = computeContractStatus(p);
+  if (cd && (cd.status === 'warning' || cd.status === 'expired')) tags.push(['warn', 'Contrat à renouveler']);
+  const offers = negotiations.filter(n => n.playerId === p.id && n.status === 'pending').length;
+  if (offers) tags.push(['', offers + ' négo' + (offers > 1 ? 's' : '') + ' en cours']);
+  if (p.twitch) tags.push(['', 'Streamer']);
+  if (!tags.length) return '';
+  return '<div class="v2-tags">' + tags.map(t => '<span class="v2-tag ' + t[0] + '">' + v2Esc(t[1]) + '</span>').join('') + '</div>';
+}
+
+const _v2OpenDetail = openDetail;
+openDetail = function(id) {
+  _v2OpenDetail.apply(this, arguments);
+  try {
+    const p = players.find(x => x.id === id);
+    const detail = document.getElementById('detailContent');
+    if (!p || !detail) return;
+    const header = detail.querySelector('.detail-header');
+    if (!header || header.classList.contains('v2-hero')) return;
+    header.insertAdjacentHTML('beforebegin', '<div class="v2-hero-banner" style="--hero-glow:' + v2PlayerColor(p).glow + ';"></div>');
+    header.classList.add('v2-hero');
+    header.insertAdjacentHTML('afterend', v2TagsHtml(p));
+    const first = detail.querySelector('.detail-section');
+    if (first) first.insertAdjacentHTML('beforebegin', v2ProfileSection(p));
+    const chart = detail.querySelector('.v2-prchart');
+    if (chart && chart.clientWidth) chart.innerHTML = v2PrChartSvg(p, chart.clientWidth);
+    const modal = detail.closest('.modal');
+    if (modal) modal.scrollTop = 0;
+  } catch (e) { console.error(e); }
+};
+
+/* ---------------------------------------------------------------------
+   IDÉE 9 — Transitions : pastille qui glisse, apparition décalée, squelettes
+   --------------------------------------------------------------------- */
+function v2SetupTabIndicator() {
+  const row = document.querySelector('.tabs-row');
+  if (!row || row.querySelector('.v2-tab-ind')) return;
+  const ind = document.createElement('span');
+  ind.className = 'v2-tab-ind';
+  ind.setAttribute('aria-hidden', 'true');
+  row.insertBefore(ind, row.firstChild);
+  row.classList.add('v2-ind-on');
+  ind.style.transition = 'none';
+  v2MoveTabIndicator();
+  requestAnimationFrame(() => { ind.style.transition = ''; });
+  window.addEventListener('resize', v2MoveTabIndicator);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(v2MoveTabIndicator);
+}
+function v2MoveTabIndicator() {
+  const row = document.querySelector('.tabs-row');
+  const ind = row && row.querySelector('.v2-tab-ind');
+  const a = row && row.querySelector('.tab.active');
+  if (!ind || !a) return;
+  ind.style.width = a.offsetWidth + 'px';
+  ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+}
+
+function v2Stagger(view) {
+  if (!view || V2_REDUCED) return;
+  const sel = [
+    '.grid > .card', '.grid > .v2-swipe', '.dash-stat-grid > .dash-stat',
+    '#dashboardContent > .dash-panel', '#dashboardContent > .dash-twocol > *', '#dashboardContent > div > .dash-panel',
+    '.v2-col', '.org-list > *', '.neg-list > *', '#calendarContent > *',
+  ].join(',');
+  Array.from(view.querySelectorAll(sel)).slice(0, 18).forEach((el, i) => {
+    el.classList.remove('v2-rise');
+    void el.offsetWidth;
+    el.style.setProperty('--i', i);
+    el.classList.add('v2-rise');
+    el.addEventListener('animationend', function done(ev) {
+      if (ev.target !== el) return;
+      el.classList.remove('v2-rise');
+      el.removeEventListener('animationend', done);
+    });
+  });
+}
+
+function v2ShowSkeletons() {
+  const grid = document.getElementById('grid');
+  if (grid && !grid.children.length) {
+    const sk = '<div class="card v2-sk-card" aria-hidden="true"><div style="display:flex;gap:14px;align-items:center;margin-bottom:16px;">' +
+      '<div class="v2-sk" style="width:56px;height:56px;border-radius:16px;"></div>' +
+      '<div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="v2-sk" style="height:14px;width:60%;"></div><div class="v2-sk" style="height:10px;width:35%;"></div></div></div>' +
+      '<div class="v2-sk" style="height:54px;border-radius:12px;"></div></div>';
+    grid.innerHTML = sk + sk + sk;
+  }
+  const dash = document.getElementById('dashboardContent');
+  if (dash && !dash.children.length) {
+    dash.innerHTML = '<div class="dash-stat-grid">' + '<div class="dash-stat" aria-hidden="true"><div class="v2-sk" style="height:10px;width:50%;margin-bottom:12px;"></div><div class="v2-sk" style="height:30px;width:40%;"></div></div>'.repeat(4) + '</div>';
+  }
+}
+
+/* ---------------------------------------------------------------------
+   IDÉE 8 — Version mobile : barre d'onglets, bouton +, glisser une carte
+   --------------------------------------------------------------------- */
+const V2_ICONS = {
+  dashboard: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>',
+  players: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  orgs: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>',
+  more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>',
+  data: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>',
+  notes: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg>',
+  calendar: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  settings: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  plus: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>',
+  trophy: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>',
+  deal: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12l4-4 5 3 5-3 4 4-9 7z"/></svg>',
+  search: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+  edit: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>',
+};
+
+function v2SetupMobileNav() {
+  if (document.getElementById('v2BottomNav')) return;
+  const nav = document.createElement('nav');
+  nav.id = 'v2BottomNav';
+  nav.className = 'v2-bottomnav';
+  nav.setAttribute('aria-label', 'Navigation principale');
+  nav.innerHTML =
+    '<button class="v2-bn" type="button" data-tab="dashboard" onclick="v2NavTab(\'dashboard\')">' + V2_ICONS.dashboard + 'Accueil</button>' +
+    '<button class="v2-bn" type="button" data-tab="players" onclick="v2NavTab(\'players\')">' + V2_ICONS.players + 'Joueurs</button>' +
+    '<button class="v2-fab" type="button" id="v2Fab" aria-label="Action rapide" onclick="v2OpenSheet(\'actions\')">' + V2_ICONS.plus + '</button>' +
+    '<button class="v2-bn" type="button" data-tab="orgs" onclick="v2NavTab(\'orgs\')">' + V2_ICONS.orgs + 'Négos</button>' +
+    '<button class="v2-bn" type="button" data-tab="more" onclick="v2OpenSheet(\'more\')">' + V2_ICONS.more + 'Plus</button>';
+  document.body.appendChild(nav);
+
+  const sheet = document.createElement('div');
+  sheet.id = 'v2Sheet';
+  sheet.className = 'v2-sheet-wrap';
+  sheet.innerHTML = '<div class="v2-sheet-dim" onclick="v2CloseSheet()"></div><div class="v2-sheet" role="dialog" aria-modal="true" aria-labelledby="v2SheetTitle"><div class="grab"></div><div id="v2SheetBody"></div></div>';
+  document.body.appendChild(sheet);
+  v2UpdateMobileNav();
+}
+
+function v2UpdateMobileNav() {
+  const nav = document.getElementById('v2BottomNav');
+  if (!nav) return;
+  const inMore = ['data', 'notes', 'calendar'].indexOf(currentTab) >= 0;
+  nav.querySelectorAll('.v2-bn').forEach(b => {
+    const on = b.dataset.tab === currentTab || (b.dataset.tab === 'more' && inMore);
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+function v2NavTab(t) { v2CloseSheet(); switchTab(t); window.scrollTo({ top: 0, behavior: V2_REDUCED ? 'auto' : 'smooth' }); }
+
+function v2OpenSheet(kind) {
+  const wrap = document.getElementById('v2Sheet');
+  const body = document.getElementById('v2SheetBody');
+  if (!wrap || !body) return;
+  if (wrap.classList.contains('open') && wrap.dataset.kind === kind) { v2CloseSheet(); return; }
+  wrap.dataset.kind = kind;
+  const btn = (icon, label, action, color) =>
+    '<button type="button" onclick="v2CloseSheet();' + action + '"><span style="color:' + color + ';">' + icon + '</span>' + v2Esc(label) + '</button>';
+  if (kind === 'actions') {
+    body.innerHTML = '<h4 id="v2SheetTitle">Action rapide</h4><p>Que veux-tu ajouter ?</p><div class="v2-qa">' +
+      btn(V2_ICONS.players, 'Nouveau joueur', 'openAddModal()', 'var(--neon-purple)') +
+      btn(V2_ICONS.data, 'Saisir un PR ou une cup', 'v2QuickData()', 'var(--neon-cyan)') +
+      btn(V2_ICONS.deal, 'Nouvelle négo', 'openNegFormModal()', 'var(--neon-orange)') +
+      btn(V2_ICONS.notes, 'Note sur un joueur', 'v2QuickNote()', 'var(--neon-green)') +
+      btn(V2_ICONS.orgs, 'Nouvelle organisation', 'openOrgFormModal()', 'var(--neon-yellow)') +
+      btn(V2_ICONS.search, 'Rechercher', 'openSearchPalette()', 'var(--neon-pink)') +
+    '</div>';
+  } else {
+    body.innerHTML = '<h4 id="v2SheetTitle">Plus</h4><p>Les autres onglets</p><div class="v2-qa">' +
+      btn(V2_ICONS.data, 'Données', 'v2NavTab(\'data\')', 'var(--neon-cyan)') +
+      btn(V2_ICONS.notes, 'Notes', 'v2NavTab(\'notes\')', 'var(--neon-green)') +
+      btn(V2_ICONS.calendar, 'Calendrier et contrats', 'v2NavTab(\'calendar\')', 'var(--neon-pink)') +
+      btn(V2_ICONS.settings, 'Paramètres', 'openSettingsModal()', 'var(--text-dim)') +
+    '</div>';
+  }
+  wrap.classList.add('open');
+  const fab = document.getElementById('v2Fab');
+  if (fab) fab.classList.toggle('open', kind === 'actions');
+  const first = body.querySelector('button');
+  if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
+}
+function v2CloseSheet() {
+  const wrap = document.getElementById('v2Sheet');
+  if (wrap) wrap.classList.remove('open');
+  const fab = document.getElementById('v2Fab');
+  if (fab) fab.classList.remove('open');
+}
+function v2QuickData() {
+  if (players.length === 1) { openDataModal(players[0].id); return; }
+  switchTab('data');
+  showToast('Choisis le joueur concerné', 'info');
+}
+function v2QuickNote() {
+  if (players.length === 1) { openNotesModal(players[0].id); return; }
+  switchTab('notes');
+  showToast('Choisis le joueur concerné', 'info');
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const wrap = document.getElementById('v2Sheet');
+    if (wrap && wrap.classList.contains('open')) v2CloseSheet();
+  }
+});
+
+// Glisser une carte joueur vers la gauche (écrans tactiles étroits)
+function v2IsTouchNarrow() {
+  return window.matchMedia && window.matchMedia('(max-width: 700px)').matches && window.matchMedia('(hover: none)').matches;
+}
+function v2EnableSwipe() {
+  if (!v2IsTouchNarrow()) return;
+  const grid = document.getElementById('grid');
+  if (!grid) return;
+  Array.from(grid.children).forEach(card => {
+    if (!card.classList.contains('card') || card.classList.contains('v2-sk-card')) return;
+    const m = (card.getAttribute('onclick') || '').match(/'([^']+)'/);
+    if (!m) return;
+    const id = m[1];
+    const wrap = document.createElement('div');
+    wrap.className = 'v2-swipe';
+    wrap.innerHTML = '<div class="v2-swipe-tray">' +
+      '<button type="button" style="background:#7c3aed;" onclick="openNotesModal(\'' + id + '\')">' + V2_ICONS.notes + 'Notes</button>' +
+      '<button type="button" style="background:#0891b2;" onclick="openDataModal(\'' + id + '\')">' + V2_ICONS.data + 'Données</button>' +
+      '<button type="button" style="background:#db2777;" onclick="openEditModal(\'' + id + '\')">' + V2_ICONS.edit + 'Modifier</button>' +
+    '</div>';
+    card.parentNode.insertBefore(wrap, card);
+    wrap.appendChild(card);
+    card.style.touchAction = 'pan-y';
+    const OPEN = -216;
+    let sx = 0, sy = 0, dx = 0, base = 0, active = false, horiz = null, moved = false;
+    wrap.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.v2-swipe-tray')) return;
+      const t = e.touches[0];
+      sx = t.clientX; sy = t.clientY; dx = 0; horiz = null; moved = false; active = true;
+      base = wrap.classList.contains('open') ? OPEN : 0;
+      grid.querySelectorAll('.v2-swipe.open').forEach(w => { if (w !== wrap) { w.classList.remove('open'); w.querySelector('.card').style.transform = ''; } });
+    }, { passive: true });
+    wrap.addEventListener('touchmove', (e) => {
+      if (!active) return;
+      const t = e.touches[0];
+      const ddx = t.clientX - sx, ddy = t.clientY - sy;
+      if (horiz === null && (Math.abs(ddx) > 8 || Math.abs(ddy) > 8)) horiz = Math.abs(ddx) > Math.abs(ddy);
+      if (!horiz) return;
+      moved = true;
+      dx = ddx;
+      wrap.classList.add('dragging');
+      card.style.transform = 'translateX(' + Math.max(OPEN - 20, Math.min(0, base + dx)) + 'px)';
+    }, { passive: true });
+    wrap.addEventListener('touchend', () => {
+      if (!active) return;
+      active = false;
+      wrap.classList.remove('dragging');
+      if (!horiz) return;
+      const open = base + dx < OPEN / 2;
+      wrap.classList.toggle('open', open);
+      card.style.transform = open ? 'translateX(' + OPEN + 'px)' : '';
+    });
+    wrap.addEventListener('click', (e) => {
+      if (e.target.closest('.v2-swipe-tray')) return;
+      if (moved || wrap.classList.contains('open')) {
+        e.stopPropagation(); e.preventDefault();
+        if (!moved) { wrap.classList.remove('open'); card.style.transform = ''; }
+        moved = false;
+      }
+    }, true);
+  });
+}
+
+const _v2RenderPlayersGrid = renderPlayersGrid;
+renderPlayersGrid = function() {
+  _v2RenderPlayersGrid.apply(this, arguments);
+  try { v2EnableSwipe(); } catch (e) { console.error(e); }
+};
+
+/* ---------------------------------------------------------------------
+   Changement d'onglet : pastille, apparition décalée, barre mobile
+   --------------------------------------------------------------------- */
+const _v2SwitchTab = switchTab;
+switchTab = function(name) {
+  if (name === 'dashboard') v2DashAnimate = true;
+  _v2SwitchTab.apply(this, arguments);
+  try {
+    v2MoveTabIndicator();
+    v2UpdateMobileNav();
+    v2Stagger(document.getElementById('view-' + name));
+  } catch (e) { console.error(e); }
+};
+
+/* ---------------------------------------------------------------------
+   Initialisation V2 (avant bootApp)
+   --------------------------------------------------------------------- */
+(function v2Init() {
+  try {
+    v2ToastStack();
+    v2SetupTabIndicator();
+    v2SetupMobileNav();
+    v2SetupNegForm();
+    v2SetupPipeline();
+    v2ShowSkeletons();
+  } catch (e) { console.error('V2 init', e); }
+})();
+
 
 /* ============================================================
    INIT
