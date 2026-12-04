@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shayex Manager · Refonte inspirée d'EasyUI, thème Shayex</title>
+<style>
+  :root {
+    --bg: #fafafa; --s: #ffffff; --m: #f4f4f5; --m2: #ececee; --b: #e7e7ea; --b2: #d9d9de;
+    --t: #0a0a0a; --d: #5f5f6b; --mu: #a1a1aa;
+    --acc: #a259ff; --acc2: #ff3ea5; --grad: linear-gradient(135deg, #a259ff, #ff3ea5);
+    --pos: #16a34a; --pos-bg: #e9f8ef; --neg: #ff5252; --neg-bg: #fdecef; --warn: #d97706; --warn-bg: #fdf3e2;
+    --sh: 0 1px 2px rgba(10,10,10,.04), 0 4px 14px rgba(10,10,10,.05);
+    --sh2: 0 10px 40px rgba(10,10,10,.12), 0 2px 6px rgba(10,10,10,.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #07070b; color: var(--t); -webkit-font-smoothing: antialiased; padding: 40px 0 80px; font-feature-settings: "tnum" 1; }
+  .mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+  .wrap { width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+  .intro { padding: 0 8px; }
+  .intro .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mu); font-weight: 600; }
+  .intro h1 { font-size: 44px; letter-spacing: -0.035em; font-weight: 600; margin-top: 10px; line-height: 1.05; }
+  .intro p { color: var(--d); margin-top: 12px; font-size: 15px; max-width: 820px; line-height: 1.55; }
+
+  .idea { background: var(--s); border: 1px solid var(--b); border-radius: 28px; padding: 34px 36px 32px; box-shadow: var(--sh); }
+  .idea-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
+  .num { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: var(--t); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
+  .idea-head h2 { font-size: 24px; letter-spacing: -0.025em; font-weight: 600; }
+  .idea-head p { color: var(--d); font-size: 14px; margin-top: 6px; line-height: 1.55; max-width: 980px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chips span { font-size: 11.5px; font-weight: 500; padding: 4px 9px; border-radius: 999px; background: var(--m); border: 1px solid var(--b); color: var(--d); }
+  .chips span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--t); margin-right: 6px; vertical-align: 1px; }
+  .stage { background: var(--m); border: 1px solid var(--b); border-radius: 20px; padding: 26px; position: relative; overflow: hidden; }
+  .note { margin-top: 14px; font-size: 13px; color: var(--d); display: flex; gap: 22px; }
+  .note b { color: var(--t); font-weight: 600; }
+
+  /* ---------- briques communes ---------- */
+  .app { display: grid; grid-template-columns: 216px 1fr; background: var(--s); border: 1px solid var(--b); border-radius: 18px; overflow: hidden; box-shadow: var(--sh2); }
+  .side { border-right: 1px solid var(--b); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; background: #fcfcfc; }
+  .brand { display: flex; align-items: center; gap: 9px; padding: 6px 8px 14px; font-weight: 600; font-size: 14px; }
+  .logo { width: 26px; height: 26px; border-radius: 8px; background: var(--t); color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  .nav-sec { font-size: 10.5px; color: var(--mu); letter-spacing: .08em; text-transform: uppercase; padding: 12px 10px 6px; font-weight: 600; }
+  .nav { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; font-size: 13px; color: var(--d); position: relative; }
+  .nav svg { flex: 0 0 auto; }
+  .nav.on { background: var(--m2); color: var(--t); font-weight: 500; }
+  .nav.hov { background: var(--m); }
+  .nav .cnt { margin-left: auto; font-size: 11px; color: var(--mu); background: var(--m); border: 1px solid var(--b); border-radius: 6px; padding: 0 6px; }
+  .kbd { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 10.5px; color: var(--d); background: var(--s); border: 1px solid var(--b); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; }
+  .main { padding: 16px 22px 22px; min-width: 0; }
+  .topbar { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--b); margin-bottom: 18px; position: relative; }
+  .crumb { font-size: 13px; color: var(--mu); display: flex; gap: 8px; align-items: center; }
+  .crumb b { color: var(--t); font-weight: 500; }
+  .search { margin-left: auto; flex: 0 0 auto; display: flex; align-items: center; gap: 8px; background: var(--m); border: 1px solid var(--b); border-radius: 999px; padding: 6px 8px 6px 12px; font-size: 12.5px; color: var(--mu); width: 210px; }
+  .icon-btn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--b); display: grid; place-items: center; background: var(--s); position: relative; color: var(--d); }
+  .icon-btn .dot { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--neg); color: #fff; font-size: 10px; font-weight: 600; display: grid; place-items: center; padding: 0 4px; border: 2px solid var(--s); }
+  .island { margin-left: 18px; background: #0a0a0a; color: #fff; border-radius: 999px; padding: 6px 14px 6px 8px; display: flex; align-items: center; gap: 9px; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .island .pulse { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 4px rgba(245,158,11,.25); }
+  .island .av { width: 22px; height: 22px; font-size: 9px; border-radius: 50%; }
+  .island small { color: #a1a1aa; }
+  .h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; }
+  .sub { font-size: 13px; color: var(--d); margin-top: 3px; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--t); background: var(--t); color: #fff; white-space: nowrap; }
+  .btn.ghost { background: var(--s); color: var(--t); border-color: var(--b2); }
+  .btn.sm { padding: 6px 11px; font-size: 12px; }
+  .card { background: var(--s); border: 1px solid var(--b); border-radius: 14px; padding: 14px 16px; }
+  .card h5 { font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card h5 small { font-weight: 400; color: var(--mu); font-size: 12px; }
+  .lbl { font-size: 12px; color: var(--d); }
+  .delta { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; display: inline-flex; align-items: center; gap: 3px; }
+  .delta.up { color: var(--pos); background: var(--pos-bg); }
+  .delta.dn { color: var(--neg); background: var(--neg-bg); }
+  .delta.wa { color: var(--warn); background: var(--warn-bg); }
+  .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 11px; color: #fff; flex: 0 0 auto; }
+  .a1 { background: linear-gradient(135deg, #a259ff, #ff3ea5); } .a2 { background: linear-gradient(135deg, #06b6d4, #22c55e); }
+  .a3 { background: linear-gradient(135deg, #f97316, #ec4899); } .a4 { background: linear-gradient(135deg, #ec4899, #eab308); }
+  .a5 { background: linear-gradient(135deg, #3b82f6, #a855f7); }
+  .seg { display: inline-flex; background: var(--m); border: 1px solid var(--b); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg span { font-size: 12px; padding: 4px 11px; border-radius: 999px; color: var(--d); font-weight: 500; }
+  .seg span.on { background: var(--s); color: var(--t); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--b); color: var(--d); background: var(--s); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .tag i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .callout { position: absolute; font-size: 11px; font-weight: 600; color: #fff; background: var(--grad); padding: 4px 9px; border-radius: 999px; box-shadow: 0 6px 16px rgba(162,89,255,.35); white-space: nowrap; z-index: 6; }
+
+  /* ---------- 18 dashboard ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat .top { display: flex; justify-content: space-between; align-items: center; }
+  .stat .v { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; margin-top: 6px; }
+  .stat .p { font-size: 11.5px; color: var(--mu); }
+  .stat svg { display: block; width: 100%; height: 38px; margin-top: 8px; }
+  .row2 { display: grid; grid-template-columns: 1.7fr 1fr; gap: 12px; margin-top: 12px; }
+  .area { position: relative; height: 196px; margin-top: 10px; }
+  .area svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .tip { position: absolute; background: var(--t); color: #fff; font-size: 11.5px; border-radius: 9px; padding: 7px 10px; box-shadow: var(--sh2); white-space: nowrap; }
+  .tip b { display: block; font-size: 14px; }
+  .split { display: flex; height: 10px; border-radius: 6px; overflow: hidden; gap: 2px; margin: 12px 0 10px; }
+  .split i { display: block; height: 100%; }
+  .legend-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-top: 1px solid var(--b); }
+  .legend-row span { display: flex; align-items: center; gap: 7px; color: var(--d); }
+  .legend-row span i { width: 8px; height: 8px; border-radius: 3px; }
+
+  /* ---------- 19 sombre ---------- */
+  .dark { --bg: #09090b; --s: #111113; --m: #18181b; --m2: #232327; --b: #27272a; --b2: #3a3a40; --t: #fafafa; --d: #a1a1aa; --mu: #71717a; --pos-bg: rgba(22,163,74,.15); --neg-bg: rgba(225,29,72,.15); --warn-bg: rgba(217,119,6,.15); --pos: #4ade80; --neg: #fb7185; --warn: #fbbf24; }
+  .dark .side { background: #0d0d0f; }
+  .dark .btn { background: #fafafa; color: #0a0a0a; border-color: #fafafa; }
+  .dark .btn.ghost { background: var(--s); color: var(--t); border-color: var(--b2); }
+  .dot-bg { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.4px); background-size: 16px 16px; -webkit-mask: radial-gradient(500px 300px at 70% 30%, #000, transparent 75%); mask: radial-gradient(500px 300px at 70% 30%, #000, transparent 75%); pointer-events: none; }
+  .spot { position: relative; overflow: hidden; }
+  .spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(240px circle at 70% 30%, rgba(255,255,255,.09), transparent 60%); }
+  .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(180px circle at 70% 30%, rgba(255,255,255,.55), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .neon { position: relative; font: inherit; font-size: 13px; font-weight: 500; color: #fff; background: #0f0f12; border: 0; border-radius: 999px; padding: 10px 18px; isolation: isolate; display: inline-flex; gap: 8px; align-items: center; }
+  .neon::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from 210deg, transparent 0 62%, #a259ff 72%, #ff3ea5 80%, transparent 88%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: -1; }
+  .neon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.1); z-index: -2; }
+  .toggle { width: 54px; height: 30px; border-radius: 999px; background: #27272a; position: relative; border: 1px solid #3a3a40; }
+  .toggle i { position: absolute; top: 3px; left: 3px; width: 34px; height: 22px; border-radius: 999px; background: #fafafa; display: grid; place-items: center; }
+  .theme-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--b); box-shadow: var(--sh2); }
+  .tpane { padding: 22px; position: relative; min-height: 300px; }
+
+  /* ---------- 20 tableau ---------- */
+  .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  .tbl th { text-align: left; font-size: 11.5px; font-weight: 500; color: var(--mu); padding: 9px 10px; border-bottom: 1px solid var(--b); white-space: nowrap; }
+  .tbl td { padding: 9px 10px; border-bottom: 1px solid var(--b); vertical-align: middle; white-space: nowrap; }
+  .tbl tr.sel td { background: #f7f5ff; }
+  .tbl .rn { text-align: right; font-variant-numeric: tabular-nums; }
+  .cb { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--b2); display: grid; place-items: center; background: var(--s); }
+  .cb.on { background: var(--t); border-color: var(--t); }
+  .who { display: flex; align-items: center; gap: 10px; }
+  .who b { font-weight: 500; display: block; } .who small { color: var(--mu); font-size: 11.5px; }
+  .exp td { background: #fbfbfc; }
+  .exp-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 4px 0 4px 36px; }
+  .exp-box div { background: var(--s); border: 1px solid var(--b); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--d); white-space: normal; }
+  .exp-box b { color: var(--t); font-weight: 500; display: block; margin-bottom: 4px; font-size: 12.5px; }
+  .basket { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); background: #0a0a0a; color: #fff; border-radius: 16px; padding: 8px 8px 8px 16px; display: flex; align-items: center; gap: 6px; font-size: 13px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .basket .cnt { background: #fff; color: #0a0a0a; border-radius: 999px; font-weight: 600; font-size: 12px; padding: 1px 8px; margin-right: 6px; }
+  .basket span.a { padding: 7px 11px; border-radius: 10px; color: #e4e4e7; }
+  .basket span.a.hl { background: #27272a; color: #fff; }
+  .basket span.a.del { color: #fb7185; }
+  .peek { position: absolute; width: 280px; background: var(--s); border: 1px solid var(--b); border-radius: 14px; box-shadow: var(--sh2); padding: 14px; font-size: 12.5px; z-index: 5; }
+  .avstack { display: flex; }
+  .avstack .av { border: 2px solid var(--s); margin-left: -8px; }
+  .avstack .av:first-child { margin-left: 0; }
+  .avstack .av.big { transform: translateY(-4px) scale(1.15); z-index: 2; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+
+  /* ---------- 21 fiche ---------- */
+  .ghost-card { border: 1.5px dashed var(--b2); border-radius: 14px; padding: 12px; display: flex; gap: 10px; align-items: center; background: var(--s); width: 190px; }
+  .dialog { background: var(--s); border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.22); border: 1px solid var(--b); overflow: hidden; }
+  .cover { height: 120px; position: relative; background:
+      radial-gradient(260px 140px at 20% 120%, #ff3ea5, transparent 70%),
+      radial-gradient(300px 160px at 80% -20%, #a259ff, transparent 70%),
+      radial-gradient(240px 160px at 55% 60%, #3b82f6, transparent 70%), #1a1033; }
+  .cover::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1.3px); background-size: 12px 12px; opacity: .5; }
+  .pf { padding: 0 24px 20px; }
+  .pf .big-av { width: 84px; height: 84px; font-size: 26px; border: 4px solid var(--s); margin-top: -42px; position: relative; z-index: 2; }
+  .verified { width: 16px; height: 16px; border-radius: 50%; background: #3b82f6; display: inline-grid; place-items: center; vertical-align: 2px; margin-left: 4px; }
+  .pf-stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--b); border-radius: 12px; margin-top: 14px; }
+  .pf-stats div { padding: 10px 12px; border-right: 1px solid var(--b); }
+  .pf-stats div:last-child { border-right: 0; }
+  .pf-stats b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .pf-stats span { font-size: 11.5px; color: var(--mu); }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--b); margin: 16px 0 14px; position: relative; }
+  .tabs span { font-size: 13px; padding: 8px 12px; color: var(--d); position: relative; }
+  .tabs span.on { color: var(--t); font-weight: 500; }
+  .tabs span.on::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--t); border-radius: 2px; }
+  .tl { position: relative; padding-left: 22px; }
+  .tl::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--t) 65%, var(--b) 65%); border-radius: 2px; }
+  .tl-it { position: relative; padding: 0 0 14px; font-size: 12.5px; }
+  .tl-it::before { content: ""; position: absolute; left: -21px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--s); border: 2px solid var(--t); }
+  .tl-it.now::before { background: var(--t); box-shadow: 0 0 0 5px rgba(10,10,10,.1); }
+  .tl-it.fut::before { border-color: var(--b2); }
+  .tl-it b { font-weight: 500; display: block; } .tl-it small { color: var(--mu); }
+  .splitbtn { display: inline-flex; border-radius: 999px; background: var(--t); color: #fff; font-size: 13px; font-weight: 500; overflow: visible; position: relative; }
+  .splitbtn span { padding: 8px 14px; }
+  .splitbtn span + span { border-left: 1px solid #3f3f46; padding: 8px 10px; }
+  .menu { position: absolute; background: var(--s); border: 1px solid var(--b); border-radius: 12px; box-shadow: var(--sh2); padding: 5px; font-size: 12.5px; min-width: 190px; z-index: 4; }
+  .menu div { padding: 7px 10px; border-radius: 8px; display: flex; justify-content: space-between; gap: 18px; color: var(--t); }
+  .menu div.hl { background: var(--m); }
+  .menu div small { color: var(--mu); }
+
+  /* ---------- 22 négos ---------- */
+  .funnel { display: flex; align-items: center; gap: 0; height: 150px; margin-top: 12px; }
+  .fstage { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .fbar { background: var(--t); border-radius: 10px; margin: 0 auto; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; padding: 10px 12px; color: #fff; }
+  .fbar b { font-size: 20px; font-weight: 600; } .fbar small { font-size: 11px; opacity: .7; }
+  .bridge { width: 46px; flex: 0 0 auto; position: relative; display: flex; align-items: center; justify-content: center; }
+  .loss { font-size: 10.5px; font-weight: 600; color: var(--neg); background: var(--neg-bg); padding: 2px 6px; border-radius: 999px; position: relative; z-index: 2; }
+  .steps { display: flex; align-items: center; gap: 0; margin: 6px 0 4px; }
+  .step { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; color: var(--d); width: 74px; text-align: center; }
+  .step i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--b2); background: var(--s); font-style: normal; font-size: 11px; font-weight: 600; color: var(--mu); }
+  .step.done i { background: var(--t); border-color: var(--t); color: #fff; }
+  .step.cur i { border-color: var(--t); color: var(--t); box-shadow: 0 0 0 5px rgba(10,10,10,.08); }
+  .step.cur { color: var(--t); font-weight: 500; }
+  .sline { flex: 1; height: 2px; background: var(--b2); margin-bottom: 20px; border-radius: 2px; }
+  .sline.done { background: var(--t); }
+  .morph { display: flex; gap: 10px; align-items: center; }
+  .morph .btn { min-width: 150px; justify-content: center; }
+  .drag { position: relative; height: 50px; border-radius: 999px; background: var(--m); border: 1px solid var(--b); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--d); }
+  .drag .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: linear-gradient(90deg, rgba(22,163,74,.08), rgba(22,163,74,.22)); }
+  .drag .knob { position: absolute; left: calc(62% - 46px); top: 4px; width: 42px; height: 40px; border-radius: 999px; background: var(--pos); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(22,163,74,.4); }
+  .paid { text-align: center; padding: 18px 16px; }
+  .paid .ok { width: 58px; height: 58px; border-radius: 50%; background: var(--pos-bg); display: grid; place-items: center; margin: 0 auto 10px; }
+  .rocket-dots i { position: absolute; width: 6px; height: 10px; border-radius: 2px; }
+
+  /* ---------- 23 formulaires ---------- */
+  .modal { width: 560px; margin: 0 auto; background: var(--s); border-radius: 20px; border: 1px solid var(--b); box-shadow: 0 30px 80px rgba(0,0,0,.18); padding: 22px; position: relative; }
+  .field { margin-top: 12px; position: relative; }
+  .field label { display: block; font-size: 12.5px; font-weight: 500; margin-bottom: 6px; }
+  .inp { height: 38px; border-radius: 10px; border: 1px solid var(--b2); background: var(--s); display: flex; align-items: center; padding: 0 12px; font-size: 13px; gap: 8px; }
+  .inp.focus { border-color: var(--t); box-shadow: 0 0 0 4px rgba(10,10,10,.07); }
+  .inp.err { border-color: var(--neg); box-shadow: 0 0 0 4px rgba(225,29,72,.08); }
+  .inp .ph { color: var(--mu); }
+  .errmsg { font-size: 11.5px; color: var(--neg); margin-top: 5px; display: flex; gap: 5px; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .upload { border: 1.5px dashed var(--b2); border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 14px; background: var(--m); }
+  .upload .prog { flex: 1; }
+  .upload .bar { height: 5px; border-radius: 5px; background: var(--m2); overflow: hidden; margin-top: 6px; }
+  .upload .bar i { display: block; height: 100%; width: 72%; background: var(--t); border-radius: 5px; }
+  .combo { position: absolute; left: 0; right: 0; top: 66px; z-index: 5; }
+  .combo div u { text-decoration: none; background: linear-gradient(transparent 62%, rgba(162,89,255,.28) 62%); }
+  .cal { position: absolute; z-index: 5; width: 270px; padding: 12px; }
+  .cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font-size: 11.5px; text-align: center; margin-top: 8px; }
+  .cal-g span { padding: 6px 0; border-radius: 8px; color: var(--t); }
+  .cal-g span.h { color: var(--mu); font-size: 10.5px; }
+  .cal-g span.o { color: var(--mu); }
+  .cal-g span.r { background: var(--m); border-radius: 0; }
+  .cal-g span.s { background: var(--t); color: #fff; border-radius: 8px; }
+  .sw { width: 40px; height: 24px; border-radius: 999px; background: var(--t); position: relative; flex: 0 0 auto; }
+  .sw i { position: absolute; right: 3px; top: 3px; width: 24px; height: 18px; border-radius: 999px; background: #fff; }
+  .opt-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+
+  /* ---------- 24 calendrier ---------- */
+  .planner { display: grid; grid-template-columns: 1fr 250px; gap: 14px; }
+  .week { display: grid; grid-template-columns: 48px repeat(5, 1fr); background: var(--s); border: 1px solid var(--b); border-radius: 14px; overflow: hidden; font-size: 11.5px; }
+  .week .hd { padding: 9px 8px; border-bottom: 1px solid var(--b); color: var(--d); font-weight: 500; text-align: center; }
+  .week .hd b { display: block; font-size: 16px; color: var(--t); font-weight: 600; }
+  .week .hd.today b { background: var(--t); color: #fff; border-radius: 999px; width: 28px; height: 28px; line-height: 28px; margin: 2px auto 0; }
+  .week .col { position: relative; border-left: 1px solid var(--b); height: 300px; background-image: linear-gradient(var(--b) 1px, transparent 1px); background-size: 100% 50px; }
+  .week .hours { position: relative; height: 300px; }
+  .week .hours span { position: absolute; right: 6px; font-size: 10.5px; color: var(--mu); }
+  .blk { position: absolute; left: 4px; right: 4px; border-radius: 8px; padding: 5px 7px; font-size: 11px; line-height: 1.3; border-left: 3px solid; }
+  .blk b { font-weight: 600; display: block; }
+  .blk.moving { box-shadow: 0 14px 30px rgba(0,0,0,.18); transform: rotate(-1.5deg) translateY(-4px); z-index: 3; }
+  .allday { position: absolute; left: 4px; right: 4px; top: 4px; font-size: 10.5px; padding: 3px 6px; border-radius: 6px; background: var(--neg-bg); color: var(--neg); font-weight: 600; }
+  .agenda .it { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--b); font-size: 12.5px; }
+  .agenda .it:last-child { border: 0; }
+  .agenda .grip { color: var(--mu); }
+  .agenda .it b { font-weight: 500; display: block; } .agenda .it small { color: var(--mu); }
+
+  /* ---------- 25 retours ---------- */
+  .fb { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .toastx { background: var(--t); color: #fff; border-radius: 14px; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; box-shadow: var(--sh2); }
+  .ring { width: 26px; height: 26px; flex: 0 0 auto; }
+  .stack { position: relative; height: 110px; }
+  .stack .n { position: absolute; left: 0; right: 0; background: var(--s); border: 1px solid var(--b); border-radius: 14px; padding: 12px 14px; box-shadow: var(--sh); font-size: 12.5px; display: flex; gap: 10px; align-items: center; }
+  .stack .n b { font-weight: 500; display: block; } .stack .n small { color: var(--mu); }
+  .alert { background: var(--warn-bg); border: 1px solid rgba(217,119,6,.25); color: #8a4b00; border-radius: 12px; padding: 12px 14px; font-size: 12.5px; display: flex; gap: 10px; align-items: flex-start; }
+  .pix { position: relative; height: 92px; }
+  .pix i { position: absolute; width: 5px; height: 5px; border-radius: 1px; }
+  .sk { background: linear-gradient(90deg, var(--m) 0%, var(--m2) 40%, var(--m) 80%); background-size: 200% 100%; border-radius: 8px; animation: sh 1.4s linear infinite; }
+  @keyframes sh { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .loaders { display: flex; gap: 18px; align-items: center; }
+
+  /* ---------- 26 mobile ---------- */
+  .phones { display: flex; gap: 28px; justify-content: center; }
+  .phone { width: 290px; height: 590px; border-radius: 44px; background: #0a0a0a; padding: 10px; box-shadow: 0 30px 60px rgba(0,0,0,.25); position: relative; }
+  .screen { width: 100%; height: 100%; border-radius: 35px; background: var(--bg); overflow: hidden; position: relative; }
+  .di { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; border-radius: 999px; height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 6px; font-size: 11px; z-index: 5; white-space: nowrap; }
+  .di.wide { width: 250px; height: 58px; border-radius: 26px; padding: 0 14px 0 8px; }
+  .scr-pad { padding: 58px 16px 0; }
+  .dock { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.78); backdrop-filter: blur(16px); border: 1px solid var(--b); border-radius: 22px; display: flex; gap: 4px; padding: 6px; box-shadow: var(--sh2); }
+  .dock span { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: var(--d); }
+  .dock span.on { background: var(--t); color: #fff; }
+  .dock span.big { transform: scale(1.18) translateY(-4px); background: var(--grad); color: #fff; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--s); border-radius: 26px 26px 0 0; box-shadow: 0 -20px 50px rgba(0,0,0,.18); padding: 10px 16px 22px; }
+  .sheet .grab { width: 40px; height: 5px; border-radius: 5px; background: var(--b2); margin: 0 auto 12px; }
+  .dim { position: absolute; inset: 0; background: rgba(10,10,10,.35); }
+  .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .qa div { background: var(--m); border-radius: 14px; padding: 12px; font-size: 12.5px; font-weight: 500; }
+  .qa div svg { display: block; margin-bottom: 8px; }
+  .tray { position: absolute; left: 12px; right: 12px; bottom: 14px; background: #0a0a0a; color: #fff; border-radius: 18px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+  .tray span { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; color: #d4d4d8; }
+  .mcard { background: var(--s); border: 1px solid var(--b); border-radius: 16px; padding: 12px; display: flex; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .mcard b { font-weight: 500; display: block; } .mcard small { color: var(--mu); font-size: 11.5px; }
+  .mcard.sel { border-color: var(--t); box-shadow: 0 0 0 1px var(--t); }
+
+  /* ---------- 27 ⌘K ---------- */
+  .palette { width: 620px; margin: 0 auto; background: var(--s); border: 1px solid var(--b); border-radius: 18px; box-shadow: 0 40px 100px rgba(0,0,0,.22); overflow: hidden; position: relative; z-index: 2; }
+  .palette .q { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--b); font-size: 15px; }
+  .palette .grp { font-size: 11px; color: var(--mu); font-weight: 500; padding: 10px 16px 4px; letter-spacing: .04em; }
+  .palette .it { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin: 0 6px; border-radius: 10px; font-size: 13px; }
+  .palette .it.hl { background: var(--m); }
+  .palette .it .r { margin-left: auto; display: flex; gap: 6px; align-items: center; color: var(--mu); font-size: 11.5px; }
+  .palette .ft { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--b); font-size: 11.5px; color: var(--mu); background: #fcfcfc; }
+  .tour { position: absolute; z-index: 3; }
+  .tour .hole { position: absolute; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(10,10,10,.45); }
+  .tour .pop { position: absolute; width: 250px; background: var(--s); border-radius: 14px; padding: 14px; box-shadow: var(--sh2); font-size: 12.5px; }
+  .intro-loader { background: #0a0a0a; color: #fff; border-radius: 18px; height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .intro-loader .w { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; }
+  .intro-loader .ghost { position: absolute; font-size: 40px; font-weight: 600; opacity: .12; filter: blur(4px); }
+  .intro-loader .pb { position: absolute; left: 30%; right: 30%; bottom: 26px; height: 2px; background: #27272a; border-radius: 2px; overflow: hidden; }
+  .intro-loader .pb i { display: block; height: 100%; width: 64%; background: #fff; }
+
+  /* ---------- 28 connexion ---------- */
+  .login-wrap { display: grid; grid-template-columns: 1.1fr 1fr; border-radius: 18px; overflow: hidden; border: 1px solid var(--b); box-shadow: var(--sh2); }
+  .space { background: radial-gradient(400px 260px at 30% 30%, rgba(162,89,255,.35), transparent 70%), radial-gradient(400px 300px at 80% 90%, rgba(255,62,165,.25), transparent 70%), #05050a; position: relative; overflow: hidden; color: #fff; padding: 34px; min-height: 420px; }
+  .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; }
+  .meteor { position: absolute; width: 140px; height: 1.5px; background: linear-gradient(90deg, rgba(255,255,255,.9), transparent); transform: rotate(-35deg); transform-origin: left; }
+  .meteor::before { content: ""; position: absolute; left: -2px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; }
+  .glitch { position: relative; font-size: 46px; font-weight: 700; letter-spacing: -0.03em; }
+  .glitch::before, .glitch::after { content: attr(data-t); position: absolute; left: 0; top: 0; }
+  .glitch::before { color: #22d3ee; transform: translate(-2px, 0); clip-path: inset(10% 0 55% 0); opacity: .85; }
+  .glitch::after { color: #ff3ea5; transform: translate(2px, 0); clip-path: inset(58% 0 8% 0); opacity: .85; }
+  .otp { display: flex; gap: 8px; margin-top: 12px; }
+  .otp span { width: 46px; height: 54px; border-radius: 12px; border: 1px solid var(--b2); display: grid; place-items: center; font-size: 22px; font-weight: 600; background: var(--s); }
+  .otp span.f { border-color: var(--t); box-shadow: 0 0 0 4px rgba(10,10,10,.07); }
+  .otp span.pop { transform: scale(1.06); }
+
+  /* ---------- 29 inventaire ---------- */
+  .inv { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .inv div { font-size: 11.5px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--b); background: var(--s); display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+  .inv div.u { background: var(--t); color: #fff; border-color: var(--t); }
+  .inv div.u small { color: #a1a1aa; }
+  .inv div.l { background: #f3efff; border-color: #ddd0ff; color: #4c1d95; }
+  .inv div.x { color: var(--mu); background: var(--m); }
+  .inv small { font-size: 10.5px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+  .inv-legend { display: flex; gap: 18px; font-size: 12.5px; color: var(--d); margin-bottom: 14px; align-items: center; }
+  .inv-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+
+  /* ================= Thème Shayex (fond, couleurs et police du site) ================= */
+  :root {
+    --bg: #07070b; --s: #14141d; --m: #1c1c28; --m2: #262635; --b: rgba(255,255,255,.08); --b2: rgba(255,255,255,.16);
+    --t: #f3f3f7; --d: #9a9aab; --mu: #6b6b7e;
+    --pos: #39ff84; --pos-bg: rgba(57,255,132,.12); --neg: #ff5252; --neg-bg: rgba(255,82,82,.13); --warn: #ffd23d; --warn-bg: rgba(255,210,61,.10);
+    --sh: 0 4px 14px rgba(0,0,0,.35); --sh2: 0 20px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04);
+    --glow: 0 0 20px rgba(162,89,255,.4), 0 4px 12px rgba(0,0,0,.3);
+    --bgfx: radial-gradient(700px 460px at 0% 0%, rgba(162,89,255,.15), transparent 60%), radial-gradient(700px 460px at 100% 100%, rgba(255,62,165,.12), transparent 60%), #07070b;
+  }
+  body::before { content: ""; position: fixed; top: -20%; left: -10%; width: 60%; height: 60%; background: radial-gradient(circle, rgba(162,89,255,.15) 0%, transparent 60%); pointer-events: none; }
+  body::after { content: ""; position: fixed; bottom: -20%; right: -10%; width: 60%; height: 60%; background: radial-gradient(circle, rgba(255,62,165,.12) 0%, transparent 60%); pointer-events: none; }
+  .wrap { position: relative; z-index: 1; }
+  .idea { background: linear-gradient(180deg, #14141d, #0d0d14); }
+  .stage { background: var(--bgfx); }
+  .num { background: var(--grad); color: #fff; box-shadow: 0 0 24px rgba(162,89,255,.5), 0 0 48px rgba(255,62,165,.2); }
+  .logo { background: var(--grad); color: #fff; box-shadow: 0 0 14px rgba(162,89,255,.5); }
+  .chips span::before { background: var(--grad); }
+  .app { background: #0d0d14; }
+  .side { background: #0a0a10; }
+  .nav.on { background: rgba(162,89,255,.14); color: var(--t); box-shadow: inset 2px 0 0 #a259ff; }
+  .card { background: linear-gradient(180deg, #14141d, #0d0d14); }
+  .btn { background: var(--grad); border-color: transparent; color: #fff; box-shadow: var(--glow); }
+  .btn.ghost, .dark .btn.ghost { background: var(--m); color: var(--t); border-color: var(--b2); box-shadow: none; }
+  .island { background: #0d0d14; border: 1px solid var(--b2); box-shadow: 0 0 24px rgba(162,89,255,.3); }
+  .seg span.on { background: rgba(162,89,255,.22); color: #fff; box-shadow: inset 0 0 0 1px rgba(162,89,255,.45); }
+  .tip { background: #1c1c28; border: 1px solid rgba(162,89,255,.45); box-shadow: 0 0 22px rgba(162,89,255,.3); }
+  .tbl tr.sel td { background: rgba(162,89,255,.08); }
+  .exp td { background: rgba(255,255,255,.02); }
+  .cb.on, .step.done i { background: var(--grad); border-color: transparent; box-shadow: 0 0 10px rgba(162,89,255,.45); }
+  .step.cur i { border-color: #a259ff; color: var(--t); box-shadow: 0 0 0 5px rgba(162,89,255,.18); }
+  .sline.done { background: var(--grad); }
+  .basket { background: #1c1c28; border: 1px solid var(--b2); box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 30px rgba(162,89,255,.2); }
+  .basket .cnt { background: var(--grad); color: #fff; }
+  .basket span.a.hl { background: rgba(162,89,255,.25); }
+  .peek, .menu, .tour .pop { border-color: var(--b2); }
+  .tabs span.on::after { background: var(--grad); }
+  .tl::before { background: linear-gradient(#a259ff, #ff3ea5 65%, var(--b) 65%); }
+  .tl-it::before { border-color: #a259ff; }
+  .tl-it.now::before { background: #ff3ea5; border-color: #ff3ea5; box-shadow: 0 0 0 5px rgba(255,62,165,.2), 0 0 14px rgba(255,62,165,.6); }
+  .tl-it.fut::before { border-color: var(--b2); }
+  .splitbtn { background: var(--grad); box-shadow: var(--glow); }
+  .splitbtn span + span { border-left-color: rgba(255,255,255,.3); }
+  .fbar { background: #a259ff; }
+  .upload .bar i { background: var(--grad); }
+  .inp.focus, .otp span.f { border-color: #a259ff; box-shadow: 0 0 0 4px rgba(162,89,255,.2); }
+  .cal-g span.s, .week .hd.today b { background: var(--grad); color: #fff; box-shadow: 0 0 14px rgba(162,89,255,.5); }
+  .cal-g span.r { background: rgba(162,89,255,.12); }
+  .sw { background: var(--grad); }
+  .toastx { background: #1c1c28; border: 1px solid var(--b2); }
+  .alert { color: #ffd23d; border-color: rgba(255,210,61,.25); }
+  .phone { background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 30px 60px rgba(0,0,0,.55); }
+  .screen { background: radial-gradient(260px 220px at 0% 0%, rgba(162,89,255,.18), transparent 70%), radial-gradient(260px 220px at 100% 100%, rgba(255,62,165,.14), transparent 70%), #07070b; }
+  .dock { background: rgba(20,20,29,.82); border-color: var(--b2); }
+  .dock span.on { background: rgba(162,89,255,.2); color: #fff; }
+  .dock span.big { box-shadow: var(--glow); }
+  .dim { background: rgba(0,0,0,.55); }
+  .tray { background: #1c1c28; border: 1px solid var(--b2); }
+  .mcard { background: linear-gradient(180deg, #14141d, #0d0d14); }
+  .mcard.sel { border-color: #a259ff; box-shadow: 0 0 0 1px #a259ff, 0 0 16px rgba(162,89,255,.3); }
+  .palette .ft { background: #0d0d14; }
+  .tour .hole { box-shadow: 0 0 0 9999px rgba(0,0,0,.6), 0 0 0 2px #a259ff; }
+  .intro-loader { background: var(--bgfx); border: 1px solid var(--b); }
+  .intro-loader .pb { background: #1c1c28; }
+  .intro-loader .pb i { background: var(--grad); }
+  .inv div { background: #14141d; }
+  .inv div.u { background: rgba(162,89,255,.16); color: var(--t); border-color: rgba(162,89,255,.45); }
+  .inv div.u small { color: #c9a6ff; }
+  .inv div.l { background: rgba(34,211,238,.08); border-color: rgba(34,211,238,.35); color: #67e8f9; }
+  .inv div.x { color: var(--mu); background: transparent; }
+  .dark { --bg: #07070b; --s: #14141d; --m: #1c1c28; --m2: #262635; --b: rgba(255,255,255,.08); --b2: rgba(255,255,255,.16); --t: #f3f3f7; --d: #9a9aab; --mu: #6b6b7e; --pos: #39ff84; --pos-bg: rgba(57,255,132,.12); }
+  /* thème clair existant du site */
+  .light { --s: #ffffff; --m: #f0f0f5; --m2: #e4e4ed; --b: rgba(0,0,0,.08); --b2: rgba(0,0,0,.16); --t: #14141d; --d: #5f5f70; --mu: #9a9aab; --pos: #16a34a; --pos-bg: #e6f6ec; color: var(--t); }
+  .light .card { background: linear-gradient(180deg, #f0f0f5, #ffffff); }
+  .light .btn { box-shadow: 0 0 16px rgba(124,58,237,.3); background: linear-gradient(135deg, #7c3aed, #db2777); }
+  .light .btn.ghost { background: #fff; box-shadow: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="intro">
+    <div class="eyebrow">Shayex Manager · Lot 3</div>
+    <h1>Refonte inspirée d'EasyUI</h1>
+    <p>Les composants et la mise en page d'EasyUI (easyui.site), avec le fond, les couleurs et la police actuels de Shayex : fond très sombre avec halos violet et rose, cartes en dégradé, boutons violet-rose lumineux. Sous chaque écran, les composants EasyUI utilisés. La dernière image classe les 141 composants du site.</p>
+  </div>
+
+  <!-- 18 -->
+  <section class="idea" id="idea18">
+    <div class="idea-head"><div class="num">18</div><div>
+      <h2>Nouvelle direction : le dashboard</h2>
+      <p>Une barre latérale remplace les onglets. Un îlot noir en haut affiche l'alerte la plus urgente, et la recherche reste toujours accessible avec ⌘K. Les cartes de chiffres comptent jusqu'à leur valeur, avec la variation et une courbe que l'on peut parcourir. Le graphique du Power Ranking se transforme quand on change de période.</p>
+      <div class="chips"><span>Sidebar</span><span>Breadcrumb</span><span>Expandable Search</span><span>Notification Bell</span><span>Dynamic Island</span><span>Stat Card</span><span>Animated Number Morph</span><span>Interactive Area Chart</span><span>Animated Tabs</span><span>Earnings</span><span>Donut Chart</span><span>Badge</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="app">
+        <aside class="side">
+          <div class="brand"><div class="logo">S</div>Shayex Manager</div>
+          <div class="nav on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</div>
+          <div class="nav hov"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Joueurs<span class="cnt">4</span></div>
+          <div class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>Données</div>
+          <div class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Notes</div>
+          <div class="nav-sec">Business</div>
+          <div class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>Organisations<span class="cnt">3</span></div>
+          <div class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l4-4 5 3 5-3 4 4-9 7z"/></svg>Négociations</div>
+          <div class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendrier</div>
+          <div style="margin-top:auto;"></div>
+          <div class="nav" style="margin-top:110px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Paramètres</div>
+          <div class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>Réduire<span class="kbd" style="margin-left:auto;">⌘B</span></div>
+        </aside>
+        <div class="main">
+          <div class="topbar">
+            <div class="crumb">Shayex <span>/</span> <b>Dashboard</b></div>
+            <div class="island"><span class="pulse"></span><span class="av a3">KA</span>Kazu · contrat <b>J-20</b><small>· renouveler</small></div>
+            <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher…<span class="kbd" style="margin-left:auto;">⌘K</span></div>
+            <div class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot">3</span></div>
+            <span class="btn sm"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Ajouter</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;">
+            <div><div class="h1">Bonjour Shayex</div><div class="sub">Vendredi 4 décembre · 2 relances à faire aujourd'hui</div></div>
+            <div class="seg"><span>7 J</span><span class="on">30 J</span><span>12 M</span></div>
+          </div>
+          <div class="stats">
+            <div class="card stat"><div class="top"><span class="lbl">Joueurs</span><span class="delta up">↑ 1</span></div><div class="v">4</div><div class="p">3 sous contrat · 1 free agent</div>
+              <svg viewBox="0 0 200 38" preserveAspectRatio="none"><path d="M0,30 L50,30 L60,18 L200,18" fill="none" stroke="#a259ff" stroke-width="1.6"/></svg></div>
+            <div class="card stat"><div class="top"><span class="lbl">PR moyen</span><span class="delta up">↑ 2,6 %</span></div><div class="v">7 640</div><div class="p">+195 pts sur 30 jours</div>
+              <svg viewBox="0 0 200 38" preserveAspectRatio="none"><defs><linearGradient id="s1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#39ff84" stop-opacity=".18"/><stop offset="1" stop-color="#39ff84" stop-opacity="0"/></linearGradient></defs><path d="M0,32 L25,28 L50,30 L75,22 L100,24 L125,16 L150,18 L175,10 L200,8 L200,38 L0,38Z" fill="url(#s1)"/><path d="M0,32 L25,28 L50,30 L75,22 L100,24 L125,16 L150,18 L175,10 L200,8" fill="none" stroke="#39ff84" stroke-width="1.6"/><circle cx="125" cy="16" r="3.5" fill="#14141d" stroke="#39ff84" stroke-width="1.6"/></svg></div>
+            <div class="card stat"><div class="top"><span class="lbl">Gains totaux</span><span class="delta up">↑ 12 %</span></div><div class="v">4 200 €</div><div class="p">8 performances</div>
+              <svg viewBox="0 0 200 38" preserveAspectRatio="none"><path d="M0,34 L60,34 L80,24 L130,24 L150,12 L200,12" fill="none" stroke="#a259ff" stroke-width="1.6"/></svg></div>
+            <div class="card stat"><div class="top"><span class="lbl">Négociations</span><span class="delta wa">2 à relancer</span></div><div class="v">4</div><div class="p">3 en cours · 1 signée</div>
+              <svg viewBox="0 0 200 38" preserveAspectRatio="none"><path d="M0,30 L40,30 L60,26 L110,26 L130,20 L200,14" fill="none" stroke="#a259ff" stroke-width="1.6"/></svg></div>
+          </div>
+          <div class="row2">
+            <div class="card">
+              <h5>Power Ranking du roster <span class="seg"><span>Tous</span><span class="on">Nyxen</span><span>Volta</span><span>Kazu</span></span></h5>
+              <div class="area">
+                <svg viewBox="0 0 600 196" preserveAspectRatio="none">
+                  <defs><linearGradient id="ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a259ff" stop-opacity=".35"/><stop offset="1" stop-color="#a259ff" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="rgba(255,255,255,.1)"><line x1="0" x2="600" y1="40" y2="40"/><line x1="0" x2="600" y1="95" y2="95"/><line x1="0" x2="600" y1="150" y2="150"/></g>
+                  <path d="M0,160 C60,150 90,140 140,132 S230,110 280,100 S370,78 420,70 S520,44 600,30 L600,196 L0,196Z" fill="url(#ar)"/>
+                  <path d="M0,160 C60,150 90,140 140,132 S230,110 280,100 S370,78 420,70 S520,44 600,30" fill="none" stroke="#a259ff" stroke-width="2"/>
+                  <line x1="420" x2="420" y1="10" y2="196" stroke="#a259ff" stroke-dasharray="3 3" stroke-opacity=".4"/>
+                  <circle cx="420" cy="70" r="5" fill="#14141d" stroke="#a259ff" stroke-width="2"/>
+                </svg>
+                <div class="tip" style="left:62%;top:6px;"><span style="opacity:.7;">17 oct.</span><b>11 920 pts</b><span style="color:#4ade80;">+410 sur 30 j</span></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card">
+                <h5>Gains par joueur <small>30 jours</small></h5>
+                <div style="font-size:24px;font-weight:600;letter-spacing:-.03em;margin-top:6px;">3 400 €</div>
+                <div class="split"><i style="width:72%;background:#a259ff"></i><i style="width:14%;background:#ff3ea5"></i><i style="width:14%;background:#22d3ee"></i></div>
+                <div class="legend-row"><span><i style="background:#a259ff"></i>Nyxen</span>3 000 €</div>
+                <div class="legend-row"><span><i style="background:#71717a"></i>Volta</span>400 €</div>
+              </div>
+              <div class="card" style="display:flex;align-items:center;gap:14px;">
+                <svg width="74" height="74" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#a259ff" stroke-width="5" stroke-dasharray="50 50" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-dasharray="25 75" stroke-dashoffset="75"/><text x="21" y="23.5" text-anchor="middle" font-size="8" font-weight="600" fill="#a259ff">4</text></svg>
+                <div style="font-size:12.5px;line-height:1.8;"><b style="font-weight:600;">Contrats</b><br><span class="tag"><i style="background:#a259ff"></i>2 actifs</span> <span class="tag"><i style="background:#ff8a3d"></i>1 à renouveler</span><br><span class="tag"><i style="background:#22d3ee"></i>1 free agent</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> une interface plus calme et plus « pro », où l'urgent se voit sans chercher.</div></div>
+  </section>
+
+  <!-- 19 -->
+  <section class="idea" id="idea19">
+    <div class="idea-head"><div class="num">19</div><div>
+      <h2>Tes deux thèmes, gardés tels quels</h2>
+      <p>Le fond sombre avec ses halos reste le thème principal, et le thème clair actuel reste disponible. Les composants EasyUI prennent tes couleurs : un interrupteur liquide pour changer de thème, une lumière violet-rose qui fait le tour du bouton principal, des cartes qui s'éclairent sous la souris et une trame de points qui réagit au curseur.</p>
+      <div class="chips"><span>Liquid Toggle</span><span>Morphing Icon</span><span>Spotlight Card</span><span>Neon Edge Button</span><span>Dot Shader</span><span>Magnetic Button</span><span>Liquid Ripple Button</span><span>PressButton</span><span>Button</span><span>Rainbow Button</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="theme-split">
+        <div class="tpane light" style="background:radial-gradient(400px 260px at 0% 0%, rgba(124,58,237,.06), transparent 60%), #f4f4f8;">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="h1" style="font-size:18px;">Clair</div><div class="sub">Ton thème clair actuel</div></div>
+            <div class="toggle" style="background:#ececee;border-color:#d9d9de;"><i style="left:auto;right:3px;background:#a259ff;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i></div></div>
+          <div class="card" style="margin-top:18px;display:flex;gap:12px;align-items:center;"><div class="av a1" style="width:44px;height:44px;font-size:14px;">NY</div><div style="flex:1;"><b style="font-weight:600;">Nyxen</b><div class="lbl">Vortex · sous contrat</div></div><div style="text-align:right;"><div style="font-size:20px;font-weight:600;">13 020</div><span class="delta up">↑ 393 pts</span></div></div>
+          <div class="card" style="margin-top:10px;display:flex;gap:12px;align-items:center;"><div class="av a2" style="width:44px;height:44px;font-size:14px;">VO</div><div style="flex:1;"><b style="font-weight:600;">Volta</b><div class="lbl">Zenith · J-60</div></div><div style="text-align:right;"><div style="font-size:20px;font-weight:600;">8 220</div><span class="delta up">↑ 201 pts</span></div></div>
+          <div style="display:flex;gap:10px;margin-top:18px;"><span class="btn">Ajouter un joueur</span><span class="btn ghost">Comparer</span></div>
+        </div>
+        <div class="tpane dark" style="background:var(--bgfx);color:#f3f3f7;">
+          <div class="dot-bg"></div>
+          <div style="position:relative;display:flex;justify-content:space-between;align-items:center;"><div><div class="h1" style="font-size:18px;">Sombre</div><div class="sub">Ton thème principal, avec ses halos</div></div>
+            <div class="toggle"><i style="left:auto;right:3px;width:36px;border-radius:999px 14px 14px 999px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#a259ff"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></i></div></div>
+          <div class="card spot" style="margin-top:18px;display:flex;gap:12px;align-items:center;"><div class="av a1" style="width:44px;height:44px;font-size:14px;position:relative;">NY</div><div style="flex:1;position:relative;"><b style="font-weight:600;">Nyxen</b><div class="lbl">Vortex · sous contrat</div></div><div style="text-align:right;position:relative;"><div style="font-size:20px;font-weight:600;">13 020</div><span class="delta up">↑ 393 pts</span></div>
+            <svg style="position:absolute;left:68%;top:26%;" width="16" height="16" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.2"/></svg></div>
+          <div class="card" style="margin-top:10px;display:flex;gap:12px;align-items:center;position:relative;"><div class="av a2" style="width:44px;height:44px;font-size:14px;">VO</div><div style="flex:1;"><b style="font-weight:600;">Volta</b><div class="lbl">Zenith · J-60</div></div><div style="text-align:right;"><div style="font-size:20px;font-weight:600;">8 220</div><span class="delta up">↑ 201 pts</span></div></div>
+          <div style="display:flex;gap:10px;margin-top:18px;position:relative;"><button class="neon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Ajouter un joueur</button><span class="btn ghost">Comparer</span></div>
+          <div class="callout" style="left:22px;bottom:62px;">Lumière qui fait le tour du bouton</div>
+          <div class="callout" style="right:22px;top:60px;">La carte s'éclaire sous la souris</div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> ton identité reste la même, seuls les composants changent.</div></div>
+  </section>
+
+  <!-- 20 -->
+  <section class="idea" id="idea20">
+    <div class="idea-head"><div class="num">20</div><div>
+      <h2>Joueurs en tableau intelligent</h2>
+      <p>En plus des cartes, une vue tableau : tri par colonne, filtres rapides, courbe de tendance par joueur et variation en pastille. Une ligne se déplie pour montrer les dernières cups et la note. Dès qu'on coche des joueurs, une barre d'actions monte du bas de l'écran. Survoler une organisation affiche un aperçu.</p>
+      <div class="chips"><span>Advanced Data Table</span><span>Data Table</span><span>Expandable Data Row</span><span>Selection Basket</span><span>Peek Card</span><span>Avatar Stack</span><span>Pill Navigation</span><span>DrawCheckbox</span><span>Badge</span></div>
+    </div></div>
+    <div class="stage" style="padding-bottom:84px;">
+      <div class="card" style="padding:16px 18px;box-shadow:var(--sh2);border-radius:16px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div class="h1" style="font-size:18px;">Joueurs</div>
+          <div class="avstack"><span class="av a1">NY</span><span class="av a2 big">VO</span><span class="av a3">KA</span><span class="av a4">RI</span></div>
+          <div class="seg" style="margin-left:8px;"><span>Cartes</span><span class="on">Tableau</span></div>
+          <div class="search" style="width:220px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher un joueur…</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <span class="tag" style="background:var(--grad);color:#fff;border-color:transparent;">Tous · 4</span><span class="tag"><i style="background:#39ff84"></i>Sous contrat · 3</span><span class="tag"><i style="background:#a1a1aa"></i>Free agent · 1</span><span class="tag"><i style="background:#ff8a3d"></i>Expire bientôt · 1</span><span class="tag">+ Filtre</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th style="width:30px;"><span class="cb on"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="M5 12h14"/></svg></span></th><th>Joueur</th><th class="rn">PR ↓</th><th>Tendance 30 j</th><th>Variation</th><th>Contrat</th><th class="rn">Gains</th><th></th></tr></thead>
+          <tbody>
+            <tr class="sel"><td><span class="cb on"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span></td><td><div class="who"><span class="av a1">NY</span><div><b>Nyxen</b><small>Vortex</small></div></div></td><td class="rn">13 020</td><td><svg width="96" height="24" viewBox="0 0 96 24"><path d="M0,20 L16,17 L32,18 L48,12 L64,10 L80,6 L96,3" fill="none" stroke="#39ff84" stroke-width="1.6"/></svg></td><td><span class="delta up">↑ 3,1 %</span></td><td><span class="tag"><i style="background:#39ff84"></i>8 mois</span></td><td class="rn">3 000 €</td><td style="color:var(--mu);">⋯</td></tr>
+            <tr class="sel"><td><span class="cb on"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span></td><td><div class="who"><span class="av a2">VO</span><div><b>Volta</b><small style="text-decoration:underline dotted;">Zenith</small></div></div></td><td class="rn">8 220</td><td><svg width="96" height="24" viewBox="0 0 96 24"><path d="M0,18 L16,16 L32,17 L48,13 L64,12 L80,9 L96,7" fill="none" stroke="#39ff84" stroke-width="1.6"/></svg></td><td><span class="delta up">↑ 2,5 %</span></td><td><span class="tag"><i style="background:#39ff84"></i>2 mois</span></td><td class="rn">400 €</td><td style="color:var(--mu);">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td><div class="who"><span class="av a3">KA</span><div><b>Kazu</b><small>Team Aurora</small></div></div></td><td class="rn">4 420</td><td><svg width="96" height="24" viewBox="0 0 96 24"><path d="M0,6 L16,7 L32,6 L48,10 L64,12 L80,14 L96,17" fill="none" stroke="#ff5252" stroke-width="1.6"/></svg></td><td><span class="delta dn">↓ 3,3 %</span></td><td><span class="tag" style="border-color:rgba(255,138,61,.35);color:#ff8a3d;"><i style="background:#ff8a3d;box-shadow:0 0 0 3px rgba(255,138,61,.2);"></i>J-20</span></td><td class="rn">400 €</td><td style="color:var(--mu);">▾</td></tr>
+            <tr class="exp"><td colspan="8"><div class="exp-box">
+              <div><b>Dernières cups</b>Cash Cup EU · 7e · 400 €<br>FNCS Qualif · 24e</div>
+              <div><b>Négociation</b>Offre de Team Aurora · 1 500 €/mois · 70 % de chances</div>
+              <div><b>Dernière note</b>« Veut un fixe plus haut, relancer avant le 15 décembre. »</div>
+            </div></td></tr>
+            <tr><td><span class="cb"></span></td><td><div class="who"><span class="av a4">RI</span><div><b>Riko</b><small>Free agent</small></div></div></td><td class="rn">4 870</td><td><svg width="96" height="24" viewBox="0 0 96 24"><path d="M0,19 L16,17 L32,15 L48,13 L64,12 L80,9 L96,8" fill="none" stroke="#39ff84" stroke-width="1.6"/></svg></td><td><span class="delta up">↑ 8,3 %</span></td><td><span class="tag">Sans contrat</span></td><td class="rn">400 €</td><td style="color:var(--mu);">⋯</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="peek" style="left:286px;top:206px;">
+        <div style="display:flex;gap:10px;align-items:center;"><div class="av" style="background:#1c1c28;border:1px solid rgba(255,255,255,.16);border-radius:9px;">ZE</div><div><b style="font-weight:600;">Zenith</b><div style="color:var(--mu);font-size:11.5px;">Organisation · France</div></div></div>
+        <div style="display:flex;gap:16px;margin-top:10px;color:var(--d);"><span><b style="color:var(--t);">1</b> joueur</span><span><b style="color:var(--t);">1</b> négo signée</span></div>
+        <div style="margin-top:8px;color:var(--d);">Contact : Léa · dernier échange il y a 9 j</div>
+      </div>
+      <div class="basket"><span class="cnt">2</span>sélectionnés<span class="a hl">Comparer</span><span class="a">Saisir un PR</span><span class="a">Exporter</span><span class="a del">Supprimer</span><span class="a" style="color:#71717a;">✕</span></div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> avec beaucoup de joueurs, un tableau triable est bien plus rapide que des cartes.</div></div>
+  </section>
+
+  <!-- 21 -->
+  <section class="idea" id="idea21">
+    <div class="idea-head"><div class="num">21</div><div>
+      <h2>Fiche joueur qui s'ouvre depuis sa carte</h2>
+      <p>Cliquer sur une carte la fait grandir en fenêtre, sans saut brusque. En haut, une couverture façon profil, les chiffres clés et des onglets dont le trait glisse. Le parcours du joueur (contrats, records, cups) est une frise verticale. Un bouton à deux parties permet de saisir un PR, une cup ou une note.</p>
+      <div class="chips"><span>Morphing Dialog</span><span>Profile Card</span><span>Animated Tabs</span><span>Interactive Timeline</span><span>Metric HUD</span><span>Split Button</span><span>Smooth Accordion</span><span>DirectionalTooltip</span></div>
+    </div></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;">
+        <div>
+          <div class="ghost-card"><span class="av a1">NY</span><div style="font-size:13px;"><b style="font-weight:500;">Nyxen</b><div style="color:var(--mu);font-size:11.5px;">Vortex</div></div></div>
+          <svg width="200" height="70" viewBox="0 0 200 70" style="display:block;margin-top:4px;"><path d="M40,4 C60,50 140,40 196,60" fill="none" stroke="#a1a1aa" stroke-dasharray="4 4" stroke-width="1.5"/><path d="M188,52 L196,60 L186,64" fill="none" stroke="#a1a1aa" stroke-width="1.5"/></svg>
+          <div style="font-size:12px;color:var(--d);line-height:1.5;">La carte grandit et devient la fiche, puis se replie au même endroit à la fermeture.</div>
+        </div>
+        <div class="dialog">
+          <div class="cover"></div>
+          <div class="pf">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+              <div class="av a1 big-av">NY</div>
+              <div style="display:flex;gap:8px;position:relative;">
+                <span class="btn ghost sm">Modifier</span>
+                <span class="splitbtn"><span>Saisir un PR</span><span>▾</span></span>
+                <div class="menu" style="right:0;top:40px;"><div class="hl">Saisir un PR <small>P</small></div><div>Ajouter une cup <small>C</small></div><div>Écrire une note <small>N</small></div></div>
+              </div>
+            </div>
+            <div style="margin-top:10px;font-size:22px;font-weight:600;letter-spacing:-.02em;">Nyxen<span class="verified"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></span></div>
+            <div style="font-size:13px;color:var(--d);margin-top:2px;">Vortex · France · 19 ans · <span style="text-decoration:underline;">twitch.tv/nyxen</span></div>
+            <div class="pf-stats"><div><b>13 020</b><span>PR actuel</span></div><div><b>12</b><span>Cups jouées</span></div><div><b>1re</b><span>Meilleure place</span></div><div><b>3 000 €</b><span>Gains</span></div></div>
+            <div class="tabs"><span class="on">Aperçu</span><span>Power Ranking</span><span>Cups</span><span>Contrat</span><span>Notes</span></div>
+            <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:18px;">
+              <div class="card" style="padding:12px 14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span class="lbl">Power Ranking</span><div class="seg"><span>7 J</span><span class="on">30 J</span><span>6 M</span></div></div>
+                <div style="font-size:24px;font-weight:600;letter-spacing:-.03em;margin-top:6px;">13 020 <span class="delta up" style="vertical-align:4px;">↑ 393</span></div>
+                <svg viewBox="0 0 300 70" style="width:100%;height:70px;display:block;margin-top:6px;" preserveAspectRatio="none"><path d="M0,58 L40,54 L80,56 L120,44 L160,40 L200,30 L240,26 L300,12" fill="none" stroke="#a259ff" stroke-width="1.8"/><line x1="200" x2="200" y1="0" y2="70" stroke="#a259ff" stroke-opacity=".25" stroke-dasharray="3 3"/><circle cx="200" cy="30" r="4" fill="#14141d" stroke="#a259ff" stroke-width="1.8"/></svg>
+              </div>
+              <div class="tl">
+                <div class="tl-it"><b>Signe chez Vortex</b><small>mai 2026 · contrat jusqu'en août 2027</small></div>
+                <div class="tl-it"><b>1re place Cash Cup EU</b><small>5 oct. · 3 000 €</small></div>
+                <div class="tl-it now"><b>Nouveau record de PR</b><small>14 nov. · 13 020 pts</small></div>
+                <div class="tl-it fut"><b>Fin de contrat</b><small>août 2027</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> la fiche devient un vrai profil, agréable à montrer à une organisation.</div></div>
+  </section>
+
+  <!-- 22 -->
+  <section class="idea" id="idea22">
+    <div class="idea-head"><div class="num">22</div><div>
+      <h2>Négociations : entonnoir, étapes et validation</h2>
+      <p>Un entonnoir montre combien de pistes passent chaque étape et combien sont perdues entre deux. Chaque négociation suit des étapes numérotées. Le bouton d'envoi d'offre change d'état sans changer de taille. Pour activer un contrat, on fait glisser un curseur, ce qui évite les clics par erreur. Puis une carte de confirmation se dessine, avec une fusée de confettis.</p>
+      <div class="chips"><span>Funnel Chart</span><span>Stepper</span><span>Morphing Button</span><span>Drag to Confirm</span><span>Payment Status</span><span>Rocket Party Popper</span><span>Bar Chart</span></div>
+    </div></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:14px;">
+        <div class="card" style="padding:16px 18px;">
+          <h5>Entonnoir des négociations <small>2026 · conversion globale 17 %</small></h5>
+          <div class="funnel">
+            <div class="fstage"><div class="fbar" style="height:140px;"><div><b>12</b><br><small>Prospects</small></div></div></div>
+            <div class="bridge"><span class="loss">−5</span></div>
+            <div class="fstage"><div class="fbar" style="height:100px;background:#8a4fe0;"><div><b>7</b><br><small>Contactés</small></div></div></div>
+            <div class="bridge"><span class="loss">−3</span></div>
+            <div class="fstage"><div class="fbar" style="height:66px;background:#6a3fb0;"><div><b>4</b><br><small>Offres</small></div></div></div>
+            <div class="bridge"><span class="loss">−2</span></div>
+            <div class="fstage"><div class="fbar" style="height:42px;background:var(--grad);"><div><b>2</b> <small>Signés</small></div></div></div>
+          </div>
+          <div style="margin-top:16px;border-top:1px solid var(--b);padding-top:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><div class="who"><span class="av a3">KA</span><div><b>Kazu × Team Aurora</b><small>1 500 €/mois · relance le 15 déc.</small></div></div><span class="tag">70 % de chances</span></div>
+            <div class="steps" style="margin-top:14px;">
+              <div class="step done"><i>✓</i>Premier contact</div><div class="sline done"></div>
+              <div class="step done"><i>✓</i>Offre reçue</div><div class="sline done"></div>
+              <div class="step cur"><i>3</i>Contre-offre</div><div class="sline"></div>
+              <div class="step"><i>4</i>Signature</div>
+            </div>
+            <div class="morph" style="margin-top:12px;">
+              <span class="btn">Envoyer la contre-offre</span>
+              <span class="btn" style="background:#1c1c28;border-color:rgba(162,89,255,.5);box-shadow:0 0 16px rgba(162,89,255,.25);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-6.2-8.6" /></svg>Envoi…</span>
+              <span class="btn" style="background:var(--pos);border-color:var(--pos);color:#07070b;box-shadow:0 0 20px rgba(57,255,132,.35);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#07070b" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Envoyée</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--mu);margin-top:6px;">Le même bouton, à trois moments : il ne change jamais de taille.</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="padding:16px 18px;">
+            <h5>Activer le contrat de Riko <small>Solary</small></h5>
+            <div class="drag" style="margin-top:12px;"><div class="fill"></div><div class="knob"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span style="position:absolute;left:62%;right:0;text-align:center;">Glisser pour activer</span></div>
+          </div>
+          <div class="card paid" style="position:relative;overflow:hidden;">
+            <div class="rocket-dots"><i style="left:12%;top:18%;background:#a259ff;transform:rotate(20deg);"></i><i style="left:20%;top:40%;background:#ff3ea5;transform:rotate(-30deg);"></i><i style="left:84%;top:16%;background:#22d3ee;transform:rotate(40deg);"></i><i style="left:76%;top:46%;background:#eab308;transform:rotate(-10deg);"></i><i style="left:30%;top:12%;background:#39ff84;"></i><i style="left:66%;top:10%;background:#f97316;transform:rotate(60deg);"></i><i style="left:9%;top:62%;background:#22d3ee;"></i><i style="left:90%;top:66%;background:#a259ff;transform:rotate(15deg);"></i></div>
+            <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#39ff84" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+            <div style="font-size:18px;font-weight:600;letter-spacing:-.02em;">Contrat activé</div>
+            <div style="font-size:13px;color:var(--d);margin-top:4px;">Riko rejoint Solary · 1 200 €/mois<br>du 4 déc. 2026 au 3 déc. 2027</div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;"><span class="btn ghost sm">Voir la fiche</span><span class="btn sm">Partager</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> on voit où se perdent les pistes, et les actions importantes demandent un geste volontaire.</div></div>
+  </section>
+
+  <!-- 23 -->
+  <section class="idea" id="idea23">
+    <div class="idea-head"><div class="num">23</div><div>
+      <h2>Formulaires plus agréables</h2>
+      <p>La fenêtre d'ajout s'ouvre avec un léger rebond. La photo se dépose en glissant avec une barre de progression. Le champ actif se « verrouille » avec un contour net. L'organisation se choisit dans une liste filtrée, où la partie tapée est surlignée. Les dates de contrat se choisissent en une seule plage. Les interrupteurs s'étirent et les cases se cochent en se dessinant. Les erreurs apparaissent en douceur sous le champ.</p>
+      <div class="chips"><span>SettleModal</span><span>Form</span><span>Animated File Upload</span><span>LockInput</span><span>Combobox</span><span>Date Picker</span><span>SpringSelect</span><span>StretchSwitch</span><span>DrawCheckbox</span><span>OriginDropdown</span><span>Split Button</span></div>
+    </div></div>
+    <div class="stage" style="padding:30px 26px 40px;">
+      <div class="modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="h1" style="font-size:18px;">Nouveau joueur</div><div class="sub">Les champs marqués * sont obligatoires</div></div><span style="color:var(--mu);font-size:18px;">✕</span></div>
+        <div class="upload" style="margin-top:14px;"><span class="av a4" style="width:46px;height:46px;border-radius:12px;font-size:14px;">RI</span><div class="prog"><div style="font-size:12.5px;font-weight:500;">riko-avatar.png <span style="color:var(--mu);font-weight:400;">· 240 Ko</span></div><div class="bar"><i></i></div></div><span style="font-size:12px;color:var(--d);">72 %</span></div>
+        <div class="grid2">
+          <div class="field"><label>Pseudo *</label><div class="inp focus">Riko<span style="width:1px;height:16px;background:var(--t);"></span></div></div>
+          <div class="field"><label>Pays</label><div class="inp err"><span class="ph">Choisir…</span></div><div class="errmsg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Indique le pays pour les cups régionales</div></div>
+        </div>
+        <div class="field"><label>Organisation</label><div class="inp focus">Sol<span style="width:1px;height:16px;background:var(--t);"></span><span class="ph" style="margin-left:auto;font-size:12px;">3 résultats</span></div>
+          <div class="menu combo"><div class="hl"><span><u>Sol</u>ary</span><small>✓ 2 négos</small></div><div><span>Team <u>Sol</u>stice</span><small></small></div><div><span>Créer « Sol »</span><small>↵</small></div></div>
+        </div>
+        <div class="grid2" style="margin-top:96px;">
+          <div class="field"><label>Contrat</label><div class="inp">4 déc. 2026 → 3 déc. 2027</div></div>
+          <div class="field"><label>Salaire</label><div class="inp">1 200 € <span class="ph" style="margin-left:auto;">Par mois ▾</span></div></div>
+        </div>
+        <div style="display:flex;gap:24px;margin-top:16px;">
+          <div class="opt-row"><span class="sw"><i></i></span>Contrat à durée indéterminée</div>
+          <div class="opt-row"><span class="cb on" style="width:18px;height:18px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>Streamer</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px;"><span class="btn ghost">Annuler</span><span class="splitbtn"><span>Enregistrer</span><span>▾</span></span></div>
+        <div class="card cal" style="right:-300px;top:226px;box-shadow:var(--sh2);">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;"><span>‹</span>Décembre 2026<span>›</span></div>
+          <div class="cal-g">
+            <span class="h">L</span><span class="h">M</span><span class="h">M</span><span class="h">J</span><span class="h">V</span><span class="h">S</span><span class="h">D</span>
+            <span class="o">30</span><span>1</span><span>2</span><span>3</span><span class="s">4</span><span class="r">5</span><span class="r">6</span>
+            <span class="r">7</span><span class="r">8</span><span class="r">9</span><span class="r">10</span><span class="r">11</span><span class="r">12</span><span class="r">13</span>
+            <span class="r">14</span><span class="r">15</span><span class="r">16</span><span class="r">17</span><span class="r">18</span><span class="r">19</span><span class="r">20</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--mu);margin-top:8px;">Survole une date pour voir la plage</div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> la saisie est ce que tu fais le plus souvent, chaque détail rend ce moment plus fluide.</div></div>
+  </section>
+
+  <!-- 24 -->
+  <section class="idea" id="idea24">
+    <div class="idea-head"><div class="num">24</div><div>
+      <h2>Calendrier en planning de la semaine</h2>
+      <p>Une vue Jour, Semaine ou Mois avec des blocs horaires que l'on déplace en glissant : cups, appels avec les organisations, fins de contrat sur toute la journée. À droite, l'agenda du jour peut être réordonné, au-dessus d'un petit calendrier où la date choisie glisse d'un jour à l'autre.</p>
+      <div class="chips"><span>Schedule Planner</span><span>Calendar</span><span>Animated Tabs</span><span>SlidePagination</span><span>DirectionalTooltip</span></div>
+    </div></div>
+    <div class="stage">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:12px;"><div class="h1" style="font-size:18px;">Semaine du 30 nov.</div><span class="btn ghost sm">Aujourd'hui</span><span style="color:var(--d);">‹ ›</span></div>
+        <div class="seg"><span>Jour</span><span class="on">Semaine</span><span>Mois</span></div>
+      </div>
+      <div class="planner">
+        <div class="week">
+          <div class="hd"></div>
+          <div class="hd">Lun<b>30</b></div><div class="hd">Mar<b>1</b></div><div class="hd">Mer<b>2</b></div><div class="hd">Jeu<b>3</b></div><div class="hd today">Ven<b>4</b></div>
+          <div class="hours"><span style="top:-6px;">16h</span><span style="top:44px;">17h</span><span style="top:94px;">18h</span><span style="top:144px;">19h</span><span style="top:194px;">20h</span><span style="top:244px;">21h</span></div>
+          <div class="col"><div class="blk" style="top:56px;height:44px;background:rgba(59,130,246,.16);border-color:#3b82f6;color:#93c5fd;"><b>Appel Team Aurora</b>17h15 · Kazu</div></div>
+          <div class="col"><div class="blk" style="top:200px;height:96px;background:rgba(162,89,255,.16);border-color:#a259ff;color:#d8b4fe;"><b>Cash Cup EU</b>20h · Nyxen, Volta</div></div>
+          <div class="col"><div class="blk" style="top:110px;height:40px;background:rgba(255,255,255,.06);border-color:#9a9aab;color:#d4d4d8;"><b>Relance Solary</b>18h15</div></div>
+          <div class="col"><div class="allday" style="background:rgba(255,210,61,.14);color:#ffd23d;">Anniversaire de Volta</div><div class="blk moving" style="top:150px;height:90px;background:rgba(255,62,165,.18);border-color:#ff3ea5;color:#ff9fd2;"><b>FNCS Qualif · R1</b>19h · Kazu, Riko</div></div>
+          <div class="col" style="background-color:rgba(162,89,255,.04);"><div class="blk" style="top:200px;height:96px;background:rgba(162,89,255,.16);border-color:#a259ff;color:#d8b4fe;"><b>FNCS Qualif · R2</b>20h · 3 joueurs</div><div style="position:absolute;left:0;right:0;top:118px;border-top:2px solid #ff5252;"><span style="position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#ff5252;"></span></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card agenda"><h5>Aujourd'hui <small>3 éléments</small></h5>
+            <div class="it"><span class="grip">⋮⋮</span><span class="av a3" style="width:26px;height:26px;font-size:10px;">KA</span><div><b>Relancer Team Aurora</b><small>avant 18h</small></div></div>
+            <div class="it" style="background:var(--m);border-radius:10px;padding:9px 8px;box-shadow:var(--sh);"><span class="grip">⋮⋮</span><span class="av a5" style="width:26px;height:26px;font-size:10px;">FN</span><div><b>FNCS Qualif · R2</b><small>20h · 3 joueurs</small></div></div>
+            <div class="it"><span class="grip">⋮⋮</span><span class="av a1" style="width:26px;height:26px;font-size:10px;">NY</span><div><b>Saisir le PR de Nyxen</b><small>après la cup</small></div></div>
+          </div>
+          <div class="card"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;"><span>‹</span>Décembre<span>›</span></div>
+            <div class="cal-g"><span class="h">L</span><span class="h">M</span><span class="h">M</span><span class="h">J</span><span class="h">V</span><span class="h">S</span><span class="h">D</span>
+              <span class="o">30</span><span>1</span><span>2</span><span>3</span><span class="s">4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> les soirs de cup, tu vois tout de suite qui joue quoi et à quelle heure.</div></div>
+  </section>
+
+  <!-- 25 -->
+  <section class="idea" id="idea25">
+    <div class="idea-head"><div class="num">25</div><div>
+      <h2>Notifications et retours visuels</h2>
+      <p>Le bouton Annuler d'une notification a un compte à rebours, qui se met en pause au survol. Les notifications s'empilent et se balaient pour les fermer. Une alerte se replie quand on la ferme. Un joueur supprimé se désagrège en pixels. Pendant le chargement, des blocs gris scintillent puis laissent apparaître le contenu. Quatre animations de chargement calmes au choix.</p>
+      <div class="chips"><span>Undo Toast</span><span>Notification Stack</span><span>VelocityToast</span><span>Alert</span><span>Particle Delete</span><span>Skeleton</span><span>Loader</span><span>Orbital Loading Ring</span><span>Morphing Shape Loader</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="fb">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="lbl" style="font-weight:600;color:var(--t);">Annuler avec compte à rebours</div>
+          <div class="toastx"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="94" stroke-dashoffset="38" transform="rotate(-90 18 18)" stroke-linecap="round"/><text x="18" y="22" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">3</text></svg><div style="flex:1;">Riko supprimé<div style="font-size:11.5px;color:#a1a1aa;">Pause au survol</div></div><span style="font-weight:600;background:linear-gradient(135deg,#a259ff,#ff3ea5);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;">Annuler</span></div>
+          <div class="lbl" style="font-weight:600;color:var(--t);margin-top:6px;">Alerte qui se replie</div>
+          <div class="alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div style="flex:1;"><b style="font-weight:600;">Contrat de Kazu dans 20 jours</b><div style="margin-top:2px;">Prévois la négociation avant le 15 décembre.</div><div style="margin-top:8px;display:flex;gap:6px;"><span class="btn sm" style="background:#ffd23d;border-color:#ffd23d;color:#07070b;box-shadow:0 0 16px rgba(255,210,61,.35);">Ouvrir la négo</span></div></div><span>✕</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="lbl" style="font-weight:600;color:var(--t);">Pile de notifications</div>
+          <div class="stack">
+            <div class="n" style="top:28px;transform:scale(.9);opacity:.5;right:22px;"><span class="av a5">FN</span><div><b>FNCS demain 19h</b></div></div>
+            <div class="n" style="top:14px;transform:scale(.95);opacity:.8;right:22px;"><span class="av a2">VO</span><div><b>Volta : contrat J-60</b></div></div>
+            <div class="n" style="top:0;right:22px;transform:translateX(18px) rotate(2deg);"><span class="av a1">NY</span><div><b>Nouveau record de Nyxen</b><small>13 020 pts · il y a 2 min</small></div><span style="margin-left:auto;color:var(--mu);font-size:11px;">→ balayer</span></div>
+          </div>
+          <div class="lbl" style="font-weight:600;color:var(--t);">Chargements</div>
+          <div class="loaders card" style="justify-content:space-around;">
+            <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><path d="M15 4a11 11 0 0 1 11 11" fill="none" stroke="#a259ff" stroke-width="3" stroke-linecap="round"/></svg>
+            <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="rgba(255,255,255,.1)" stroke-dasharray="2 4"/><circle cx="17" cy="17" r="7" fill="none" stroke="#a259ff" stroke-width="1.5"/><circle cx="30" cy="17" r="2.5" fill="#a259ff"/><circle cx="10" cy="11" r="1.8" fill="#a1a1aa"/></svg>
+            <svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 3 L27 15 L15 27 L3 15Z" fill="#a259ff" opacity=".9" transform="rotate(12 15 15)"/></svg>
+            <div style="display:flex;gap:4px;"><i style="width:7px;height:7px;border-radius:50%;background:#a259ff;"></i><i style="width:7px;height:7px;border-radius:50%;background:#71717a;"></i><i style="width:7px;height:7px;border-radius:50%;background:#22d3ee;"></i></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="lbl" style="font-weight:600;color:var(--t);">Suppression en pixels</div>
+          <div class="card pix" id="pix"><div style="display:flex;gap:10px;align-items:center;opacity:.35;position:relative;z-index:1;"><span class="av a4">RI</span><div style="font-size:13px;"><b style="font-weight:500;">Riko</b><div style="color:var(--mu);font-size:11.5px;">Free agent</div></div></div></div>
+          <div class="lbl" style="font-weight:600;color:var(--t);">Chargement puis apparition</div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;gap:10px;align-items:center;"><div class="sk" style="width:34px;height:34px;border-radius:50%;"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px;"><div class="sk" style="height:10px;width:60%;"></div><div class="sk" style="height:8px;width:36%;"></div></div></div>
+            <div style="display:flex;gap:10px;align-items:center;filter:blur(1.2px);opacity:.6;transform:translateY(3px);"><span class="av a2" style="width:34px;height:34px;">VO</span><div style="font-size:13px;"><b style="font-weight:500;">Volta</b><div style="color:var(--mu);font-size:11.5px;">Zenith</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> chaque action donne un retour clair, et rien n'est perdu par erreur.</div></div>
+  </section>
+
+  <!-- 26 -->
+  <section class="idea" id="idea26">
+    <div class="idea-head"><div class="num">26</div><div>
+      <h2>Mobile : îlot, dock et panneaux à glisser</h2>
+      <p>En haut de l'écran, l'îlot noir s'agrandit pendant une cup en direct. En bas, un dock flottant dont l'icône grossit sous le doigt. Le bouton + ouvre un panneau que l'on referme d'un geste. En sélectionnant plusieurs joueurs, un plateau d'actions apparaît. Tirer la liste vers le bas la rafraîchit.</p>
+      <div class="chips"><span>Dynamic Island</span><span>Small Floating Dock</span><span>Floating Action Dock</span><span>Sheet</span><span>Batch Gesture Tray</span><span>Pull to Refresh</span><span>iOS-style Search Bar</span><span>Hamburger Menu</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="phones">
+        <div class="phone"><div class="screen">
+          <div class="di wide"><span class="av a3" style="width:34px;height:34px;font-size:11px;">KA</span><div style="flex:1;"><div style="font-size:10px;color:#a1a1aa;">FNCS Qualif · partie 4/6</div><div style="font-size:13px;font-weight:600;">Kazu · #64 <span style="color:#4ade80;">▲ 41</span></div></div><span style="width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.3);"></span></div>
+          <div class="scr-pad" style="padding-top:84px;">
+            <div style="font-size:22px;font-weight:600;letter-spacing:-.02em;">Bonjour Shayex</div>
+            <div class="inp" style="border-radius:999px;margin:12px 0;background:var(--m);border-color:var(--b);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="ph">Rechercher</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="card" style="padding:10px 12px;"><div class="lbl">PR moyen</div><div style="font-size:20px;font-weight:600;">7 640</div><span class="delta up">↑ 2,6 %</span></div>
+              <div class="card" style="padding:10px 12px;"><div class="lbl">Gains</div><div style="font-size:20px;font-weight:600;">4 200 €</div><span class="delta up">↑ 12 %</span></div>
+            </div>
+            <div class="mcard" style="margin-top:10px;"><span class="av a1">NY</span><div><b>Nyxen</b><small>13 020 pts</small></div></div>
+            <div class="mcard"><span class="av a2">VO</span><div><b>Volta</b><small>8 220 pts</small></div></div>
+          </div>
+          <div class="dock">
+            <span class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+            <span class="big"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l4-4 5 3 5-3 4 4-9 7z"/></svg></span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          </div>
+        </div></div>
+        <div class="phone"><div class="screen">
+          <div class="di"><span class="av a1" style="width:22px;height:22px;font-size:8px;">NY</span>Record · 13 020</div>
+          <div class="scr-pad"><div style="font-size:20px;font-weight:600;">Joueurs</div><div class="mcard" style="margin-top:12px;"><span class="av a1">NY</span><div><b>Nyxen</b><small>Vortex</small></div></div><div class="mcard"><span class="av a2">VO</span><div><b>Volta</b><small>Zenith</small></div></div></div>
+          <div class="dim"></div>
+          <div class="sheet"><div class="grab"></div>
+            <div style="font-size:16px;font-weight:600;">Action rapide</div><div style="font-size:12px;color:var(--mu);">Glisse vers le bas pour fermer</div>
+            <div class="qa">
+              <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Nouveau joueur</div>
+              <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>Saisir un PR</div>
+              <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>Ajouter une cup</div>
+              <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l4-4 5 3 5-3 4 4-9 7z"/></svg>Nouvelle négo</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="phone"><div class="screen">
+          <div class="di"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>Actualisation…</div>
+          <div class="scr-pad">
+            <div style="height:60px;display:flex;align-items:flex-end;justify-content:center;"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="17" cy="17" r="13" fill="none" stroke="#a259ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="82" stroke-dashoffset="22" transform="rotate(-90 17 17)"/><path d="M17 11v10m-4-4 4 4 4-4" fill="none" stroke="#a259ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="font-size:11.5px;color:var(--mu);text-align:center;margin:4px 0 12px;">Relâche pour actualiser</div>
+            <div class="mcard sel"><span class="cb on"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="av a3">KA</span><div><b>Kazu</b><small>J-20</small></div></div>
+            <div class="mcard sel"><span class="cb on"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span><span class="av a4">RI</span><div><b>Riko</b><small>Free agent</small></div></div>
+            <div class="mcard"><span class="cb"></span><span class="av a1">NY</span><div><b>Nyxen</b><small>Vortex</small></div></div>
+          </div>
+          <div class="tray"><b style="font-weight:600;">2 joueurs</b>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>PR</span>
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M12 8v8"/></svg>Comparer</span>
+            <span style="color:#fb7185;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Supprimer</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> sur téléphone, tout se fait au pouce, sans viser de petits boutons.</div></div>
+  </section>
+
+  <!-- 27 -->
+  <section class="idea" id="idea27">
+    <div class="idea-head"><div class="num">27</div><div>
+      <h2>Recherche ⌘K, visite guidée et écran d'accueil</h2>
+      <p>⌘K ouvre une recherche globale : joueurs, organisations, actions et pages, avec un surlignage qui suit les flèches du clavier. À la première visite, une visite guidée éclaire chaque zone de l'écran. Au démarrage, un court écran d'accueil dit bonjour en plusieurs langues pendant le chargement des données.</p>
+      <div class="chips"><span>Spotlight Search</span><span>Command Menu</span><span>Product Tour</span><span>Intro Loader</span><span>Scroll Progress Navigation</span><span>Glass Navbar</span></div>
+    </div></div>
+    <div class="stage" style="padding:30px;">
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start;">
+        <div class="palette" style="width:auto;">
+          <div class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>vol<span style="width:1px;height:18px;background:#a259ff;"></span><span class="kbd" style="margin-left:auto;">Échap</span></div>
+          <div class="grp">JOUEURS</div>
+          <div class="it hl"><span class="av a2" style="width:26px;height:26px;font-size:10px;">VO</span><span><b style="font-weight:500;">Vol</b>ta</span><span class="tag">Zenith · 8 220 pts</span><span class="r">Ouvrir la fiche <span class="kbd">↵</span></span></div>
+          <div class="grp">ACTIONS</div>
+          <div class="it"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg><span>Saisir un PR pour <b style="font-weight:500;">Vol</b>ta</span><span class="r"><span class="kbd">P</span></span></div>
+          <div class="it"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/></svg><span>Comparer <b style="font-weight:500;">Vol</b>ta avec…</span><span class="r"><span class="kbd">⌘</span><span class="kbd">C</span></span></div>
+          <div class="grp">ORGANISATIONS</div>
+          <div class="it"><span class="av" style="width:26px;height:26px;font-size:10px;background:#1c1c28;border:1px solid rgba(255,255,255,.16);border-radius:8px;">ZE</span>Zenith<span class="r">1 joueur</span></div>
+          <div class="ft"><span><span class="kbd">↑</span> <span class="kbd">↓</span> naviguer</span><span><span class="kbd">↵</span> ouvrir</span><span><span class="kbd">⌘K</span> fermer</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="intro-loader"><div class="ghost" style="transform:translateY(-38px);">Hello</div><div class="w">Bonjour</div><div class="ghost" style="transform:translateY(38px);">Hola</div><div class="pb"><i></i></div></div>
+          <div class="card" style="position:relative;height:190px;overflow:hidden;padding:0;">
+            <div style="padding:12px 14px;display:flex;gap:8px;align-items:center;"><div class="logo" style="width:22px;height:22px;font-size:10px;">S</div><span style="font-size:12.5px;font-weight:600;">Shayex</span><span class="btn sm" style="margin-left:auto;padding:5px 10px;">+ Ajouter</span></div>
+            <div style="padding:0 14px;"><div class="sk" style="height:54px;margin-bottom:8px;"></div><div class="sk" style="height:54px;"></div></div>
+            <div class="tour"><div class="hole" style="left:184px;top:6px;width:104px;height:38px;position:absolute;"></div></div>
+            <div style="position:absolute;left:14px;top:58px;width:250px;background:var(--s);border-radius:12px;padding:12px;box-shadow:var(--sh2);font-size:12px;z-index:4;"><b style="font-weight:600;">1 / 4 · Ajoute ton premier joueur</b><div style="color:var(--d);margin-top:3px;">Tout part de là : pseudo, contrat et Power Ranking.</div><div style="display:flex;justify-content:space-between;margin-top:8px;"><span style="color:var(--mu);">Passer</span><span class="btn sm" style="padding:4px 10px;">Suivant</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> on va partout au clavier, et un nouvel utilisateur comprend l'outil en quelques secondes.</div></div>
+  </section>
+
+  <!-- 28 -->
+  <section class="idea" id="idea28">
+    <div class="idea-head"><div class="num">28</div><div>
+      <h2>Connexion, code PIN et effets réservés aux grands moments</h2>
+      <p>L'écran de connexion a un fond d'étoiles filantes. Le code PIN de verrouillage, qui existe déjà dans le site, devient une rangée de cases qui avancent toutes seules. Les effets forts sont gardés pour les grands moments : un titre glitché pour une victoire, des étincelles sur un record, un chiffre qui se décode. Une page « introuvable » soignée complète le tout.</p>
+      <div class="chips"><span>Login</span><span>Sign Up</span><span>OTP Input</span><span>Shooting Stars</span><span>Meteors</span><span>Glitch Text</span><span>Sparkles Core</span><span>Text Scramble Decoder</span><span>Not Found</span><span>Wave Transition</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="login-wrap">
+        <div class="space" id="space">
+          <div class="meteor" style="left:40%;top:14%;"></div><div class="meteor" style="left:70%;top:30%;width:90px;"></div><div class="meteor" style="left:62%;top:72%;width:70px;opacity:.6;"></div>
+          <div style="position:relative;">
+            <div style="display:flex;align-items:center;gap:9px;font-weight:600;"><div class="logo">S</div>Shayex Manager</div>
+            <div style="margin-top:70px;font-size:12px;letter-spacing:.14em;color:#a1a1aa;font-weight:600;">CASH CUP EU · 5 OCT.</div>
+            <div class="glitch" data-t="VICTOIRE">VICTOIRE</div>
+            <div style="margin-top:12px;display:flex;align-items:center;gap:10px;"><span class="av a1" style="width:36px;height:36px;">NY</span><div><b>Nyxen</b><div style="font-size:12px;color:#a1a1aa;">1re place · <span class="mono">3 000 €</span> <span style="color:#71717a;">· le montant se décode</span></div></div>
+              <svg width="26" height="26" viewBox="0 0 24 24" style="margin-left:6px;"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z" fill="#ffd23d"/></svg><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z" fill="#fff"/></svg></div>
+          </div>
+        </div>
+        <div style="background:var(--s);padding:34px 36px;">
+          <div class="h1" style="font-size:22px;">Déverrouiller</div>
+          <div class="sub">Entre ton code PIN à 6 chiffres</div>
+          <div class="otp"><span>•</span><span>•</span><span>•</span><span class="pop">•</span><span class="f"><i style="width:1px;height:22px;background:#a259ff;display:block;"></i></span><span></span></div>
+          <div style="border-top:1px solid var(--b);margin:24px 0 18px;position:relative;"><span style="position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--s);padding:0 10px;font-size:11.5px;color:var(--mu);">ou avec ton compte</span></div>
+          <div class="field" style="margin-top:0;"><label>E-mail</label><div class="inp focus">shayex@exemple.fr</div></div>
+          <div class="field"><label>Mot de passe</label><div class="inp">••••••••••<span class="ph" style="margin-left:auto;font-size:12px;">Afficher</span></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;"><span class="opt-row"><span class="cb on"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>Se souvenir de moi</span><span style="text-decoration:underline;color:var(--d);">Mot de passe oublié</span></div>
+          <span class="btn" style="width:100%;justify-content:center;margin-top:16px;padding:11px;">Se connecter</span>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> l'application reste sobre au quotidien, et les grands moments ressortent davantage.</div></div>
+  </section>
+
+  <!-- 29 -->
+  <section class="idea" id="idea29">
+    <div class="idea-head"><div class="num">29</div><div>
+      <h2>Les 141 composants d'EasyUI, triés pour Shayex</h2>
+      <p>Chaque composant du site est classé : utilisé dans ces maquettes (avec le numéro de l'écran), utile plus tard, ou sans rapport avec un outil de gestion de joueurs (IA, objets décoratifs, portefeuilles…).</p>
+    </div></div>
+    <div class="stage">
+      <div class="inv-legend"><span><i style="background:rgba(162,89,255,.3);border:1px solid rgba(162,89,255,.6);"></i>Utilisé dans les maquettes <b id="cU"></b></span><span><i style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4);"></i>Utile plus tard <b id="cL"></b></span><span><i style="background:transparent;border:1px solid rgba(255,255,255,.16);"></i>Pas adapté <b id="cX"></b></span></div>
+      <div class="inv" id="inv"></div>
+    </div>
+    <div class="note"><div><b>À noter :</b> EasyUI est une bibliothèque React. Ton site est en HTML et JavaScript simples, donc chaque composant serait refait à la main dans ce style, sans ajouter React.</div></div>
+  </section>
+
+</div>
+
+<script>
+  // Pixels de la suppression (idée 25)
+  (function () {
+    const box = document.getElementById('pix');
+    const cols = ['#ec4899', '#eab308', '#a1a1aa', '#a259ff', '#f97316'];
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 90; i++) {
+      const p = document.createElement('i');
+      const x = 20 + rnd() * 75, y = 10 + rnd() * 80;
+      p.style.left = x + '%'; p.style.top = y + '%';
+      p.style.background = cols[i % cols.length];
+      p.style.opacity = (0.25 + rnd() * 0.7).toFixed(2);
+      box.appendChild(p);
+    }
+  })();
+  // Étoiles (idée 28)
+  (function () {
+    const sp = document.getElementById('space');
+    let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement('i'); s.className = 'star';
+      s.style.left = (rnd() * 100) + '%'; s.style.top = (rnd() * 100) + '%';
+      s.style.opacity = (0.2 + rnd() * 0.8).toFixed(2);
+      if (i % 9 === 0) { s.style.width = s.style.height = '3px'; s.style.boxShadow = '0 0 6px #fff'; }
+      sp.insertBefore(s, sp.firstChild);
+    }
+  })();
+  // Inventaire (idée 29)
+  (function () {
+    const all = ['Activity Feed','Activity Heatmap','Advanced Data Table','AI Agent Activity','AI Image Reveal','AI Response','Airport Matrix Clock','Alert','Animated File Upload','Animated Number Morph','Animated Tabs','Avatar Stack','Badge','Bar Chart','Batch Gesture Tray','Book Call Button','Bookshelf','Branching Submenu','Breadcrumb','Butterfly','Button','Calendar','Car Smoke Page Transition','Chat','Circular Orbit','Code Snippet Deck','Combobox','Command Menu','Cursor Follower','Data Table','Date Picker','Density Lens','Dependency Trace','Depth Corridor','DirectionalTooltip','Donut Chart','Dot Field','Dot Shader','Drag to Confirm','DrawCheckbox','Dynamic Island','Earnings','Evil Eye','Expandable Data Row','Expandable Search','FAQ','Floating Action Dock','Focus Mode','Form','Funnel Chart','Glass Navbar','Glitch Text','Glyph Matrix','Gooey Menu','Gravity Particle Burst','Hamburger Menu','Interactive Area Chart','Interactive Timeline','Intro Loader','iOS-style Search Bar','Liquid Ripple Button','Liquid Toggle','Live Line Chart','Loader','LockInput','Login','macOS Folder Cards','Magnetic Button','Meteors','Metric HUD','Model Picker','Money Card','Morphing Blob','Morphing Button','Morphing Dialog','Morphing Icon','Morphing Mega Menu','Morphing Shape Loader','Neon Edge Button','Nimbu Mirchi','Not Found','Notification Bell','Notification Stack','Orbital Loading Ring','OriginDropdown','OTP Input','Package Box','Particle Delete','Payment Receipt Printer','Payment Status','Peek Card','Photo Box','Pill Navigation','PressButton','Pricing','Product Tour','Profile Card','Prompt Input','Pull to Refresh','Rainbow Button','Recovery Ledger','Reveal Card','Rocket Party Popper','Schedule Planner','Scroll Progress Navigation','Scroll Velocity Text','Selection Basket','SettleModal','Sheet','Shooting Stars','Sidebar','Sign Up','Skeleton','SlidePagination','Small Floating Dock','Smart Comparison','Smooth Accordion','Sparkles Core','Speed Warp','Split Button','Spotlight Card','Spotlight Search','SpringSelect','Stack Unfold Panel','Stacked Cards','Stat Card','Stepper','Sticky Pages','Story Cards','StretchSwitch','Text Scramble Decoder','Thinking Orb','Torque Dial','Traffic Card','Typewriter Button','Undo Toast','UnfoldAccordion','VelocityToast','Wallet Balance','Wallet Card','Wave Transition'];
+    const used = {};
+    document.querySelectorAll('section.idea').forEach(sec => {
+      const n = sec.id.replace('idea', '');
+      sec.querySelectorAll('.chips span').forEach(c => { const k = c.textContent.trim(); if (!used[k]) used[k] = n; });
+    });
+    const later = {
+      'Activity Feed': 'historique', 'Activity Heatmap': 'déjà présent', 'Live Line Chart': 'jour de match', 'Traffic Card': 'stats', 'Smart Comparison': 'comparateur',
+      'Focus Mode': 'concentration', 'Recovery Ledger': 'sauvegardes', 'Stacked Cards': 'récap', 'Story Cards': 'récap saison', 'UnfoldAccordion': 'notes',
+      'Stack Unfold Panel': 'contrats', 'Money Card': 'finances', 'Wallet Card': 'finances', 'Cursor Follower': 'effet', 'Morphing Blob': 'fond',
+      'Dot Field': 'fond', 'Gravity Particle Burst': 'effet', 'FAQ': 'aide', 'Reveal Card': 'carte joueur', 'Density Lens': 'graphiques', 'Typewriter Button': 'effet', 'Scroll Velocity Text': 'récap'
+    };
+    const box = document.getElementById('inv');
+    let cu = 0, cl = 0, cx = 0;
+    all.forEach(name => {
+      const d = document.createElement('div');
+      if (used[name]) { d.className = 'u'; d.innerHTML = '<span>' + name + '</span><small>' + used[name] + '</small>'; cu++; }
+      else if (later[name]) { d.className = 'l'; d.innerHTML = '<span>' + name + '</span><small>' + later[name] + '</small>'; cl++; }
+      else { d.className = 'x'; d.innerHTML = '<span>' + name + '</span>'; cx++; }
+      box.appendChild(d);
+    });
+    document.getElementById('cU').textContent = '· ' + cu;
+    document.getElementById('cL').textContent = '· ' + cl;
+    document.getElementById('cX').textContent = '· ' + cx;
+  })();
+</script>
+</body>
+</html>
