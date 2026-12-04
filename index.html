@@ -7843,36 +7843,6 @@ async function logActivity(action, entity, meta) {
   if (activityLog.length > ACTIVITY_MAX) activityLog = activityLog.slice(0, ACTIVITY_MAX);
   try { await saveActivityLog(); } catch (e) {}
 }
-function activityIconFor(entity) {
-  const m = {
-    player: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
-    ranking: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>',
-    performance: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9"/></svg>',
-    note: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>',
-    org: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>',
-    negotiation: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h12"/></svg>',
-    contract: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>',
-    interaction: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-    reminder: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-  };
-  return m[entity] || m.player;
-}
-function activityText(item) {
-  const verb = { add: 'Ajout', edit: 'Modification', delete: 'Suppression', activate: 'Activation' }[item.action] || item.action;
-  const meta = item.meta || {};
-  const name = meta.name ? ' <strong>' + escapeHtml(meta.name) + '</strong>' : '';
-  const ctx = meta.context ? ' <span style="color:var(--text-mute);">(' + escapeHtml(meta.context) + ')</span>' : '';
-  const entityLbl = { player: 'joueur', ranking: 'ranking', performance: 'cup', note: 'note', org: 'organisation', negotiation: 'négociation', contract: 'contrat', interaction: 'contact', reminder: 'rappel' }[item.entity] || item.entity;
-  return verb + ' ' + entityLbl + name + ctx;
-}
-function timeAgo(ts) {
-  const d = Math.floor((Date.now() - ts) / 1000);
-  if (d < 60) return 'à l\'instant';
-  if (d < 3600) return 'il y a ' + Math.floor(d / 60) + ' min';
-  if (d < 86400) return 'il y a ' + Math.floor(d / 3600) + ' h';
-  if (d < 604800) return 'il y a ' + Math.floor(d / 86400) + ' j';
-  return formatDateShort(new Date(ts).toISOString().slice(0, 10));
-}
 
 /* ============================================================
    UNDO STACK (for delete operations)
@@ -8631,34 +8601,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ============================================================
    ACTIVITY FEED PANEL ON DASHBOARD
    ============================================================ */
-function renderActivityFeedPanel() {
-  if (activityLog.length === 0) {
-    return '<div class="dash-panel"><h4>Activité récente</h4><p style="color:var(--text-mute);font-size:13px;text-align:center;padding:20px;">Aucune activité enregistrée pour l\'instant.</p></div>';
-  }
-  const items = activityLog.slice(0, 10);
-  return '<div class="dash-panel"><h4>Activité récente <span style="color:var(--text-mute);font-size:11px;font-weight:400;">' + activityLog.length + ' au total</span></h4>' +
-    '<div class="activity-list">' +
-      items.map(it => '<div class="activity-item">' +
-        '<div class="icon-wrap" style="color:var(--neon-purple);">' + activityIconFor(it.entity) + '</div>' +
-        '<div class="text">' + activityText(it) + '<div class="when">' + timeAgo(it.at) + '</div></div>' +
-      '</div>').join('') +
-    '</div>' +
-  '</div>';
-}
-
-// Hook into renderDashboard to add the activity feed panel
-const _origRenderDashboard2 = renderDashboard;
-renderDashboard = function() {
-  _origRenderDashboard2();
-  // Append activity feed at the end of dashboard
-  const dash = document.getElementById('dashboardContent');
-  if (dash && !dash.querySelector('.activity-list')) {
-    const wrap = document.createElement('div');
-    wrap.style.marginTop = '20px';
-    wrap.innerHTML = renderActivityFeedPanel();
-    dash.appendChild(wrap.firstChild);
-  }
-};
+// Le panneau « Activité récente » a été retiré du dashboard (l'historique reste enregistré).
 
 /* ============================================================
    ACTIVITY HOOKS — wrap existing functions to log
