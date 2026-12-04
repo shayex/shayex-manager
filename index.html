@@ -4548,6 +4548,100 @@
     .v7-ch, .v7-wd, .v7-sub, .v7-dock, .v7-dock-wrap { animation: none !important; }
     .v7-rim, .v7-src, .v7-dock-it { transition: none !important; }
   }
+  /* ============================================================
+     v8 — 70 dictée vocale · 81 cartes en verre teinté
+     ============================================================ */
+  .v8-dic { position: relative; display: block; }
+  .v8-dic > textarea { display: block; padding-right: 54px; transition: border-color .2s, box-shadow .2s, padding .2s; }
+  .v8-mic {
+    position: absolute; right: 14px; bottom: 12px; z-index: 2;
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-strong);
+    display: grid; place-items: center; cursor: pointer; padding: 0;
+    background: var(--bg-3); color: var(--text-dim);
+    transition: background .2s, color .2s, border-color .2s, transform .15s, box-shadow .2s;
+  }
+  .v8-mic svg { width: 16px; height: 16px; }
+  .v8-mic:hover { color: var(--text); border-color: var(--neon-purple); box-shadow: 0 0 14px rgba(162,89,255,.35); }
+  .v8-mic:active { transform: scale(.92); }
+  .v8-mic:focus-visible { outline: 2px solid var(--neon-purple); outline-offset: 2px; }
+  .v8-dic.rec .v8-mic {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    box-shadow: 0 0 18px rgba(255,62,165,.5);
+  }
+  .v8-dic.rec .v8-mic::before, .v8-dic.rec .v8-mic::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 50%;
+    border: 2px solid var(--neon-pink); animation: v8Ring 1.4s ease-out infinite; pointer-events: none;
+  }
+  .v8-dic.rec .v8-mic::after { animation-delay: .7s; }
+  @keyframes v8Ring { from { transform: scale(.85); opacity: .9; } to { transform: scale(1.55); opacity: 0; } }
+  .v8-dic.rec > textarea {
+    padding-bottom: 38px;
+    border-color: rgba(255,62,165,.55) !important;
+    box-shadow: 0 0 0 3px rgba(255,62,165,.12), 0 0 22px rgba(255,62,165,.14) !important;
+  }
+  .v8-dic-st {
+    position: absolute; left: 10px; bottom: 15px; right: 58px; z-index: 1;
+    display: flex; align-items: center; gap: 8px; pointer-events: none;
+    font-size: 11.5px; font-weight: 600; color: var(--neon-pink);
+    opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s;
+    white-space: nowrap; overflow: hidden;
+  }
+  .v8-dic.rec .v8-dic-st { opacity: 1; transform: none; }
+  .v8-wv { display: flex; align-items: center; gap: 2px; height: 16px; flex: none; }
+  .v8-wv i { width: 3px; height: 4px; border-radius: 2px; background: currentColor; opacity: .55; }
+  .v8-dic.talk .v8-wv i { animation: v8Wave .7s ease-in-out infinite alternate; opacity: 1; }
+  .v8-wv i:nth-child(2) { animation-delay: -.15s !important; } .v8-wv i:nth-child(3) { animation-delay: -.45s !important; }
+  .v8-wv i:nth-child(4) { animation-delay: -.3s !important; }  .v8-wv i:nth-child(5) { animation-delay: -.6s !important; }
+  @keyframes v8Wave { from { height: 3px; } to { height: 15px; } }
+  .v8-dic-st span { overflow: hidden; text-overflow: ellipsis; color: var(--text-mute); font-weight: 500; }
+  .v8-dic-st b { font-weight: 700; }
+  .v8-dic-done > textarea { animation: v8Done .9s ease-out; }
+  @keyframes v8Done { 0% { box-shadow: 0 0 0 3px rgba(57,255,132,.35); border-color: rgba(57,255,132,.6); } 100% { box-shadow: 0 0 0 3px transparent; } }
+  .v8-dict-btn svg { flex: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .v8-dic.rec .v8-mic::before, .v8-dic.rec .v8-mic::after { animation: none; opacity: .5; }
+    .v8-dic.talk .v8-wv i { animation: none; height: 10px; }
+  }
+
+  /* 81 — cartes en verre teinté (le fond du site ne change pas) */
+  body.v8-glass .card, body.v8-glass .player-mini {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.05), transparent 38%),
+      linear-gradient(155deg,
+        color-mix(in srgb, var(--accent, var(--neon-purple)) 17%, rgba(22,22,32,.42)) 0%,
+        color-mix(in srgb, var(--accent, var(--neon-purple)) 6%, rgba(14,14,22,.56)) 55%,
+        rgba(10,10,16,.64) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+  }
+  body.v8-glass .card:not(:hover), body.v8-glass .player-mini:not(:hover) {
+    border-color: color-mix(in srgb, var(--accent, var(--neon-purple)) 22%, rgba(255,255,255,.08));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 30px rgba(0,0,0,.22);
+  }
+  body.v8-glass .card:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1px var(--accent, var(--neon-purple)), 0 0 28px color-mix(in srgb, var(--accent, var(--neon-purple)) 30%, transparent), 0 14px 34px rgba(0,0,0,.45); }
+  body.v8-glass .card-glow { opacity: .22; }
+  body.v8-glass .card-meta, body.v8-glass .contract-strip:not(.expired):not(.warning):not(.indefinite) { background: rgba(255,255,255,.035); }
+  /* la carte qui glisse sur mobile reste opaque (actions cachées dessous) */
+  body.v8-glass .v2-swipe > .card {
+    background: linear-gradient(155deg, color-mix(in srgb, var(--accent, var(--neon-purple)) 13%, var(--bg-2)), var(--bg-1) 70%);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  :root[data-theme="light"] body.v8-glass .card, :root[data-theme="light"] body.v8-glass .player-mini {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.7), transparent 40%),
+      linear-gradient(155deg, color-mix(in srgb, var(--accent, var(--neon-purple)) 13%, rgba(255,255,255,.62)), rgba(255,255,255,.58) 70%);
+  }
+  :root[data-theme="light"] body.v8-glass .card:not(:hover), :root[data-theme="light"] body.v8-glass .player-mini:not(:hover) {
+    border-color: color-mix(in srgb, var(--accent, var(--neon-purple)) 26%, rgba(20,20,40,.06));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 24px rgba(40,30,90,.08);
+  }
+  :root[data-theme="light"] body.v8-glass .v2-swipe > .card { background: linear-gradient(155deg, color-mix(in srgb, var(--accent, var(--neon-purple)) 10%, #fff), #fff 70%); }
+  :root[data-theme="light"] body.v8-glass .card-meta, :root[data-theme="light"] body.v8-glass .contract-strip:not(.expired):not(.warning):not(.indefinite) { background: rgba(255,255,255,.5); }
+  @media (prefers-reduced-transparency: reduce) {
+    body.v8-glass .card, body.v8-glass .player-mini { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(155deg, color-mix(in srgb, var(--accent, var(--neon-purple)) 12%, var(--bg-2)), var(--bg-1) 70%); }
+  }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -17006,6 +17100,224 @@ renderSettingsModalContent = function() {
 };
 
 setTimeout(v7GlideAll, 400);
+
+/* ============================================================
+   v8 — 70 dictée vocale des notes · 81 cartes en verre teinté
+   ============================================================ */
+const V8_SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const V8_DIC_TARGETS = '#notes, #negNotes, #orgNotes, #newNoteText, #editNoteText, #newIntSummary, #editIntSummary, #archiveContractNote';
+const V8_MIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+let v8Rec = null;      // { sr, ta, wrap, before, after, sep, cap, final, stopped, watch }
+let v8DicScanQueued = false;
+
+/* « virgule », « point final », « à la ligne »… deviennent de la ponctuation */
+function v8Punct(t) {
+  const w = (src, flags) => new RegExp('\\s*(?<!\\p{L})' + src + '(?!\\p{L})', flags || 'giu');
+  return t
+    .replace(new RegExp(w('point à la ligne').source + '\\s*', 'giu'), '.\n')
+    .replace(new RegExp(w('(?:retour à la ligne|à la ligne|nouvelle ligne)').source + '\\s*', 'giu'), '\n')
+    .replace(w("point d['’]interrogation"), ' ?')
+    .replace(w("point d['’]exclamation"), ' !')
+    .replace(w('point final'), '.')
+    .replace(w('deux points'), ' :')
+    .replace(w('virgule'), ',')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/([.?!][ \t]+|\n)(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase());
+}
+
+function v8DicWrap(ta) {
+  if (!V8_SR || !ta || ta.closest('.v8-dic')) return;
+  const wrap = document.createElement('span');
+  wrap.className = 'v8-dic';
+  ta.parentNode.insertBefore(wrap, ta);
+  wrap.appendChild(ta);
+  const st = document.createElement('span');
+  st.className = 'v8-dic-st';
+  st.setAttribute('aria-hidden', 'true');
+  st.innerHTML = '<span class="v8-wv"><i></i><i></i><i></i><i></i><i></i></span><b>J\'écoute…</b><span>dis « virgule », « point final », « à la ligne »</span>';
+  wrap.appendChild(st);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'v8-mic';
+  b.setAttribute('aria-label', 'Dicter le texte');
+  b.setAttribute('aria-pressed', 'false');
+  b.title = 'Dicter (dis « virgule », « point final », « à la ligne »)';
+  b.innerHTML = V8_MIC_SVG;
+  b.addEventListener('mousedown', e => e.preventDefault()); // garde le curseur dans le texte
+  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); v8DicToggle(ta); });
+  wrap.appendChild(b);
+}
+function v8DicScan() {
+  v8DicScanQueued = false;
+  if (!V8_SR) return;
+  document.querySelectorAll(V8_DIC_TARGETS).forEach(v8DicWrap);
+  if (v8Rec && !v8DicAlive(v8Rec.ta)) v8DicStop(true);
+}
+function v8DicQueue() { if (!v8DicScanQueued) { v8DicScanQueued = true; requestAnimationFrame(v8DicScan); } }
+function v8DicAlive(ta) { return ta && ta.isConnected && ta.offsetParent !== null; }
+
+function v8DicToggle(ta) { if (v8Rec && v8Rec.ta === ta) v8DicStop(); else v8DicStart(ta); }
+
+function v8DicStart(ta) {
+  if (!V8_SR || !ta) return;
+  if (v8Rec) v8DicStop(true);
+  let sr;
+  try { sr = new V8_SR(); } catch (e) { showToast('La dictée n\'est pas disponible sur ce navigateur', 'error'); return; }
+  const v = ta.value;
+  const focused = document.activeElement === ta;
+  const s = focused ? ta.selectionStart : v.length, e2 = focused ? ta.selectionEnd : v.length;
+  const before = v.slice(0, s), after = v.slice(e2);
+  const sep = before && !/\s$/.test(before) ? ' ' : '';
+  const cap = !before.trim() || /[.?!]\s*$|\n\s*$/.test(before);
+  const wrap = ta.closest('.v8-dic');
+  const rec = v8Rec = { sr, ta, wrap, before, after, sep, cap, final: '', stopped: false, watch: 0 };
+  sr.lang = 'fr-FR';
+  sr.continuous = true;
+  sr.interimResults = true;
+  sr.onresult = ev => {
+    if (v8Rec !== rec) return;
+    let fin = '', tmp = '';
+    for (let i = 0; i < ev.results.length; i++) {
+      const t = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) fin += (fin && !/^\s/.test(t) ? ' ' : '') + t; else tmp += t;
+    }
+    rec.final = fin;
+    v8DicWrite(rec, (fin + (tmp ? (fin ? ' ' : '') + tmp : '')).trim());
+  };
+  sr.onspeechstart = () => wrap && wrap.classList.add('talk');
+  sr.onspeechend = () => wrap && wrap.classList.remove('talk');
+  sr.onerror = ev => {
+    if (v8Rec !== rec) return;
+    const m = {
+      'not-allowed': 'Autorise le micro dans ton navigateur pour dicter',
+      'service-not-allowed': 'Autorise le micro dans ton navigateur pour dicter',
+      'audio-capture': 'Aucun micro détecté',
+      'network': 'La dictée a besoin d\'une connexion internet',
+      'no-speech': 'Je n\'ai rien entendu, réessaie en parlant plus près du micro'
+    }[ev.error];
+    if (m) showToast(m, ev.error === 'no-speech' ? 'warning' : 'error');
+    rec.stopped = true;
+  };
+  sr.onend = () => { if (v8Rec === rec) v8DicEnd(rec); };
+  try { sr.start(); } catch (e) { v8Rec = null; showToast('Impossible de lancer la dictée', 'error'); return; }
+  if (wrap) {
+    wrap.classList.add('rec');
+    const b = wrap.querySelector('.v8-mic');
+    if (b) { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Arrêter la dictée'); }
+  }
+  ta.focus({ preventScroll: true });
+  rec.watch = setInterval(() => { if (v8Rec === rec && !v8DicAlive(ta)) v8DicStop(true); }, 500);
+}
+
+function v8DicWrite(rec, said) {
+  let t = v8Punct(said);
+  if (t && rec.cap) t = t.charAt(0).toUpperCase() + t.slice(1);
+  const ins = t ? rec.sep + t : '';
+  const ta = rec.ta;
+  ta.value = rec.before + ins + rec.after;
+  const pos = (rec.before + ins).length;
+  try { if (document.activeElement === ta) ta.setSelectionRange(pos, pos); } catch (e) {}
+  ta.scrollTop = ta.scrollHeight;
+  ta.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function v8DicStop(silent) {
+  const rec = v8Rec;
+  if (!rec) return;
+  rec.stopped = true;
+  if (silent) rec.silent = true;
+  try { rec.sr.stop(); } catch (e) {}
+  v8DicEnd(rec); // l'interface s'arrête tout de suite ; un dernier résultat éventuel est ignoré
+}
+
+function v8DicEnd(rec) {
+  if (v8Rec !== rec) return;
+  v8Rec = null;
+  clearInterval(rec.watch);
+  const w = rec.wrap;
+  if (w) {
+    w.classList.remove('rec', 'talk');
+    const b = w.querySelector('.v8-mic');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Dicter le texte'); }
+    if (rec.ta.value !== rec.before + rec.after && !rec.silent) { w.classList.remove('v8-dic-done'); void w.offsetWidth; w.classList.add('v8-dic-done'); setTimeout(() => w.classList.remove('v8-dic-done'), 950); }
+  }
+}
+
+if (V8_SR) {
+  new MutationObserver(v8DicScan).observe(document.body, { childList: true, subtree: true });
+  v8DicQueue();
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && v8Rec && document.activeElement === v8Rec.ta) { e.stopImmediatePropagation(); e.preventDefault(); v8DicStop(); }
+  }, true);
+}
+
+/* « Note vocale » dans la fiche joueur : ouvre les notes et lance la dictée */
+function v8VoiceNote(id) {
+  closeDetailModal();
+  openNotesModal(id);
+  setTimeout(() => {
+    v8DicScan();
+    const ta = document.getElementById('newNoteText');
+    if (ta) { ta.focus(); v8DicStart(ta); }
+  }, 60);
+}
+const _v8OpenDetail = openDetail;
+openDetail = function(id) {
+  const r = _v8OpenDetail.apply(this, arguments);
+  if (!V8_SR) return r;
+  try {
+    const detail = document.getElementById('detailModal');
+    const acts = detail ? detail.querySelectorAll('.modal-actions') : [];
+    const box = acts[acts.length - 1];
+    if (!box) return r;
+    let b = box.querySelector('.v8-dict-btn');
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-ghost v8-dict-btn';
+      b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Note vocale';
+      const prop = box.querySelector('.v7-prop');
+      box.insertBefore(b, prop ? prop.nextSibling : box.firstChild);
+    }
+    b.onclick = () => v8VoiceNote(id);
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+/* 81 — verre teinté, réglable dans Paramètres › Apparence */
+let V8_GLASS = true;
+try { V8_GLASS = localStorage.getItem('v8_glass') !== '0'; } catch (e) {}
+document.body.classList.toggle('v8-glass', V8_GLASS);
+function v8SetGlass(on) {
+  V8_GLASS = !!on;
+  try { localStorage.setItem('v8_glass', on ? '1' : '0'); } catch (e) {}
+  document.body.classList.toggle('v8-glass', V8_GLASS);
+  const sw = document.getElementById('v8GlassSw');
+  if (sw) { sw.classList.toggle('on', V8_GLASS); sw.setAttribute('aria-checked', V8_GLASS); }
+}
+const _v8RenderSettings = renderSettingsModalContent;
+renderSettingsModalContent = function() {
+  const r = _v8RenderSettings.apply(this, arguments);
+  try {
+    const sc = document.getElementById('settingsContent');
+    if (!sc || sc.querySelector('#v8GlassSw')) return r;
+    const sec = Array.from(sc.querySelectorAll('.settings-section')).find(s => { const h = s.querySelector('h3'); return h && /Apparence/i.test(h.textContent); }) || sc.querySelector('.settings-section');
+    if (!sec) return r;
+    const row = document.createElement('div');
+    row.className = 'setting-row';
+    row.innerHTML =
+      '<div class="info"><div class="lbl" id="v8GlassLbl">Cartes en verre teinté</div><div class="desc">Les cartes joueurs deviennent translucides et prennent la couleur du joueur</div></div>' +
+      '<div class="control"><div class="switch' + (V8_GLASS ? ' on' : '') + '" id="v8GlassSw" role="switch" tabindex="0" aria-labelledby="v8GlassLbl" aria-checked="' + V8_GLASS + '"></div></div>';
+    const snd = sec.querySelector('#v7SndSw');
+    const sndRow = snd && snd.closest('.setting-row');
+    sec.insertBefore(row, sndRow || null);
+    const sw = row.querySelector('#v8GlassSw');
+    sw.addEventListener('click', () => v8SetGlass(!V8_GLASS));
+    sw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v8SetGlass(!V8_GLASS); } });
+  } catch (e) { console.error(e); }
+  return r;
+};
 
 /* ============================================================
    INIT
