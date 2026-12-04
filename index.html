@@ -3981,17 +3981,6 @@
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group"><label>Salaire (€)</label><input type="number" id="contractSalary" min="0" step="0.01" placeholder="Ex: 1500" /></div>
-              <div class="form-group"><label>Fréquence</label>
-                <select id="contractSalaryFreq">
-                  <option value="monthly">Par mois</option>
-                  <option value="weekly">Par semaine</option>
-                  <option value="yearly">Par an</option>
-                  <option value="once">Forfait unique</option>
-                </select>
-              </div>
-            </div>
 
             <div id="contractPreview" class="contract-preview" style="display:none;"></div>
 
@@ -5206,7 +5195,7 @@ function openEditModal(id) {
   document.getElementById('contractStart').value = p.contractStart || '';
   document.getElementById('contractEnd').value = p.contractEnd || '';
   document.getElementById('contractSalary').value = p.contractSalary || '';
-  document.getElementById('contractSalaryFreq').value = p.contractSalaryFreq || 'monthly';
+  document.getElementById('contractSalaryFreq').value = normalizeSalaryFreq(p.contractSalaryFreq) || 'monthly';
   document.getElementById('contractIndefinite').checked = !!p.contractIndefinite;
   toggleContractIndefinite();
   document.getElementById('archiveContractBtn').style.display = (p.organization || p.contractStart) ? 'inline-flex' : 'none';
@@ -8708,14 +8697,24 @@ addOrgInteraction = async function() {
 /* ============================================================
    SALARY HELPERS
    ============================================================ */
+// Ramène une fréquence de salaire à monthly | weekly | yearly | once (anciennes données, imports, fautes de frappe)
+function normalizeSalaryFreq(freq) {
+  const f = String(freq || '').trim().toLowerCase();
+  if (!f || /^(monthly|month|mois|mensuel(le)?|par mois|\/mois)$/.test(f)) return 'monthly';
+  if (/^(weekly|week|semaine|hebdo(madaire)?|par semaine|\/sem)$/.test(f)) return 'weekly';
+  if (/^(yearly|year|annual|an|année|annuel(le)?|par an|\/an)$/.test(f)) return 'yearly';
+  if (/^(once|forfait|unique|forfait unique|one-off|oneoff)$/.test(f)) return 'once';
+  return null;
+}
 function formatSalary(amount, freq) {
   const n = Number(amount);
   if (isNaN(n) || n <= 0) return '';
   const fmt = new Intl.NumberFormat('fr-FR').format(n);
-  const lbl = { monthly: '/mois', weekly: '/sem', yearly: '/an', once: 'forfait' }[freq || 'monthly'];
-  return fmt + ' € ' + lbl;
+  const lbl = { monthly: '/mois', weekly: '/sem', yearly: '/an', once: 'forfait' }[normalizeSalaryFreq(freq)];
+  return lbl ? fmt + ' € ' + lbl : fmt + ' €';
 }
 function salaryToMonthly(amount, freq) {
+  freq = normalizeSalaryFreq(freq) || 'monthly';
   const n = Number(amount);
   if (isNaN(n) || n <= 0) return 0;
   if (freq === 'yearly') return n / 12;
