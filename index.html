@@ -3762,6 +3762,532 @@
     .v2-race-row { transition: none; }
   }
 
+
+/* ===================== V4 : refonte (écrans 18 à 28), thème actuel conservé ===================== */
+  :root { --v4-sw: 244px; --v4-ease: cubic-bezier(.2,.9,.25,1); --v4-spring: cubic-bezier(.3,1.35,.5,1); }
+  @property --v4a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+  /* ---------- 18 · Barre latérale ---------- */
+  .v4-sb-brand, .v4-sb-label, .v4-sb-foot, .v4-tab-count, .v4-crumb { display: none; }
+  @media (min-width: 1100px) {
+    body.v4-side.v4-collapsed { --v4-sw: 76px; }
+    body.v4-side .app { max-width: none; margin: 0; padding-left: calc(var(--v4-sw) + 46px); padding-right: 36px; transition: padding-left .35s var(--v4-ease); }
+    body.v4-side .tabs-row {
+      position: fixed; z-index: 60; left: 14px; top: 14px; bottom: 14px; width: var(--v4-sw);
+      flex-direction: column; gap: 3px; padding: 16px 12px; margin: 0;
+      overflow-x: hidden; overflow-y: auto; border-radius: 20px;
+      background: color-mix(in srgb, var(--bg-1) 88%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: width .35s var(--v4-ease);
+    }
+    body.v4-side .tabs-row .tab { width: 100%; flex: 0 0 auto; justify-content: flex-start; gap: 12px; padding: 11px 14px; font-size: 14px; border-radius: 11px; }
+    body.v4-side .tabs-row .tab svg { width: 17px; height: 17px; flex: 0 0 auto; }
+    body.v4-side .tabs-row .tab:hover:not(.active) { background: color-mix(in srgb, var(--bg-3) 70%, transparent); }
+    body.v4-side .tabs-row.v2-ind-on .tab.active { color: var(--text); }
+    body.v4-side .v2-tab-ind {
+      top: 0; bottom: auto; border-radius: 11px;
+      background: linear-gradient(90deg, rgba(162,89,255,.30), rgba(255,62,165,.10));
+      box-shadow: inset 2px 0 0 var(--neon-pink), 0 0 18px rgba(162,89,255,.18);
+      transition: transform .45s var(--v4-spring), height .45s var(--v4-spring), width .35s var(--v4-ease);
+    }
+    body.v4-side .v4-sb-brand { display: flex; align-items: center; gap: 11px; padding: 2px 6px 18px; font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; }
+    body.v4-side .v4-sb-brand .logo { width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto; }
+    body.v4-side .v4-sb-label { display: block; padding: 16px 14px 6px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-mute); white-space: nowrap; }
+    body.v4-side .v4-tab-count { display: inline-flex; margin-left: auto; min-width: 22px; height: 20px; padding: 0 6px; align-items: center; justify-content: center; border-radius: 7px; font-size: 11px; font-weight: 600; color: var(--text-dim); border: 1px solid var(--border); }
+    body.v4-side .v4-sb-foot { display: flex; flex-direction: column; gap: 3px; margin-top: auto; padding-top: 14px; }
+    .v4-sb-btn {
+      font: inherit; width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 11px;
+      background: none; border: 0; color: var(--text-dim); font-size: 14px; cursor: pointer; white-space: nowrap; text-align: left;
+    }
+    .v4-sb-btn:hover { color: var(--text); background: color-mix(in srgb, var(--bg-3) 70%, transparent); }
+    .v4-sb-btn svg { flex: 0 0 auto; }
+    .v4-sb-btn kbd { margin-left: auto; }
+    body.v4-side.v4-collapsed .tabs-row .tab, body.v4-side.v4-collapsed .v4-sb-btn { font-size: 0; justify-content: center; padding: 11px 0; gap: 0; }
+    body.v4-side.v4-collapsed .v4-tab-count, body.v4-side.v4-collapsed .v4-sb-btn kbd, body.v4-side.v4-collapsed .v4-sb-brand span { display: none; }
+    body.v4-side.v4-collapsed .v4-sb-label { font-size: 0; padding: 10px 0 4px; border-top: 1px solid var(--border); margin: 8px 10px 0; }
+    body.v4-side.v4-collapsed .v4-sb-brand { justify-content: center; padding-left: 0; padding-right: 0; }
+    body.v4-side.v4-collapsed .v4-sb-btn .v4-collapse-ic { transform: scaleX(-1); }
+    body.v4-side .header .brand, body.v4-side .gear-btn { display: none; }
+    body.v4-side .v4-crumb { display: flex; }
+  }
+  .v4-kbd, .v4-sb-btn kbd {
+    font: 600 10px/1 Inter, system-ui, sans-serif; padding: 4px 6px; border-radius: 6px;
+    border: 1px solid var(--border-strong); color: var(--text-mute); background: var(--bg-2);
+  }
+
+  /* ---------- 18 · En-tête : fil d'Ariane, îlot, recherche ---------- */
+  .v4-hl { display: flex; align-items: center; gap: 18px; flex: 1 1 auto; min-width: 0; }
+  .v4-crumb { align-items: center; gap: 10px; font-size: 15px; color: var(--text-mute); white-space: nowrap; }
+  .v4-crumb b { color: var(--text); font-weight: 600; }
+  .v4-island {
+    font: inherit; display: inline-flex; align-items: center; gap: 10px; min-width: 0; max-width: 460px;
+    height: 42px; padding: 0 16px 0 12px; border-radius: 999px; cursor: pointer; color: var(--text);
+    background: #050508; border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 8px 28px rgba(0,0,0,.45), 0 0 0 1px rgba(162,89,255,.12), 0 0 24px rgba(162,89,255,.12);
+    transition: transform .35s var(--v4-spring), box-shadow .3s, max-width .45s var(--v4-ease);
+    font-size: 13px; white-space: nowrap; overflow: hidden;
+  }
+  .v4-island:hover { transform: scale(1.025); box-shadow: 0 10px 34px rgba(0,0,0,.5), 0 0 0 1px rgba(255,62,165,.3), 0 0 28px rgba(255,62,165,.2); }
+  .v4-island .dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; background: var(--neon-orange); box-shadow: 0 0 10px var(--neon-orange); animation: v4Pulse 1.8s ease-in-out infinite; }
+  .v4-island .dot.danger { background: var(--neon-red); box-shadow: 0 0 10px var(--neon-red); }
+  .v4-island .dot.ok { background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); animation: none; }
+  .v4-island .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; color: #f3f3f7; }
+  .v4-island .d { color: #9a9aab; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .v4-island .n { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: #0b0b12; background: var(--neon-yellow); border-radius: 99px; padding: 2px 7px; }
+  .v4-island.bump { animation: v4Bump .6s var(--v4-spring); }
+  @keyframes v4Bump { 0% { transform: scale(.9); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  @keyframes v4Pulse { 50% { opacity: .45; } }
+  .v4-search {
+    font: inherit; display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 10px 0 14px; min-width: 220px;
+    border-radius: 12px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text-mute); cursor: pointer; font-size: 13px;
+    transition: border-color .2s, min-width .35s var(--v4-ease), color .2s;
+  }
+  .v4-search:hover { border-color: var(--border-strong); color: var(--text-dim); min-width: 250px; }
+  .v4-search .kb { margin-left: auto; }
+  @media (max-width: 1099px) { .v4-search { min-width: 0; } .v4-search .lbl, .v4-search .kb { display: none; } .v4-search:hover { min-width: 0; } }
+  @media (max-width: 700px) {
+    .header { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+    .header .brand { flex: 1 1 auto; min-width: 0; gap: 10px; }
+    .header .brand .sub, .header .gear-btn { display: none; }
+    .header .brand h1 { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header .brand > div:last-child { min-width: 0; }
+    .header .logo { width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto; }
+    .header .header-actions { gap: 6px; flex: 0 0 auto; }
+    .header .notif-btn, .v4-search { width: 38px; height: 38px; padding: 0; justify-content: center; }
+    .v4-theme { width: 56px; height: 32px; }
+    .v4-theme .knob { width: 24px; height: 24px; }
+    :root[data-theme="light"] .v4-theme .knob { transform: translateX(24px); }
+    .v4-hl { order: 3; flex: 1 1 100%; }
+    .v4-island { width: 100%; max-width: none; justify-content: flex-start; height: 44px; }
+    .v4-island .d { margin-left: auto; }
+  }
+  :root[data-theme="light"] .v4-island { background: #111118; }
+  :root[data-theme="light"] .brand h1 { background: linear-gradient(90deg, #14141d, #5b5b70); -webkit-background-clip: text; background-clip: text; }
+
+  /* ---------- 18 · Dashboard : bonjour, gains, contrats ---------- */
+  .v4-hello { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 4px 0 22px; flex-wrap: wrap; }
+  .v4-hello h2 { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+  .v4-hello h2 span { background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .v4-hello p { color: var(--text-dim); font-size: 14px; margin-top: 6px; }
+  .v4-hello p b { color: var(--neon-yellow); font-weight: 600; }
+  @media (min-width: 1100px) { body.v4-side .dash-stat-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+  .v4-duo { margin-bottom: 28px; grid-template-columns: 1.15fr .85fr; }
+  @media (max-width: 800px) { .v4-duo { grid-template-columns: 1fr; } }
+  .v4-gain-total { font-size: 32px; font-weight: 700; letter-spacing: -.03em; margin: -4px 0 14px; }
+  .v4-split-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; gap: 3px; background: var(--bg-3); }
+  .v4-split-bar i { display: block; height: 100%; border-radius: 99px; transform-origin: left; animation: v4Grow .9s var(--v4-ease) both; animation-delay: calc(var(--i) * 90ms); }
+  @keyframes v4Grow { from { transform: scaleX(0); } }
+  .v4-legend { margin-top: 12px; }
+  .v4-legend div { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .v4-legend div:last-child { border-bottom: 0; }
+  .v4-legend s { width: 9px; height: 9px; border-radius: 3px; flex: 0 0 auto; }
+  .v4-legend b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .v4-legend em { font-style: normal; color: var(--text-mute); font-size: 12px; width: 42px; text-align: right; }
+  .v4-donut-wrap { display: flex; align-items: center; gap: 22px; }
+  .v4-donut { width: 118px; height: 118px; flex: 0 0 auto; transform: rotate(-90deg); }
+  .v4-donut circle { fill: none; stroke-width: 13; }
+  .v4-donut .seg { stroke-linecap: round; animation: v4Draw 1.1s var(--v4-ease) both; }
+  @keyframes v4Draw { from { stroke-dasharray: 0 100; } }
+  .v4-donut-c { position: relative; }
+  .v4-donut-c b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; font-weight: 700; }
+  .v4-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .v4-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--border); font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+  .v4-chip s { width: 8px; height: 8px; border-radius: 50%; }
+  .v4-muted { color: var(--text-mute); font-size: 13px; }
+
+  /* ---------- 25 · Alerte repliable ---------- */
+  .v4-alert { border-radius: 16px; margin-bottom: 22px; border: 1px solid rgba(255,138,61,.35); background: linear-gradient(90deg, rgba(255,138,61,.10), rgba(255,62,165,.05)); overflow: hidden; }
+  .v4-alert-head { font: inherit; width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: none; border: 0; color: var(--text); cursor: pointer; text-align: left; font-size: 14px; }
+  .v4-alert-head .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,138,61,.16); color: var(--neon-orange); flex: 0 0 auto; }
+  .v4-alert-head .chev { margin-left: auto; transition: transform .3s var(--v4-ease); color: var(--text-mute); }
+  .v4-alert.closed .chev { transform: rotate(-90deg); }
+  .v4-alert-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s var(--v4-ease); }
+  .v4-alert.closed .v4-alert-body { grid-template-rows: 0fr; }
+  .v4-alert-body > div { overflow: hidden; }
+  .v4-alert-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid rgba(255,138,61,.18); font-size: 13px; flex-wrap: wrap; }
+  .v4-alert-row .who { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .v4-alert-row .who small { font-weight: 400; color: var(--text-dim); }
+  .v4-alert-row .acts { margin-left: auto; display: flex; gap: 8px; }
+  .v4-jtag { font-weight: 700; color: var(--neon-orange); font-size: 12px; padding: 3px 8px; border-radius: 99px; border: 1px solid rgba(255,138,61,.4); }
+  .v4-jtag.exp { color: var(--neon-red); border-color: rgba(255,82,82,.45); }
+
+  /* ---------- 19 · Interrupteur de thème, bouton néon, trame de points ---------- */
+  .v4-theme {
+    position: relative; width: 66px; height: 36px; border-radius: 99px; flex: 0 0 auto; cursor: pointer; padding: 0;
+    border: 1px solid var(--border-strong); background: linear-gradient(135deg, #14141d, #0b0b12);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,.5); transition: background .45s;
+  }
+  .v4-theme .knob {
+    position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 99px;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); box-shadow: 0 0 14px rgba(255,62,165,.55);
+    display: grid; place-items: center; color: #fff; transition: transform .5s var(--v4-spring), width .25s, background .45s;
+  }
+  .v4-theme .knob svg { position: absolute; transition: opacity .3s, transform .45s var(--v4-ease); }
+  .v4-theme .knob .sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+  .v4-theme.go .knob { width: 40px; }
+  :root[data-theme="light"] .v4-theme { background: linear-gradient(135deg, #fde7f3, #ede4ff); box-shadow: inset 0 2px 6px rgba(124,58,237,.15); }
+  :root[data-theme="light"] .v4-theme .knob { transform: translateX(30px); background: linear-gradient(135deg, #ffd23d, #ff8a3d); box-shadow: 0 0 14px rgba(255,138,61,.6); }
+  :root[data-theme="light"] .v4-theme.go .knob { transform: translateX(18px); }
+  :root[data-theme="light"] .v4-theme .knob .sun { opacity: 1; transform: none; }
+  :root[data-theme="light"] .v4-theme .knob .moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+
+  .v4-neon { position: relative; isolation: isolate; }
+  .v4-neon::before {
+    content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
+    background: conic-gradient(from var(--v4a), transparent 0 52%, var(--neon-cyan) 68%, #fff 74%, var(--neon-pink) 84%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: v4Spin 3.4s linear infinite;
+  }
+  @keyframes v4Spin { to { --v4a: 360deg; } }
+
+  .v4-dots {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .6s;
+    background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.6px); background-size: 24px 24px;
+    -webkit-mask: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 72%);
+            mask: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 72%);
+  }
+  .v4-dots.on { opacity: 1; }
+  :root[data-theme="light"] .v4-dots { background-image: radial-gradient(rgba(124,58,237,.22) 1px, transparent 1.6px); }
+
+  /* ---------- 20 · Joueurs en tableau ---------- */
+  .v4-pv { display: flex; align-items: center; gap: 14px; }
+  .v4-avstack { display: flex; align-items: center; padding-left: 8px; }
+  .v4-avstack > * { margin-left: -8px; transition: transform .25s var(--v4-spring); border: 2px solid var(--bg-0); box-sizing: content-box; }
+  .v4-avstack .v2-mini-av { width: 28px; height: 28px; border-radius: 50%; }
+  .v4-avstack > *:hover { transform: translateY(-4px) scale(1.12); z-index: 2; }
+  .v4-avstack .more { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 700; background: var(--bg-3); color: var(--text-dim); }
+  .v4-seg { position: relative; display: inline-flex; padding: 3px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); flex: 0 0 auto; }
+  .v4-seg button { position: relative; z-index: 1; font: inherit; font-size: 13px; font-weight: 500; padding: 7px 14px; border: 0; background: none; color: var(--text-dim); cursor: pointer; border-radius: 9px; transition: color .2s; }
+  .v4-seg button.on { color: var(--text); }
+  .v4-seg .pill { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; border-radius: 9px; background: linear-gradient(135deg, rgba(162,89,255,.45), rgba(255,62,165,.30)); box-shadow: 0 0 14px rgba(162,89,255,.25); transition: transform .4s var(--v4-spring), width .4s var(--v4-spring); }
+  :root[data-theme="light"] .v4-seg .pill { background: linear-gradient(135deg, rgba(124,58,237,.18), rgba(219,39,119,.12)); }
+
+  #grid.v4-tablemode { display: block; }
+  .v4-tblwrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--border); background: linear-gradient(180deg, var(--bg-2), var(--bg-1)); }
+  .v4-tbl { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px; }
+  .v4-tbl th { text-align: left; font-size: 12px; font-weight: 500; color: var(--text-mute); padding: 14px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; user-select: none; }
+  .v4-tbl th.sort { cursor: pointer; }
+  .v4-tbl th.sort:hover { color: var(--text); }
+  .v4-tbl th.on { color: var(--text); }
+  .v4-tbl th .ar { display: inline-block; margin-left: 4px; transition: transform .25s; }
+  .v4-tbl th.asc .ar { transform: rotate(180deg); }
+  .v4-tbl td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .v4-tbl .r { text-align: right; font-variant-numeric: tabular-nums; }
+  .v4-tbl th.r { text-align: right; }
+  .v4-row { cursor: pointer; transition: background .2s; }
+  .v4-row:hover { background: color-mix(in srgb, var(--bg-3) 55%, transparent); }
+  .v4-row.sel { background: rgba(162,89,255,.09); }
+  .v4-row td:first-child, .v4-tbl th:first-child { padding-left: 18px; width: 30px; }
+  .v4-who { display: flex; align-items: center; gap: 12px; }
+  .v4-who .v2-mini-av { width: 36px; height: 36px; border-radius: 50%; font-size: 12px; }
+  .v4-who b { display: block; font-weight: 600; }
+  .v4-who .org { font-size: 12px; color: var(--text-dim); text-decoration: underline dotted transparent; text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .v4-who .org[data-org]:hover { text-decoration-color: currentColor; color: var(--text); }
+  .v4-trend { display: block; width: 120px; height: 30px; }
+  .v4-trend .v2-spark { width: 100%; height: 100%; display: block; }
+  .v4-var { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .v4-var.up { color: var(--neon-green); background: rgba(57,255,132,.10); }
+  .v4-var.down { color: var(--neon-red); background: rgba(255,82,82,.10); }
+  .v4-var.flat { color: var(--text-mute); background: var(--bg-3); }
+  .v4-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 12px; border: 1px solid var(--border-strong); white-space: nowrap; color: var(--text-dim); }
+  .v4-tag s { width: 7px; height: 7px; border-radius: 50%; background: var(--neon-green); }
+  .v4-tag.warn { color: var(--neon-orange); border-color: rgba(255,138,61,.45); }
+  .v4-tag.warn s { background: var(--neon-orange); box-shadow: 0 0 8px var(--neon-orange); }
+  .v4-tag.exp { color: var(--neon-red); border-color: rgba(255,82,82,.45); }
+  .v4-tag.exp s { background: var(--neon-red); }
+  .v4-tag.free s { display: none; }
+  .v4-ibtn { font: inherit; width: 30px; height: 30px; border-radius: 9px; border: 1px solid transparent; background: none; color: var(--text-mute); cursor: pointer; display: inline-grid; place-items: center; transition: all .2s; }
+  .v4-ibtn:hover { color: var(--text); border-color: var(--border); background: var(--bg-3); }
+  .v4-ibtn.chev svg { transition: transform .3s var(--v4-ease); }
+  .v4-ibtn.chev[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .v4-exp td { padding: 0 18px; background: color-mix(in srgb, var(--bg-0) 40%, transparent); }
+  .v4-exp .in { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 14px 0 16px 48px; animation: v4Rise .35s var(--v4-ease); }
+  .v4-exp .box { border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--text-dim); background: var(--bg-1); }
+  .v4-exp .box h5 { font-size: 13px; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+  @keyframes v4Rise { from { opacity: 0; transform: translateY(-6px); } }
+  @media (max-width: 800px) { .v4-exp .in { grid-template-columns: 1fr; padding-left: 0; } }
+
+  /* Case à cocher dessinée */
+  .v4-cb { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border-strong); background: var(--bg-1); cursor: pointer; display: grid; place-items: center; padding: 0; transition: background .2s, border-color .2s, transform .15s; }
+  .v4-cb:active { transform: scale(.85); }
+  .v4-cb svg { width: 14px; height: 14px; }
+  .v4-cb path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s var(--v4-ease); }
+  .v4-cb[aria-checked="true"], .v4-cb[aria-checked="mixed"] { background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); border-color: transparent; box-shadow: 0 0 10px rgba(255,62,165,.4); }
+  .v4-cb[aria-checked="true"] path.ck { stroke-dashoffset: 0; }
+  .v4-cb path.mx { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; }
+  .v4-cb[aria-checked="mixed"] path.mx { opacity: 1; }
+
+  /* Aperçu d'organisation */
+  .v4-peek {
+    position: fixed; z-index: 400; width: 300px; padding: 16px; border-radius: 16px; pointer-events: none;
+    background: var(--bg-1); border: 1px solid var(--border-strong);
+    box-shadow: 0 0 0 1px rgba(162,89,255,.15), 0 24px 60px rgba(0,0,0,.55);
+    opacity: 0; transform: translateY(6px) scale(.97); transition: opacity .2s, transform .25s var(--v4-spring);
+    font-size: 13px; color: var(--text-dim);
+  }
+  .v4-peek.on { opacity: 1; transform: none; }
+  .v4-peek .hd { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .v4-peek .lg { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; color: var(--text); border: 1px solid var(--border-strong); background: var(--bg-3); overflow: hidden; text-transform: uppercase; }
+  .v4-peek .lg img { width: 100%; height: 100%; object-fit: cover; }
+  .v4-peek .hd b { display: block; color: var(--text); font-size: 15px; }
+  .v4-peek .st { display: flex; gap: 16px; margin-bottom: 8px; }
+  .v4-peek .st b { color: var(--text); font-size: 15px; }
+
+  /* Panier de sélection */
+  .v4-basket {
+    position: fixed; z-index: 95; left: 50%; bottom: 24px; display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 14px;
+    border-radius: 18px; background: color-mix(in srgb, var(--bg-1) 92%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-strong); box-shadow: 0 18px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(162,89,255,.15);
+    transform: translate(-50%, 140%); opacity: 0; transition: transform .45s var(--v4-spring), opacity .3s; pointer-events: none; white-space: nowrap;
+  }
+  .v4-basket.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .v4-basket .cnt { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); }
+  .v4-basket .lbl { font-size: 14px; margin: 0 8px 0 8px; }
+  .v4-basket button { font: inherit; font-size: 14px; padding: 9px 13px; border-radius: 12px; border: 0; background: none; color: var(--text); cursor: pointer; transition: background .2s; }
+  .v4-basket button:hover { background: var(--bg-3); }
+  .v4-basket button.pri { background: rgba(162,89,255,.22); }
+  .v4-basket button.dan { color: var(--neon-pink); }
+  .v4-basket button.x { color: var(--text-mute); padding: 9px 10px; }
+  @media (max-width: 700px) {
+    .v4-basket { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; transform: translateY(160%); overflow-x: auto; }
+    .v4-basket.on { transform: none; }
+    .v4-basket .lbl { display: none; }
+    .v4-basket button { padding: 9px 10px; font-size: 13px; }
+    .v4-tbl .c-trend, .v4-tbl .c-var { display: none; }
+    .v4-tbl { min-width: 560px; }
+  }
+
+  /* ---------- 21 · Bouton à deux parties ---------- */
+  .v4-split { position: relative; display: inline-flex; }
+  .v4-split > .btn { border-radius: 12px 0 0 12px; }
+  .v4-split > .btn.car { border-radius: 0 12px 12px 0; padding-left: 10px; padding-right: 10px; border-left: 1px solid rgba(255,255,255,.25); }
+  .v4-split > .btn.car svg { transition: transform .25s; }
+  .v4-split.open > .btn.car svg { transform: rotate(180deg); }
+  .v4-split-menu {
+    position: absolute; right: 0; bottom: calc(100% + 8px); min-width: 210px; padding: 6px; border-radius: 14px; z-index: 5;
+    background: var(--bg-1); border: 1px solid var(--border-strong); box-shadow: 0 18px 50px rgba(0,0,0,.5);
+    opacity: 0; transform: translateY(6px) scale(.97); pointer-events: none; transition: opacity .18s, transform .25s var(--v4-spring);
+  }
+  .v4-split.open .v4-split-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .v4-split-menu button { font: inherit; width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; font-size: 13px; text-align: left; }
+  .v4-split-menu button:hover { background: var(--bg-3); }
+
+  /* ---------- 22 · Entonnoir, étapes, envoi, glisser ---------- */
+  .v4-funnel { margin: 4px 0 18px; padding: 18px; border-radius: 16px; border: 1px solid var(--border); background: linear-gradient(180deg, var(--bg-2), var(--bg-1)); }
+  .v4-funnel .hd { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; margin-bottom: 14px; flex-wrap: wrap; }
+  .v4-funnel .hd span { font-weight: 400; color: var(--text-mute); font-size: 13px; }
+  .v4-fn { display: flex; align-items: center; gap: 8px; height: 150px; }
+  .v4-fn .st { flex: 1; min-width: 0; height: var(--h); min-height: 64px; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: var(--c); transform-origin: bottom; animation: v4Up .7s var(--v4-spring) both; animation-delay: calc(var(--i) * 90ms); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .v4-fn .st b { font-size: 24px; font-weight: 700; line-height: 1; }
+  .v4-fn .st span { font-size: 12px; opacity: .85; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v4-fn .lo { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--neon-red); background: rgba(255,82,82,.12); padding: 3px 6px; border-radius: 7px; }
+  .v4-fn .lo.z { color: var(--text-mute); background: var(--bg-3); }
+  @keyframes v4Up { from { transform: scaleY(.2); opacity: 0; } }
+  @media (max-width: 600px) { .v4-fn { height: 120px; gap: 5px; } .v4-fn .st { padding: 8px; } .v4-fn .st b { font-size: 18px; } .v4-fn .lo { display: none; } }
+  .v4-steps { display: flex; align-items: center; margin: 10px 2px 8px; }
+  .v4-steps i { width: 16px; height: 16px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; border: 1.5px solid var(--border-strong); font-style: normal; font-size: 9px; font-weight: 700; color: var(--text-mute); background: var(--bg-1); }
+  .v4-steps i.done { border-color: transparent; background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); color: #fff; }
+  .v4-steps i.cur { border-color: var(--neon-purple); color: var(--text); box-shadow: 0 0 0 3px rgba(162,89,255,.22); }
+  .v4-steps u { flex: 1; height: 2px; background: var(--border-strong); text-decoration: none; }
+  .v4-steps u.done { background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink)); }
+  .v4-morph { transition: background .3s, color .3s, box-shadow .3s; }
+  .v4-morph.sending { background: var(--bg-2) !important; color: var(--text) !important; box-shadow: 0 0 0 1px var(--neon-purple) !important; pointer-events: none; }
+  .v4-morph.sent { background: var(--neon-green) !important; color: #06240f !important; box-shadow: 0 0 22px rgba(57,255,132,.45) !important; pointer-events: none; }
+  .v4-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; animation: v4Rot .7s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes v4Rot { to { transform: rotate(360deg); } }
+  .v4-hide-submit { display: none !important; }
+  .v4-slide { position: relative; height: 58px; border-radius: 99px; margin: 18px 0 14px; background: var(--bg-2); border: 1px solid var(--border-strong); overflow: hidden; user-select: none; touch-action: none; }
+  .v4-slide .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 58px; border-radius: 99px; background: linear-gradient(90deg, rgba(57,255,132,.05), rgba(57,255,132,.28)); }
+  .v4-slide .lbl { position: absolute; left: 70px; right: 18px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--text-dim); pointer-events: none;
+    background: linear-gradient(90deg, var(--text-mute) 0%, var(--text) 50%, var(--text-mute) 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: v4Shine 2.4s linear infinite; }
+  @keyframes v4Shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .v4-slide .knob { position: absolute; left: 5px; top: 5px; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: grab; display: grid; place-items: center; color: #06240f; background: var(--neon-green); box-shadow: 0 0 20px rgba(57,255,132,.5); }
+  .v4-slide .knob:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
+  .v4-slide.snap .knob, .v4-slide.snap .fill { transition: transform .45s var(--v4-spring), width .45s var(--v4-spring); }
+  .v4-slide.ok { border-color: rgba(57,255,132,.5); }
+  .v4-done {
+    position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 20px;
+    background: rgba(7,7,11,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fadeIn .25s ease;
+  }
+  .v4-done .card2 { width: min(420px, 100%); text-align: center; padding: 30px 26px 24px; border-radius: 22px; background: var(--bg-1); border: 1px solid var(--border-strong); box-shadow: 0 0 0 1px rgba(57,255,132,.15), 0 0 60px rgba(57,255,132,.12), 0 24px 64px rgba(0,0,0,.6); animation: v4ModalIn .55s var(--v4-spring); }
+  .v4-done .ck { width: 74px; height: 74px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: rgba(57,255,132,.12); }
+  .v4-done .ck path { fill: none; stroke: var(--neon-green); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; animation: v4Check .5s .25s var(--v4-ease) forwards; }
+  @keyframes v4Check { to { stroke-dashoffset: 0; } }
+  .v4-done h3 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .v4-done p { color: var(--text-dim); font-size: 14px; line-height: 1.5; }
+  .v4-done .acts { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+
+  /* ---------- 23 · Formulaires ---------- */
+  .modal-overlay.active .modal { animation: v4ModalIn .5s var(--v4-spring); }
+  @keyframes v4ModalIn { 0% { transform: translateY(26px) scale(.94); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .modal input:not([type="checkbox"]):not([type="range"]):not([type="file"]):focus, .modal select:focus, .modal textarea:focus {
+    outline: none; border-color: var(--neon-purple) !important; box-shadow: 0 0 0 4px rgba(162,89,255,.18) !important;
+  }
+  .checkbox-row input[type="checkbox"] {
+    -webkit-appearance: none; appearance: none; width: 40px; height: 23px; flex: 0 0 auto; border-radius: 99px; position: relative;
+    background: var(--bg-3); border: 1px solid var(--border-strong); transition: background .3s, border-color .3s, box-shadow .3s; cursor: pointer;
+  }
+  .checkbox-row input[type="checkbox"]::before {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.35); transition: transform .4s var(--v4-spring), width .2s;
+  }
+  .checkbox-row input[type="checkbox"]:active::before { width: 22px; }
+  .checkbox-row input[type="checkbox"]:checked { background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); border-color: transparent; box-shadow: 0 0 12px rgba(255,62,165,.35); }
+  .checkbox-row input[type="checkbox"]:checked::before { transform: translateX(17px); }
+  .checkbox-row input[type="checkbox"]:checked:active::before { transform: translateX(12px); }
+  .checkbox-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
+  .v4-invalid { border-color: var(--neon-red) !important; box-shadow: 0 0 0 4px rgba(255,82,82,.15) !important; animation: shake .4s; }
+  .v4-err { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--neon-red); animation: v4Rise .25s var(--v4-ease); }
+  .v4-combo-host { position: relative; }
+  .v4-combo { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; padding: 6px; border-radius: 14px; max-height: 240px; overflow-y: auto;
+    background: var(--bg-1); border: 1px solid var(--border-strong); box-shadow: 0 18px 44px rgba(0,0,0,.5); animation: v4Rise .2s var(--v4-ease); }
+  .v4-combo div { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-size: 13px; color: var(--text-dim); }
+  .v4-combo div b { color: var(--text); font-weight: 600; }
+  .v4-combo div.on, .v4-combo div:hover { background: var(--bg-3); color: var(--text); }
+  .v4-combo div small { margin-left: auto; color: var(--text-mute); font-size: 11px; }
+  .v4-combo .lg { width: 22px; height: 22px; border-radius: 6px; flex: 0 0 auto; display: grid; place-items: center; font-size: 9px; font-weight: 700; background: var(--bg-3); color: var(--text); text-transform: uppercase; }
+  .v4-up { margin-top: 10px; font-size: 12px; color: var(--text-dim); }
+  .v4-up .bar { height: 6px; border-radius: 99px; background: var(--bg-3); overflow: hidden; margin-top: 6px; }
+  .v4-up .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink)); transition: width .7s var(--v4-ease); }
+  .v4-up.ok { color: var(--neon-green); }
+
+  /* ---------- 24 · Calendrier semaine / jour ---------- */
+  .v4-calseg { margin-left: auto; }
+  .cal-month-title.v4-t { text-transform: none; }
+  .calendar-toolbar { flex-wrap: wrap; gap: 10px; }
+  .v4-cal { display: grid; grid-template-columns: 1fr 300px; gap: 18px; margin-bottom: 18px; }
+  @media (max-width: 1000px) { .v4-cal { grid-template-columns: 1fr; } }
+  .v4-wk { display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, var(--bg-2), var(--bg-1)); min-height: 420px; }
+  .v4-day { border-right: 1px solid var(--border); display: flex; flex-direction: column; min-width: 0; }
+  .v4-day:last-child { border-right: 0; }
+  .v4-day .dh { text-align: center; padding: 14px 6px 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .v4-day .dh small { display: block; color: var(--text-mute); font-size: 12px; }
+  .v4-day .dh b { display: inline-grid; place-items: center; min-width: 36px; height: 36px; margin-top: 4px; border-radius: 50%; font-size: 18px; font-weight: 600; }
+  .v4-day.today .dh b { color: #fff; background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); box-shadow: 0 0 16px rgba(255,62,165,.45); }
+  .v4-day.we { background: color-mix(in srgb, var(--bg-0) 30%, transparent); }
+  .v4-day .db { flex: 1; padding: 10px 8px; display: flex; flex-direction: column; gap: 8px;
+    background-image: repeating-linear-gradient(180deg, transparent 0 59px, var(--border) 59px 60px); }
+  .v4-ev { font: inherit; text-align: left; width: 100%; padding: 9px 10px; border-radius: 10px; border: 0; border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--bg-1)); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; transition: transform .2s var(--v4-spring), box-shadow .2s; animation: v4Rise .35s var(--v4-ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+  .v4-ev:hover { transform: translateY(-2px) rotate(-.6deg); box-shadow: 0 10px 22px rgba(0,0,0,.35); }
+  .v4-ev small { display: block; font-weight: 400; color: var(--text-dim); margin-top: 2px; }
+  .v4-wk.day .v4-ev { font-size: 14px; padding: 12px 14px; }
+  .v4-side2 { display: flex; flex-direction: column; gap: 18px; }
+  .v4-agenda, .v4-mini { border: 1px solid var(--border); border-radius: 18px; padding: 16px; background: linear-gradient(180deg, var(--bg-2), var(--bg-1)); }
+  .v4-agenda h4, .v4-mini h4 { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+  .v4-agenda h4 small { font-weight: 400; color: var(--text-mute); font-size: 12px; }
+  .v4-ag { font: inherit; width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); text-align: left; cursor: pointer; border-radius: 10px; }
+  .v4-ag:last-child { border-bottom: 0; }
+  .v4-ag:hover { background: var(--bg-3); }
+  .v4-ag .bd { width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #0b0b12; background: var(--c); }
+  .v4-ag b { display: block; font-size: 13px; font-weight: 600; }
+  .v4-ag small { color: var(--text-mute); font-size: 12px; }
+  .v4-mini h4 button { font: inherit; background: none; border: 0; color: var(--text-dim); cursor: pointer; font-size: 18px; padding: 0 6px; }
+  .v4-mini .g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 12px; }
+  .v4-mini .g span { color: var(--text-mute); font-size: 11px; padding: 4px 0; }
+  .v4-mini .g button { font: inherit; font-size: 12px; position: relative; height: 32px; border: 0; border-radius: 9px; background: none; color: var(--text); cursor: pointer; }
+  .v4-mini .g button.o { color: var(--text-mute); }
+  .v4-mini .g button:hover { background: var(--bg-3); }
+  .v4-mini .g button.sel { color: #fff; background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); }
+  .v4-mini .g button.td:not(.sel) { box-shadow: inset 0 0 0 1px var(--neon-purple); }
+  .v4-mini .g button i { position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--neon-pink); }
+  .v4-cal-hidden { display: none !important; }
+  @media (max-width: 700px) {
+    .v4-wk:not(.day) { grid-template-columns: 1fr; min-height: 0; }
+    .v4-wk:not(.day) .v4-day { border-right: 0; border-bottom: 1px solid var(--border); flex-direction: row; }
+    .v4-wk:not(.day) .v4-day .dh { border-bottom: 0; border-right: 1px solid var(--border); width: 64px; flex: 0 0 auto; }
+    .v4-wk:not(.day) .v4-day .db { background: none; min-height: 52px; }
+  }
+
+  /* ---------- 25 · Anneau d'annulation, dissolution ---------- */
+  .v2-toast .act { display: inline-flex; align-items: center; gap: 6px; }
+  .v4-ring { width: 16px; height: 16px; transform: rotate(-90deg); flex: 0 0 auto; }
+  .v4-ring circle { fill: none; stroke-width: 2.6; }
+  .v4-ring .bg { stroke: currentColor; opacity: .2; }
+  .v4-ring .fg { stroke: currentColor; stroke-dasharray: 100; stroke-dashoffset: 0; animation: v4Ring linear forwards; }
+  @keyframes v4Ring { to { stroke-dashoffset: 100; } }
+  .v4-dissolve { position: fixed; z-index: 9500; pointer-events: none; }
+
+  /* ---------- 26 · Mobile : dock, tirer pour rafraîchir ---------- */
+  @media (max-width: 700px) {
+    .v2-bottomnav { left: 50%; right: auto; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); border-radius: 26px; }
+    .v2-bn { position: relative; transition: transform .18s var(--v4-spring); }
+    .v2-bn:active { transform: scale(.84); }
+    .v2-bn.on::before { content: ""; position: absolute; inset: 4px 6px; border-radius: 16px; background: rgba(162,89,255,.16); z-index: -1; animation: v4Bump .45s var(--v4-spring); }
+    :root[data-theme="light"] .v2-bn.on::before { background: rgba(124,58,237,.10); }
+  }
+  .v4-ptr { position: fixed; z-index: 300; left: 50%; top: 0; width: 42px; height: 42px; margin-left: -21px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--bg-1); border: 1px solid var(--border-strong); box-shadow: 0 10px 30px rgba(0,0,0,.4); color: var(--neon-pink); transform: translateY(-60px); pointer-events: none; }
+  .v4-ptr svg { transition: transform .1s; }
+  .v4-ptr.ready { color: var(--neon-green); }
+  .v4-ptr.spin svg { animation: v4Rot .7s linear infinite; }
+  .v4-ptr.back { transition: transform .35s var(--v4-ease); }
+
+  /* ---------- 27 · Palette, visite guidée, accueil ---------- */
+  .v4-hl-m { background: rgba(255,62,165,.22); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .v4-sp-foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-mute); flex-wrap: wrap; }
+  .v4-sp-foot kbd { font: 600 10px/1 Inter, system-ui, sans-serif; padding: 3px 6px; border-radius: 5px; border: 1px solid var(--border-strong); margin-right: 5px; color: var(--text-dim); }
+  .sp-result.v4-act .icon { background: linear-gradient(135deg, rgba(162,89,255,.35), rgba(255,62,165,.25)) !important; color: var(--text); }
+  .v4-tour-spot { position: fixed; z-index: 15000; border-radius: 16px; pointer-events: none; box-shadow: 0 0 0 9999px rgba(5,5,9,.66), 0 0 0 2px var(--neon-purple), 0 0 30px rgba(162,89,255,.55); transition: all .45s var(--v4-ease); }
+  .v4-tour-tip { position: fixed; z-index: 15001; width: min(320px, calc(100vw - 24px)); padding: 18px; border-radius: 18px; background: var(--bg-1); border: 1px solid var(--border-strong); box-shadow: 0 24px 60px rgba(0,0,0,.6); transition: top .45s var(--v4-ease), left .45s var(--v4-ease); }
+  .v4-tour-tip .stp { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--neon-pink); }
+  .v4-tour-tip h4 { font-size: 16px; font-weight: 700; margin: 6px 0; }
+  .v4-tour-tip p { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+  .v4-tour-tip .dots { display: flex; gap: 5px; margin-top: 14px; }
+  .v4-tour-tip .dots i { width: 6px; height: 6px; border-radius: 99px; background: var(--border-strong); transition: width .3s, background .3s; }
+  .v4-tour-tip .dots i.on { width: 18px; background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink)); }
+  .v4-tour-tip .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: -8px; }
+  .v4-intro { position: fixed; inset: 0; z-index: 20000; display: grid; place-items: center; background: #07070b; transition: transform .7s cubic-bezier(.7,0,.2,1), border-radius .7s; }
+  .v4-intro.out { transform: translateY(-100%); border-radius: 0 0 50% 50%; }
+  .v4-intro .w { font-size: clamp(40px, 8vw, 76px); font-weight: 700; letter-spacing: -.04em; color: #f3f3f7; display: flex; align-items: center; gap: 18px; }
+  .v4-intro .w i { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #a259ff, #ff3ea5); box-shadow: 0 0 18px #ff3ea5; }
+  .v4-intro .w span { display: inline-block; animation: v4Word .24s var(--v4-ease); }
+  @keyframes v4Word { from { opacity: .15; transform: translateY(14px); filter: blur(4px); } }
+  .v4-intro .pb { position: absolute; left: 50%; bottom: 14vh; width: 180px; height: 3px; margin-left: -90px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .v4-intro .pb i { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #a259ff, #ff3ea5); animation: v4Grow 1.35s var(--v4-ease) both; }
+
+  /* ---------- 28 · PIN en cases, étoiles, victoire ---------- */
+  .pin-dots.v4-otp { gap: 12px; }
+  .v4-otp .pin-dot { width: 54px; height: 62px; border-radius: 15px; display: grid; place-items: center; background: var(--bg-2); border: 1.5px solid var(--border-strong); box-shadow: none; position: relative; }
+  .v4-otp .pin-dot i { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); box-shadow: 0 0 12px rgba(255,62,165,.6); }
+  .v4-otp .pin-dot.filled { background: var(--bg-2); border-color: var(--neon-purple); box-shadow: 0 0 16px rgba(162,89,255,.3); }
+  .v4-otp .pin-dot.pop i { animation: v4Pop .35s var(--v4-spring); }
+  @keyframes v4Pop { from { transform: scale(0); } }
+  .v4-otp .pin-dot.cur { border-color: var(--neon-pink); box-shadow: 0 0 0 4px rgba(255,62,165,.14); }
+  .v4-otp .pin-dot.cur::after { content: ""; width: 2px; height: 24px; border-radius: 2px; background: var(--neon-pink); animation: v4Caret 1s steps(1) infinite; }
+  @keyframes v4Caret { 50% { opacity: 0; } }
+  .v4-otp .pin-dot.error { background: rgba(255,82,82,.12); border-color: var(--neon-red); box-shadow: 0 0 16px rgba(255,82,82,.35); }
+  .v4-otp .pin-dot.error i { background: var(--neon-red); box-shadow: none; }
+  .v4-stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .lock-screen > :not(.v4-stars), .auth-screen > :not(.v4-stars) { position: relative; z-index: 1; }
+  .v4-stars .sf { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%; animation: v4Twinkle 4s ease-in-out infinite alternate; }
+  .v4-stars .sf.b { animation-duration: 6s; animation-delay: -2s; }
+  @keyframes v4Twinkle { from { opacity: .35; } to { opacity: 1; } }
+  .v4-stars .sh { position: absolute; width: 140px; height: 1.5px; border-radius: 99px; background: linear-gradient(90deg, rgba(255,255,255,.9), transparent); transform: rotate(-35deg); opacity: 0; animation: v4Shoot 7s ease-in infinite; }
+  .v4-stars .sh::before { content: ""; position: absolute; left: -2px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #ff3ea5; }
+  @keyframes v4Shoot { 0% { opacity: 0; translate: 0 0; } 3% { opacity: 1; } 14% { opacity: 0; translate: -420px 300px; } 100% { opacity: 0; translate: -420px 300px; } }
+  :root[data-theme="light"] .v4-stars { display: none; }
+  .v4-vic { position: fixed; inset: 0; z-index: 9800; display: grid; place-items: center; text-align: center; padding: 20px; cursor: pointer;
+    background: radial-gradient(circle at 50% 45%, rgba(162,89,255,.28), rgba(7,7,11,.86) 60%); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: fadeIn .2s ease; }
+  .v4-vic.out { opacity: 0; transition: opacity .4s; }
+  .v4-vic .g { position: relative; font-size: clamp(48px, 11vw, 120px); font-weight: 800; letter-spacing: -.02em; line-height: 1; color: #fff; text-shadow: 0 0 30px rgba(255,62,165,.6); animation: v4Glitch .9s cubic-bezier(.2,.9,.3,1) both; }
+  .v4-vic .g::before, .v4-vic .g::after { content: attr(data-t); position: absolute; inset: 0; }
+  .v4-vic .g::before { color: var(--neon-cyan); clip-path: inset(0 0 55% 0); transform: translate(-4px, -2px); opacity: .75; animation: v4GlA 1.2s steps(3) infinite; }
+  .v4-vic .g::after { color: var(--neon-pink); clip-path: inset(55% 0 0 0); transform: translate(4px, 2px); opacity: .75; animation: v4GlB 1.4s steps(3) infinite; }
+  @keyframes v4Glitch { 0% { transform: scale(1.6); opacity: 0; filter: blur(8px); } 20% { transform: scale(.96); opacity: 1; filter: none; } 30% { transform: scale(1.02) skewX(-6deg); } 40% { transform: none; } }
+  @keyframes v4GlA { 0%,100% { clip-path: inset(0 0 60% 0); } 33% { clip-path: inset(20% 0 45% 0); } 66% { clip-path: inset(5% 0 75% 0); } }
+  @keyframes v4GlB { 0%,100% { clip-path: inset(60% 0 0 0); } 33% { clip-path: inset(70% 0 10% 0); } 66% { clip-path: inset(45% 0 30% 0); } }
+  .v4-vic .sub { margin-top: 14px; font-size: 16px; color: #c4c4d4; }
+  .v4-vic .cash { margin-top: 18px; font-size: clamp(30px, 6vw, 52px); font-weight: 800; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, #39ff84, #22d3ee); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .v4-spark { position: fixed; z-index: 9900; width: 16px; height: 16px; pointer-events: none; color: var(--c, #ffd23d); animation: v4Spark .9s var(--v4-ease) forwards; }
+  .v4-vic .v4-spark { position: absolute; animation-duration: 1.6s; animation-iteration-count: infinite; animation-delay: var(--d, 0s); }
+  @keyframes v4Spark { 0% { transform: translate(0, 0) scale(0) rotate(0); opacity: 1; } 50% { opacity: 1; } 100% { transform: translate(var(--dx, 0), var(--dy, -30px)) scale(1) rotate(90deg); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v4-neon::before, .v4-island .dot, .v4-slide .lbl, .v4-stars .sf, .v4-stars .sh { animation: none; }
+    .v4-stars .sh { display: none; }
+    .modal-overlay.active .modal, .v4-split-bar i, .v4-donut .seg, .v4-fn .st, .v4-ev, .v4-exp .in { animation: none; }
+    .v4-tab-ind, .v2-tab-ind, .v4-seg .pill, .v4-theme .knob, .v4-basket, .v4-tour-spot, .v4-tour-tip { transition: none !important; }
+  }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -12573,6 +13099,1641 @@ function v2SetupRipple() {
   } catch (e) { console.error('V3 init', e); }
 })();
 
+
+
+/* =====================================================================
+   V4 — Refonte (écrans 18 à 28) en gardant le thème actuel
+   ===================================================================== */
+const V4_TAB_LABELS = { dashboard: 'Dashboard', players: 'Joueurs', data: 'Données', notes: 'Notes', orgs: 'Organisations', calendar: 'Calendrier' };
+const V4_SVG = {
+  search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  gear: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  panel: '<svg class="v4-collapse-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="m15 10-2 2 2 2"/></svg>',
+  sun: '<svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon: '<svg class="moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  chev: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>',
+  dots: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  warn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/><path class="mx" d="M6 12h12"/></svg>',
+  arrow: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>',
+  refresh: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>',
+};
+function v4Desktop() { return window.matchMedia('(min-width: 1100px)').matches; }
+function v4Mobile() { return window.matchMedia('(max-width: 700px)').matches; }
+function v4SideOn() { return document.body.classList.contains('v4-side') && v4Desktop(); }
+function v4Iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function v4Cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function v4Gains(p, sinceMs) {
+  return (p.performances || []).reduce((s, perf) => {
+    if (sinceMs && !(v2DateMs(perf.date) >= sinceMs)) return s;
+    return s + (Number(perf.cash) || 0);
+  }, 0);
+}
+function v4LatestPR(p) { const pts = playerPoints(p); return pts.length ? pts[pts.length - 1].value : null; }
+function v4Variation(p) {
+  const pts = playerPoints(p);
+  if (pts.length < 2) return null;
+  const a = pts[pts.length - 2].value, b = pts[pts.length - 1].value;
+  if (!a) return null;
+  return (b - a) / a * 100;
+}
+function v4FmtPct(v) { return (Math.abs(v) < 0.05 ? '0' : Math.abs(v).toFixed(1).replace('.', ',')) + ' %'; }
+function v4RunAction(a) {
+  if (!a) return;
+  if (typeof a === 'function') { a(); return; }
+  try { (new Function(a))(); } catch (e) { console.warn(e); }
+}
+
+/* ---------------------------------------------------------------------
+   18 — Barre latérale, fil d'Ariane, îlot, recherche
+   --------------------------------------------------------------------- */
+function v4SetupShell() {
+  const row = document.querySelector('.tabs-row');
+  const header = document.querySelector('.header');
+  if (!row || !header || row.querySelector('.v4-sb-brand')) return;
+  document.body.classList.add('v4-side');
+  try { if (localStorage.getItem('v4_side_collapsed') === '1') document.body.classList.add('v4-collapsed'); } catch (e) {}
+
+  // Marque en haut de la barre
+  const logo = document.querySelector('.brand .logo img');
+  const brand = document.createElement('div');
+  brand.className = 'v4-sb-brand';
+  brand.innerHTML = '<div class="logo">' + (logo ? '<img src="' + logo.src + '" alt="" />' : 'S') + '</div><span>Shayex Manager</span>';
+  row.insertBefore(brand, row.firstChild);
+
+  // Compteurs + libellés de survol
+  row.querySelectorAll('.tab').forEach(t => {
+    t.title = V4_TAB_LABELS[t.dataset.tab] || '';
+    if (t.dataset.tab === 'players' || t.dataset.tab === 'orgs') {
+      const c = document.createElement('span');
+      c.className = 'v4-tab-count';
+      c.dataset.for = t.dataset.tab;
+      t.appendChild(c);
+    }
+  });
+  const orgTab = row.querySelector('.tab[data-tab="orgs"]');
+  if (orgTab) {
+    const lbl = document.createElement('div');
+    lbl.className = 'v4-sb-label';
+    lbl.textContent = 'Business';
+    row.insertBefore(lbl, orgTab);
+  }
+  const foot = document.createElement('div');
+  foot.className = 'v4-sb-foot';
+  foot.innerHTML =
+    '<button type="button" class="v4-sb-btn" onclick="openSettingsModal()" title="Paramètres">' + V4_SVG.gear + 'Paramètres</button>' +
+    '<button type="button" class="v4-sb-btn" onclick="v4ToggleSide()" title="Réduire la barre (Ctrl/⌘ B)">' + V4_SVG.panel + 'Réduire<kbd>⌘B</kbd></button>';
+  row.appendChild(foot);
+
+  // En-tête : fil d'Ariane + îlot + recherche + interrupteur de thème
+  const hl = document.createElement('div');
+  hl.className = 'v4-hl';
+  hl.innerHTML = '<div class="v4-crumb">Shayex <span>/</span> <b id="v4CrumbCur">Dashboard</b></div>' +
+    '<button type="button" class="v4-island" id="v4Island" onclick="v4IslandClick()"></button>';
+  const actions = header.querySelector('.header-actions');
+  header.insertBefore(hl, actions);
+  const search = document.createElement('button');
+  search.type = 'button';
+  search.className = 'v4-search';
+  search.title = 'Rechercher (⌘K)';
+  search.setAttribute('aria-label', 'Rechercher');
+  search.onclick = () => openSearchPalette();
+  search.innerHTML = V4_SVG.search + '<span class="lbl">Rechercher…</span><span class="v4-kbd kb">⌘K</span>';
+  actions.insertBefore(search, actions.firstChild);
+  const theme = document.createElement('button');
+  theme.type = 'button';
+  theme.className = 'v4-theme';
+  theme.id = 'v4Theme';
+  theme.setAttribute('role', 'switch');
+  theme.title = 'Changer de thème';
+  theme.innerHTML = '<span class="knob">' + V4_SVG.moon + V4_SVG.sun + '</span>';
+  theme.onclick = () => {
+    if (!V2_REDUCED) { theme.classList.add('go'); setTimeout(() => theme.classList.remove('go'), 260); }
+    toggleTheme();
+  };
+  actions.insertBefore(theme, search.nextSibling);
+  v4SyncTheme();
+
+  // Bouton principal entouré d'une lumière qui tourne
+  const addBtn = document.querySelector('#view-players .toolbar .btn-primary');
+  if (addBtn && !V2_REDUCED) addBtn.classList.add('v4-neon');
+
+  v4UpdateCrumb();
+  v4UpdateCounts();
+  window.addEventListener('resize', () => v2MoveTabIndicator());
+  setTimeout(v2MoveTabIndicator, 50);
+}
+function v4ToggleSide() {
+  const on = document.body.classList.toggle('v4-collapsed');
+  try { localStorage.setItem('v4_side_collapsed', on ? '1' : '0'); } catch (e) {}
+  v2MoveTabIndicator();
+  setTimeout(v2MoveTabIndicator, 380);
+}
+function v4UpdateCrumb() {
+  const el = document.getElementById('v4CrumbCur');
+  if (el) el.textContent = V4_TAB_LABELS[currentTab] || '';
+}
+function v4UpdateCounts() {
+  document.querySelectorAll('.v4-tab-count').forEach(c => {
+    const n = c.dataset.for === 'players' ? players.length : negotiations.filter(x => x.status === 'pending').length;
+    c.textContent = n;
+    c.style.visibility = n ? '' : 'hidden';
+  });
+}
+function v4SyncTheme() {
+  const t = document.getElementById('v4Theme');
+  if (t) t.setAttribute('aria-checked', document.documentElement.getAttribute('data-theme') === 'light' ? 'true' : 'false');
+}
+
+// Pastille d'onglet : verticale dans la barre latérale
+v2MoveTabIndicator = function() {
+  const row = document.querySelector('.tabs-row');
+  const ind = row && row.querySelector('.v2-tab-ind');
+  const a = row && row.querySelector('.tab.active');
+  if (!ind || !a) return;
+  ind.style.width = a.offsetWidth + 'px';
+  if (v4SideOn()) {
+    ind.style.height = a.offsetHeight + 'px';
+    ind.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+  } else {
+    ind.style.height = '';
+    ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  }
+};
+
+// Îlot : l'alerte la plus urgente
+let v4IslandTop = null, v4IslandKey = '';
+function v4RenderIsland() {
+  const el = document.getElementById('v4Island');
+  if (!el) return;
+  let list = [];
+  try { list = computeNotifications() || []; } catch (e) {}
+  const rank = { danger: 0, warning: 1 };
+  list = list.slice().sort((a, b) => ((rank[a.type] ?? 2) - (rank[b.type] ?? 2)) || ((a.priority || 9) - (b.priority || 9)));
+  const top = list[0] || null;
+  v4IslandTop = top;
+  let html;
+  if (!top) {
+    html = '<span class="dot ok"></span><span class="t">Tout est à jour</span>';
+    el.title = 'Aucune alerte';
+  } else {
+    html = '<span class="dot ' + (top.type === 'danger' ? 'danger' : '') + '"></span>' +
+      '<span class="t">' + v2Esc(top.title) + '</span>' +
+      (top.desc ? '<span class="d">· ' + v2Esc(top.desc) + '</span>' : '') +
+      (list.length > 1 ? '<span class="n">+' + (list.length - 1) + '</span>' : '');
+    el.title = top.title + (top.desc ? ' — ' + top.desc : '');
+  }
+  const key = top ? top.id : 'ok';
+  el.innerHTML = html;
+  if (key !== v4IslandKey && v4IslandKey && !V2_REDUCED) {
+    el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  }
+  v4IslandKey = key;
+}
+function v4IslandClick() {
+  if (v4IslandTop && v4IslandTop.action) v4RunAction(v4IslandTop.action);
+  else if (!v4IslandTop) showToast('Aucune alerte en attente', 'success');
+}
+
+/* ---------------------------------------------------------------------
+   19 — Trame de points qui suit la souris
+   --------------------------------------------------------------------- */
+function v4SetupDots() {
+  if (!window.matchMedia('(pointer: fine)').matches || document.querySelector('.v4-dots')) return;
+  const d = document.createElement('div');
+  d.className = 'v4-dots';
+  d.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(d, document.body.firstChild);
+  let raf = 0, x = 0, y = 0;
+  document.addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      d.style.setProperty('--mx', x + 'px');
+      d.style.setProperty('--my', y + 'px');
+      d.classList.add('on');
+    });
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => d.classList.remove('on'));
+  document.documentElement.addEventListener('mouseleave', () => d.classList.remove('on'));
+}
+
+/* ---------------------------------------------------------------------
+   18 + 25 — Dashboard : bonjour, alerte contrats, gains, contrats
+   --------------------------------------------------------------------- */
+function v4FollowUpsToday() {
+  const today = v2TodayMs();
+  let n = negotiations.filter(x => x.status === 'pending' && x.followUp && v2DateMs(x.followUp) <= today).length;
+  n += (reminders || []).filter(r => !r.done && r.date && v2DateMs(r.date) <= today).length;
+  return n;
+}
+function v4HelloHtml() {
+  const now = new Date();
+  const h = now.getHours();
+  const word = h >= 18 || h < 5 ? 'Bonsoir' : 'Bonjour';
+  const date = v4Cap(now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+  const n = v4FollowUpsToday();
+  const rel = n ? '<b>' + n + ' relance' + (n > 1 ? 's' : '') + ' à faire aujourd\'hui</b>' : 'aucune relance aujourd\'hui';
+  return '<div class="v4-hello"><div><h2>' + word + ' <span>Shayex</span></h2><p>' + v2Esc(date) + ' · ' + rel + '</p></div></div>';
+}
+function v4ExpiringPlayers() {
+  return players.map(p => {
+    if (!p.organization || p.contractIndefinite || !p.contractEnd) return null;
+    const cd = computeCountdown(p.contractEnd);
+    if (!cd || cd.days > 30 && cd.status !== 'expired') return null;
+    return { p, cd };
+  }).filter(Boolean).sort((a, b) => (a.cd.status === 'expired' ? -a.cd.days : a.cd.days) - (b.cd.status === 'expired' ? -b.cd.days : b.cd.days));
+}
+function v4AlertHtml() {
+  const list = v4ExpiringPlayers();
+  if (!list.length) return '';
+  let closed = false;
+  try { closed = sessionStorage.getItem('v4_alert_closed') === '1'; } catch (e) {}
+  const n = list.length;
+  const rows = list.map(({ p, cd }) => {
+    const neg = negotiations.find(x => x.playerId === p.id && x.status === 'pending');
+    const tag = cd.status === 'expired' ? '<span class="v4-jtag exp">Expiré</span>' : '<span class="v4-jtag">J-' + cd.days + '</span>';
+    return '<div class="v4-alert-row"><div class="who">' + v2MiniAvatar(p) + '<span>' + v2Esc(p.pseudo) + ' <small>· ' + v2Esc(p.organization) + '</small></span></div>' + tag +
+      '<div class="acts">' +
+        '<button class="btn btn-ghost btn-sm" type="button" onclick="openDetail(\'' + p.id + '\')">Voir la fiche</button>' +
+        '<button class="btn btn-primary btn-sm" type="button" onclick="v4OpenNegFor(\'' + p.id + '\')">' + (neg ? 'Ouvrir la négo' : 'Lancer une négo') + '</button>' +
+      '</div></div>';
+  }).join('');
+  return '<div class="v4-alert' + (closed ? ' closed' : '') + '" id="v4Alert">' +
+    '<button type="button" class="v4-alert-head" onclick="v4ToggleAlert()" aria-expanded="' + (!closed) + '">' +
+      '<span class="ic">' + V4_SVG.warn + '</span>' +
+      '<span><b>' + n + ' contrat' + (n > 1 ? 's se terminent' : ' se termine') + '</b> dans moins de 30 jours</span>' +
+      '<span class="chev">' + V4_SVG.chev + '</span>' +
+    '</button><div class="v4-alert-body"><div>' + rows + '</div></div></div>';
+}
+function v4ToggleAlert() {
+  const a = document.getElementById('v4Alert');
+  if (!a) return;
+  const closed = a.classList.toggle('closed');
+  a.querySelector('.v4-alert-head').setAttribute('aria-expanded', String(!closed));
+  try { sessionStorage.setItem('v4_alert_closed', closed ? '1' : '0'); } catch (e) {}
+}
+function v4OpenNegFor(playerId) {
+  const neg = negotiations.find(x => x.playerId === playerId && x.status === 'pending');
+  switchTab('orgs');
+  if (neg) { openNegFormModal(neg.id); return; }
+  openNegFormModal();
+  const sel = document.getElementById('negPlayerId');
+  if (sel) { sel.value = playerId; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+}
+function v4GainsPanel() {
+  const since = Date.now() - 365 * V2_DAY;
+  const rows = players.map(p => ({ p, v: v4Gains(p, since) })).filter(r => r.v > 0).sort((a, b) => b.v - a.v);
+  const total = rows.reduce((s, r) => s + r.v, 0);
+  let body;
+  if (!total) {
+    body = '<div class="v4-gain-total">0 €</div><p class="v4-muted">Aucun gain en cup sur les 12 derniers mois.</p>';
+  } else {
+    const top = rows.slice(0, 5);
+    const rest = rows.slice(5).reduce((s, r) => s + r.v, 0);
+    const segs = top.map((r, i) => ({ label: r.p.pseudo, v: r.v, c: v2PlayerColor(r.p).val, i }));
+    if (rest) segs.push({ label: 'Autres', v: rest, c: 'var(--text-mute)', i: segs.length });
+    body = '<div class="v4-gain-total">' + v2Esc(fmtMoney(total)) + '</div>' +
+      '<div class="v4-split-bar">' + segs.map(s => '<i style="width:' + (s.v / total * 100).toFixed(2) + '%;background:' + s.c + ';--i:' + s.i + '" title="' + escapeAttr(s.label + ' · ' + fmtMoney(s.v)) + '"></i>').join('') + '</div>' +
+      '<div class="v4-legend">' + segs.map(s => '<div><s style="background:' + s.c + '"></s>' + v2Esc(s.label) + '<em>' + Math.round(s.v / total * 100) + ' %</em><b>' + v2Esc(fmtMoney(s.v)) + '</b></div>').join('') + '</div>';
+  }
+  return '<div class="dash-panel v4-gains"><h4>Gains par joueur <small class="v4-muted">12 derniers mois</small></h4>' + body + '</div>';
+}
+function v4ContractsPanel() {
+  let active = 0, renew = 0, free = 0;
+  players.forEach(p => {
+    if (!p.organization) { free++; return; }
+    const cd = computeContractStatus(p);
+    if (cd && (cd.status === 'warning' || cd.status === 'expired')) renew++;
+    else active++;
+  });
+  const total = players.length;
+  const segs = [
+    { n: active, c: 'var(--neon-purple)', l: active + ' actif' + (active > 1 ? 's' : '') },
+    { n: renew, c: 'var(--neon-orange)', l: renew + ' à renouveler' },
+    { n: free, c: 'var(--neon-cyan)', l: free + ' free agent' + (free > 1 ? 's' : '') },
+  ];
+  let off = 0;
+  const gap = segs.filter(s => s.n).length > 1 ? 3 : 0;
+  const arcs = segs.map(s => {
+    if (!s.n || !total) return '';
+    const len = s.n / total * 100;
+    const a = '<circle class="seg" cx="50" cy="50" r="40" pathLength="100" stroke="' + s.c + '" stroke-dasharray="' + Math.max(0.5, len - gap).toFixed(2) + ' 100" stroke-dashoffset="' + (-off).toFixed(2) + '"/>';
+    off += len;
+    return a;
+  }).join('');
+  return '<div class="dash-panel v4-contracts"><h4>Contrats</h4><div class="v4-donut-wrap">' +
+    '<div class="v4-donut-c"><svg class="v4-donut" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke="var(--bg-3)"/>' + arcs + '</svg><b>' + total + '</b></div>' +
+    '<div class="v4-chips">' + segs.map(s => '<span class="v4-chip"><s style="background:' + s.c + '"></s>' + v2Esc(s.l) + '</span>').join('') + '</div>' +
+  '</div></div>';
+}
+function v4DecorateDashboard() {
+  const box = document.getElementById('dashboardContent');
+  if (!box) return;
+  box.querySelectorAll('.v4-hello, #v4Alert, .v4-duo').forEach(e => e.remove());
+  box.insertAdjacentHTML('afterbegin', v4HelloHtml() + v4AlertHtml());
+  const grid = box.querySelector('.dash-stat-grid');
+  const duo = '<div class="dash-twocol v4-duo">' + v4GainsPanel() + v4ContractsPanel() + '</div>';
+  if (grid) grid.insertAdjacentHTML('afterend', duo);
+  else box.insertAdjacentHTML('beforeend', duo);
+}
+
+/* ---------------------------------------------------------------------
+   20 — Joueurs : vue tableau, tri, ligne dépliable, sélection, aperçu
+   --------------------------------------------------------------------- */
+let v4PlayersView = 'cards';
+try { v4PlayersView = localStorage.getItem('v4_players_view') || 'cards'; } catch (e) {}
+let v4TblSort = { key: null, dir: -1 };
+const v4Sel = new Set();
+const v4Open = new Set();
+
+function v4SetupPlayersToolbar() {
+  const tb = document.querySelector('#view-players .toolbar');
+  if (!tb || tb.querySelector('.v4-pv')) return;
+  const pv = document.createElement('div');
+  pv.className = 'v4-pv';
+  pv.innerHTML = '<div class="v4-avstack" id="v4AvStack"></div>' +
+    '<div class="v4-seg" role="group" aria-label="Affichage des joueurs"><span class="pill"></span>' +
+      '<button type="button" data-v="cards" onclick="v4SetPlayersView(\'cards\')">Cartes</button>' +
+      '<button type="button" data-v="table" onclick="v4SetPlayersView(\'table\')">Tableau</button>' +
+    '</div>';
+  tb.insertBefore(pv, tb.firstChild);
+}
+function v4MoveSegPill(seg) {
+  if (!seg) return;
+  const pill = seg.querySelector('.pill');
+  const on = seg.querySelector('button.on');
+  if (!pill || !on) return;
+  pill.style.width = on.offsetWidth + 'px';
+  pill.style.transform = 'translateX(' + (on.offsetLeft - 3) + 'px)';
+  pill.style.left = '3px';
+}
+function v4SyncSeg(seg, val) {
+  if (!seg) return;
+  seg.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === val); b.setAttribute('aria-pressed', String(b.dataset.v === val)); });
+  v4MoveSegPill(seg);
+}
+function v4SetPlayersView(v) {
+  v4PlayersView = v;
+  try { localStorage.setItem('v4_players_view', v); } catch (e) {}
+  if (v !== 'table') v4ClearSel();
+  renderPlayersGrid();
+}
+function v4AvStack() {
+  const el = document.getElementById('v4AvStack');
+  if (!el) return;
+  const list = players.slice(0, 4);
+  el.innerHTML = list.map(p => '<span title="' + escapeAttr(p.pseudo || '') + '">' + v2MiniAvatar(p) + '</span>').join('') +
+    (players.length > 4 ? '<span class="more">+' + (players.length - 4) + '</span>' : '');
+  el.querySelectorAll(':scope > span:not(.more)').forEach(s => { s.style.borderRadius = '50%'; s.style.display = 'inline-flex'; });
+}
+function v4ContractTag(p) {
+  if (!p.organization) return '<span class="v4-tag free">Sans contrat</span>';
+  const cd = computeContractStatus(p);
+  if (!cd) return '<span class="v4-tag"><s></s>Sous contrat</span>';
+  if (cd.status === 'indefinite') return '<span class="v4-tag"><s></s>CDI</span>';
+  if (cd.status === 'expired') return '<span class="v4-tag exp"><s></s>Expiré</span>';
+  if (cd.status === 'warning') return '<span class="v4-tag warn"><s></s>J-' + cd.days + '</span>';
+  const mo = Math.round(cd.days / 30.4);
+  return '<span class="v4-tag"><s></s>' + (cd.days >= 365 ? (cd.days / 365).toFixed(1).replace('.', ',').replace(',0', '') + ' an' + (cd.days >= 730 ? 's' : '') : mo + ' mois') + '</span>';
+}
+function v4ContractDays(p) {
+  if (!p.organization) return 1e9;
+  if (p.contractIndefinite || !p.contractEnd) return 1e8;
+  return v2DateMs(p.contractEnd);
+}
+function v4SortList(list) {
+  const k = v4TblSort.key;
+  if (!k) return list;
+  const val = {
+    name: p => (p.pseudo || '').toLowerCase(),
+    pr: p => v4LatestPR(p) ?? -1,
+    var: p => v4Variation(p) ?? -1e9,
+    contract: p => v4ContractDays(p),
+    gains: p => v4Gains(p),
+  }[k];
+  return list.slice().sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (typeof x === 'string') return x.localeCompare(y, 'fr') * v4TblSort.dir;
+    return (x - y) * v4TblSort.dir;
+  });
+}
+function v4SortBy(k) {
+  if (v4TblSort.key === k) v4TblSort.dir *= -1;
+  else { v4TblSort.key = k; v4TblSort.dir = k === 'name' || k === 'contract' ? 1 : -1; }
+  renderPlayersGrid();
+}
+function v4RowHtml(p) {
+  const pr = v4LatestPR(p);
+  const vals = playerPoints(p).slice(-8).map(x => x.value);
+  const v = v4Variation(p);
+  const color = v == null ? 'var(--text-mute)' : v >= 0 ? '#39ff84' : '#ff5252';
+  const spark = vals.length >= 2 ? v2SparkSvg(vals, color) : '<span class="v4-muted">—</span>';
+  const varHtml = v == null ? '<span class="v4-var flat">—</span>'
+    : '<span class="v4-var ' + (Math.abs(v) < 0.05 ? 'flat' : v > 0 ? 'up' : 'down') + '">' + (v > 0.05 ? '↑ ' : v < -0.05 ? '↓ ' : '') + v4FmtPct(v) + '</span>';
+  const sel = v4Sel.has(p.id);
+  const open = v4Open.has(p.id);
+  const org = p.organization
+    ? '<span class="org" data-org="' + escapeAttr(p.organization) + '">' + v2Esc(p.organization) + '</span>'
+    : '<span class="org">Free agent</span>';
+  let html = '<tr class="v4-row' + (sel ? ' sel' : '') + '" data-id="' + p.id + '" onclick="openDetail(\'' + p.id + '\')">' +
+    '<td onclick="event.stopPropagation()"><button type="button" class="v4-cb" role="checkbox" aria-checked="' + sel + '" aria-label="Sélectionner ' + escapeAttr(p.pseudo || '') + '" onclick="v4ToggleSel(\'' + p.id + '\')">' + V4_SVG.check + '</button></td>' +
+    '<td><div class="v4-who">' + v2MiniAvatar(p) + '<div><b>' + v2Esc(p.pseudo) + '</b>' + org + '</div></div></td>' +
+    '<td class="r"><b>' + (pr == null ? '—' : v2Esc(new Intl.NumberFormat('fr-FR').format(pr))) + '</b></td>' +
+    '<td class="c-trend"><span class="v4-trend">' + spark + '</span></td>' +
+    '<td class="c-var">' + varHtml + '</td>' +
+    '<td>' + v4ContractTag(p) + '</td>' +
+    '<td class="r">' + v2Esc(fmtMoney(v4Gains(p))) + '</td>' +
+    '<td class="r" onclick="event.stopPropagation()" style="white-space:nowrap">' +
+      '<button type="button" class="v4-ibtn chev" aria-expanded="' + open + '" title="Déplier" aria-label="Déplier la ligne" onclick="v4ToggleRow(\'' + p.id + '\')">' + V4_SVG.chev + '</button>' +
+      '<button type="button" class="v4-ibtn" title="Ouvrir la fiche" aria-label="Ouvrir la fiche" onclick="openDetail(\'' + p.id + '\')">' + V4_SVG.dots + '</button>' +
+    '</td></tr>';
+  if (open) html += v4ExpHtml(p);
+  return html;
+}
+function v4ExpHtml(p) {
+  const cups = (p.performances || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
+  const cupsHtml = cups.length ? cups.map(c => v2Esc(c.cup) + (c.placement ? ' · ' + v2Esc(c.placement) + (/^\d+$/.test(String(c.placement)) ? (c.placement === '1' ? 'er' : 'e') : '') : '') + (Number(c.cash) ? ' · ' + v2Esc(fmtMoney(c.cash)) : '')).join('<br>') : 'Aucune cup saisie';
+  const neg = negotiations.filter(n => n.playerId === p.id).sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0];
+  const negHtml = neg
+    ? v2Esc(neg.orgName) + (neg.offer ? ' · ' + v2Esc(neg.offer) : neg.amount ? ' · ' + v2Esc(fmtMoney(neg.amount)) : '') + ' · ' + (neg.status === 'pending' ? v2NegProb(neg) + ' % de chances' : neg.status === 'accepted' ? 'acceptée' : 'refusée')
+    : 'Aucune négociation';
+  const notes = (p.noteHistory || []).slice().sort((a, b) => (b.date || b.createdAt || '') > (a.date || a.createdAt || '') ? 1 : -1);
+  const note = notes[0] ? notes[0].text : p.notes;
+  return '<tr class="v4-exp" data-for="' + p.id + '"><td colspan="8"><div class="in">' +
+    '<div class="box"><h5>Dernières cups</h5>' + cupsHtml + '</div>' +
+    '<div class="box"><h5>Négociation</h5>' + negHtml + '</div>' +
+    '<div class="box"><h5>Dernière note</h5>' + (note ? '« ' + v2Esc(String(note).slice(0, 160)) + ' »' : 'Aucune note') + '</div>' +
+  '</div></td></tr>';
+}
+function v4TableHtml(list) {
+  const th = (k, label, cls) => {
+    const on = v4TblSort.key === k;
+    return '<th class="sort' + (cls ? ' ' + cls : '') + (on ? ' on' + (v4TblSort.dir > 0 ? ' asc' : '') : '') + '" onclick="v4SortBy(\'' + k + '\')" aria-sort="' + (on ? (v4TblSort.dir > 0 ? 'ascending' : 'descending') : 'none') + '">' + label + (on ? '<span class="ar">↓</span>' : '') + '</th>';
+  };
+  const ids = list.map(p => p.id);
+  const nSel = ids.filter(id => v4Sel.has(id)).length;
+  const all = nSel && nSel === ids.length ? 'true' : nSel ? 'mixed' : 'false';
+  return '<div class="v4-tblwrap"><table class="v4-tbl"><thead><tr>' +
+    '<th><button type="button" class="v4-cb" role="checkbox" aria-checked="' + all + '" aria-label="Tout sélectionner" onclick="v4ToggleAll()">' + V4_SVG.check + '</button></th>' +
+    th('name', 'Joueur') + th('pr', 'PR', 'r') + '<th class="c-trend">Tendance</th>' + th('var', 'Variation', 'c-var') + th('contract', 'Contrat') + th('gains', 'Gains', 'r') + '<th></th>' +
+  '</tr></thead><tbody>' + list.map(v4RowHtml).join('') + '</tbody></table></div>';
+}
+function v4DecoratePlayers() {
+  v4SetupPlayersToolbar();
+  v4AvStack();
+  const seg = document.querySelector('#view-players .v4-seg');
+  v4SyncSeg(seg, v4PlayersView);
+  const grid = document.getElementById('grid');
+  if (!grid) return;
+  // Nettoyer la sélection des joueurs supprimés
+  Array.from(v4Sel).forEach(id => { if (!players.find(p => p.id === id)) v4Sel.delete(id); });
+  if (v4PlayersView !== 'table') { grid.classList.remove('v4-tablemode'); v4UpdateBasket(); return; }
+  grid.classList.add('v4-tablemode');
+  const fb = grid.querySelector('.filter-bar');
+  const empty = grid.querySelector('.empty');
+  if (empty) { v4UpdateBasket(); return; }
+  const list = v4SortList(getFiltered());
+  grid.innerHTML = '';
+  if (fb) grid.appendChild(fb);
+  grid.insertAdjacentHTML('beforeend', v4TableHtml(list));
+  v4UpdateBasket();
+}
+function v4ToggleRow(id) {
+  if (v4Open.has(id)) v4Open.delete(id); else v4Open.add(id);
+  const row = document.querySelector('.v4-row[data-id="' + id + '"]');
+  if (!row) return;
+  const exp = row.nextElementSibling && row.nextElementSibling.classList.contains('v4-exp') ? row.nextElementSibling : null;
+  if (exp) exp.remove();
+  else { const p = players.find(x => x.id === id); if (p) row.insertAdjacentHTML('afterend', v4ExpHtml(p)); }
+  const b = row.querySelector('.chev');
+  if (b) b.setAttribute('aria-expanded', String(v4Open.has(id)));
+}
+function v4ToggleSel(id) {
+  if (v4Sel.has(id)) v4Sel.delete(id); else v4Sel.add(id);
+  const row = document.querySelector('.v4-row[data-id="' + id + '"]');
+  if (row) { row.classList.toggle('sel', v4Sel.has(id)); row.querySelector('.v4-cb').setAttribute('aria-checked', String(v4Sel.has(id))); }
+  v4SyncHeadCb();
+  v4UpdateBasket();
+}
+function v4ToggleAll() {
+  const ids = Array.from(document.querySelectorAll('.v4-row')).map(r => r.dataset.id);
+  const allOn = ids.length && ids.every(id => v4Sel.has(id));
+  ids.forEach(id => allOn ? v4Sel.delete(id) : v4Sel.add(id));
+  document.querySelectorAll('.v4-row').forEach(r => { r.classList.toggle('sel', v4Sel.has(r.dataset.id)); r.querySelector('.v4-cb').setAttribute('aria-checked', String(v4Sel.has(r.dataset.id))); });
+  v4SyncHeadCb();
+  v4UpdateBasket();
+}
+function v4SyncHeadCb() {
+  const h = document.querySelector('.v4-tbl thead .v4-cb');
+  if (!h) return;
+  const ids = Array.from(document.querySelectorAll('.v4-row')).map(r => r.dataset.id);
+  const n = ids.filter(id => v4Sel.has(id)).length;
+  h.setAttribute('aria-checked', n && n === ids.length ? 'true' : n ? 'mixed' : 'false');
+}
+function v4ClearSel() {
+  v4Sel.clear();
+  document.querySelectorAll('.v4-row.sel').forEach(r => { r.classList.remove('sel'); r.querySelector('.v4-cb').setAttribute('aria-checked', 'false'); });
+  v4SyncHeadCb();
+  v4UpdateBasket();
+}
+function v4UpdateBasket() {
+  let b = document.getElementById('v4Basket');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'v4Basket';
+    b.className = 'v4-basket';
+    b.setAttribute('role', 'toolbar');
+    b.setAttribute('aria-label', 'Actions sur la sélection');
+    b.innerHTML = '<span class="cnt" id="v4BasketN">0</span><span class="lbl">sélectionnés</span>' +
+      '<button type="button" class="pri" onclick="v4BasketCompare()">Comparer</button>' +
+      '<button type="button" onclick="v4BasketPR()">Saisir un PR</button>' +
+      '<button type="button" onclick="v4BasketExport()">Exporter</button>' +
+      '<button type="button" class="dan" onclick="v4BasketDelete()">Supprimer</button>' +
+      '<button type="button" class="x" aria-label="Vider la sélection" onclick="v4ClearSel()">✕</button>';
+    document.body.appendChild(b);
+  }
+  const n = v4Sel.size;
+  b.querySelector('#v4BasketN').textContent = n;
+  b.querySelector('.lbl').textContent = n > 1 ? 'sélectionnés' : 'sélectionné';
+  b.classList.toggle('on', n > 0 && currentTab === 'players' && v4PlayersView === 'table');
+}
+function v4BasketCompare() {
+  const ids = Array.from(v4Sel);
+  if (ids.length < 2) { showToast('Choisis au moins 2 joueurs à comparer', 'info'); return; }
+  openCompareModal();
+  comparePicks = [ids[0] || '', ids[1] || '', ids[2] || ''];
+  renderCompareContent();
+}
+function v4BasketPR() {
+  const id = Array.from(v4Sel)[0];
+  if (!id) return;
+  openDataModal(id);
+  setTimeout(() => { const i = document.getElementById('newRankValue'); if (i) i.focus(); }, 120);
+}
+function v4BasketExport() {
+  const rows = [['Pseudo', 'Nom', 'Organisation', 'PR', 'Gains (€)', 'Début contrat', 'Fin de contrat']];
+  Array.from(v4Sel).forEach(id => {
+    const p = players.find(x => x.id === id);
+    if (!p) return;
+    rows.push([p.pseudo || '', p.realName || '', p.organization || 'Free agent', v4LatestPR(p) ?? '', v4Gains(p), p.contractStart || '', p.contractIndefinite ? 'CDI' : (p.contractEnd || '')]);
+  });
+  const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'joueurs-shayex.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  showToast((rows.length - 1) + ' joueur' + (rows.length > 2 ? 's exportés' : ' exporté'), 'success');
+}
+async function v4BasketDelete() {
+  const ids = Array.from(v4Sel);
+  if (!ids.length) return;
+  if (!confirm('Supprimer ' + ids.length + ' joueur' + (ids.length > 1 ? 's' : '') + ' ? Tu pourras annuler juste après.')) return;
+  const oc = window.confirm;
+  window.confirm = () => true;
+  try { for (const id of ids) await deletePlayer(id); }
+  finally { window.confirm = oc; }
+  v4ClearSel();
+}
+
+// Aperçu d'une organisation au survol
+let v4PeekTimer = null;
+function v4SetupPeek() {
+  const peek = document.createElement('div');
+  peek.className = 'v4-peek';
+  peek.id = 'v4Peek';
+  peek.setAttribute('role', 'tooltip');
+  document.body.appendChild(peek);
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target.closest && e.target.closest('.org[data-org]');
+    if (!t) return;
+    clearTimeout(v4PeekTimer);
+    v4PeekTimer = setTimeout(() => v4ShowPeek(t), 220);
+  });
+  document.addEventListener('mouseout', (e) => {
+    const t = e.target.closest && e.target.closest('.org[data-org]');
+    if (!t) return;
+    clearTimeout(v4PeekTimer);
+    peek.classList.remove('on');
+  });
+  document.addEventListener('scroll', () => peek.classList.remove('on'), { passive: true, capture: true });
+}
+function v4ShowPeek(t) {
+  const peek = document.getElementById('v4Peek');
+  if (!peek || !t.isConnected) return;
+  const name = t.dataset.org;
+  const low = name.toLowerCase();
+  const o = orgs.find(x => (x.name || '').toLowerCase() === low);
+  const inOrg = players.filter(p => (p.organization || '').toLowerCase() === low);
+  const st = getOrgStats(name) || { accepted: 0, pending: 0 };
+  const last = negotiations.filter(n => (n.orgName || '').toLowerCase() === low).sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0];
+  const logo = (o && o.logo) || (inOrg[0] && inOrg[0].orgLogo);
+  let lastHtml = '';
+  if (last) {
+    const days = Math.round((v2TodayMs() - v2DateMs(last.date)) / V2_DAY);
+    lastHtml = '<div>' + (last.contactPerson ? 'Contact : ' + v2Esc(last.contactPerson) + ' · ' : '') + 'dernier échange ' + (isFinite(days) ? (days <= 0 ? 'aujourd\'hui' : 'il y a ' + days + ' j') : '—') + '</div>';
+  } else if (o && o.contactName) lastHtml = '<div>Contact : ' + v2Esc(o.contactName) + '</div>';
+  peek.innerHTML = '<div class="hd"><div class="lg">' + (logo ? '<img src="' + escapeAttr(logo) + '" alt="" />' : v2Esc(name.slice(0, 2))) + '</div><div><b>' + v2Esc(name) + '</b>Organisation' + (o && o.country ? ' · ' + v2Esc(o.country) : '') + '</div></div>' +
+    '<div class="st"><span><b>' + inOrg.length + '</b> joueur' + (inOrg.length > 1 ? 's' : '') + '</span><span><b>' + st.accepted + '</b> négo' + (st.accepted > 1 ? 's' : '') + ' signée' + (st.accepted > 1 ? 's' : '') + '</span>' + (st.pending ? '<span><b>' + st.pending + '</b> en cours</span>' : '') + '</div>' + lastHtml;
+  const r = t.getBoundingClientRect();
+  const w = 300;
+  let left = Math.min(Math.max(12, r.left), window.innerWidth - w - 12);
+  let top = r.bottom + 10;
+  peek.style.left = left + 'px';
+  peek.style.top = top + 'px';
+  peek.classList.add('on');
+  const ph = peek.offsetHeight;
+  if (top + ph > window.innerHeight - 12) peek.style.top = (r.top - ph - 10) + 'px';
+}
+
+/* ---------------------------------------------------------------------
+   21 — Fiche joueur : ouverture depuis la carte, bouton à deux parties
+   --------------------------------------------------------------------- */
+let v4LastSrc = null, v4LastSrcAt = 0;
+document.addEventListener('pointerdown', (e) => {
+  const s = e.target.closest && e.target.closest('.card, .v4-row, .v2-race-row, .v2-deal, .v4-alert-row, .sp-result');
+  if (s) { v4LastSrc = s; v4LastSrcAt = Date.now(); }
+}, true);
+function v4FlipFrom(modal, srcRect) {
+  if (!modal || !srcRect || V2_REDUCED || !modal.animate) return;
+  const to = modal.getBoundingClientRect();
+  if (!to.width || !to.height) return;
+  const sx = Math.max(0.2, srcRect.width / to.width), sy = Math.max(0.1, srcRect.height / to.height);
+  const dx = (srcRect.left + srcRect.width / 2) - (to.left + to.width / 2);
+  const dy = (srcRect.top + srcRect.height / 2) - (to.top + to.height / 2);
+  modal.style.animation = 'none';
+  modal.animate([
+    { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', opacity: 0.35, borderRadius: '28px' },
+    { transform: 'none', opacity: 1, borderRadius: '20px' },
+  ], { duration: 460, easing: 'cubic-bezier(.2,.9,.25,1)' }).onfinish = () => { modal.style.animation = ''; };
+  const c = modal.firstElementChild && modal.querySelector('#detailContent');
+  if (c && c.animate) c.animate([{ opacity: 0 }, { opacity: 0 }, { opacity: 1 }], { duration: 460 });
+}
+function v4DetailSplit(id) {
+  const acts = document.querySelectorAll('#detailModal .modal-actions');
+  const box = acts[acts.length - 1];
+  if (!box || box.querySelector('.v4-split')) return;
+  const sp = document.createElement('div');
+  sp.className = 'v4-split';
+  sp.innerHTML =
+    '<button type="button" class="btn btn-primary main">Saisir un PR</button>' +
+    '<button type="button" class="btn btn-primary car" aria-haspopup="menu" aria-expanded="false" aria-label="Autres saisies">' + V4_SVG.chev + '</button>' +
+    '<div class="v4-split-menu" role="menu">' +
+      '<button type="button" role="menuitem" data-a="cup">🏆 Ajouter une cup</button>' +
+      '<button type="button" role="menuitem" data-a="note">📝 Écrire une note</button>' +
+    '</div>';
+  const go = (what) => {
+    closeDetailModal();
+    if (what === 'note') { openNotesModal(id); return; }
+    openDataModal(id);
+    setTimeout(() => {
+      const el = document.getElementById(what === 'cup' ? 'newPerfCup' : 'newRankValue');
+      if (el) { el.scrollIntoView({ block: 'center', behavior: V2_REDUCED ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); }
+    }, 160);
+  };
+  sp.querySelector('.main').onclick = () => go('pr');
+  const car = sp.querySelector('.car');
+  car.onclick = (e) => {
+    e.stopPropagation();
+    const open = sp.classList.toggle('open');
+    car.setAttribute('aria-expanded', String(open));
+  };
+  sp.querySelectorAll('.v4-split-menu button').forEach(b => b.onclick = () => go(b.dataset.a));
+  const last = box.lastElementChild;
+  box.insertBefore(sp, last);
+}
+document.addEventListener('click', (e) => {
+  document.querySelectorAll('.v4-split.open').forEach(sp => {
+    if (!sp.contains(e.target)) { sp.classList.remove('open'); sp.querySelector('.car').setAttribute('aria-expanded', 'false'); }
+  });
+});
+const _v4OpenDetail = openDetail;
+openDetail = function(id) {
+  const ov = document.getElementById('detailModal');
+  const wasOpen = ov && ov.classList.contains('active');
+  let src = null;
+  if (!wasOpen) {
+    if (v4LastSrc && v4LastSrc.isConnected && Date.now() - v4LastSrcAt < 1200) src = v4LastSrc;
+    else src = document.querySelector('.card[onclick*="\'' + id + '\'"]');
+  }
+  const rect = src ? src.getBoundingClientRect() : null;
+  const r = _v4OpenDetail.apply(this, arguments);
+  v4DetailSplit(id);
+  if (!wasOpen && rect && rect.width) v4FlipFrom(ov.querySelector('.modal'), rect);
+  return r;
+};
+
+/* ---------------------------------------------------------------------
+   22 — Négociations : entonnoir, étapes, envoi qui se transforme, glisser pour activer
+   --------------------------------------------------------------------- */
+const V4_STAGES = ['prospect', 'contact', 'offer', 'accepted'];
+function v4Reached(n) {
+  const col = v2NegCol(n);
+  if (col === 'accepted') return 3;
+  if (col === 'refused') { const i = V4_STAGES.indexOf(n.stage); return i >= 0 && i < 3 ? i : 0; }
+  return Math.max(0, V4_STAGES.indexOf(col));
+}
+function v4RenderFunnel() {
+  const pipe = document.getElementById('v2Pipe');
+  if (!pipe) return;
+  let f = document.getElementById('v4Funnel');
+  if (!f) {
+    f = document.createElement('div');
+    f.id = 'v4Funnel';
+    f.className = 'v4-funnel';
+    const head = pipe.querySelector('.v2-pipe-head');
+    pipe.insertBefore(f, head ? head.nextSibling : pipe.firstChild);
+  }
+  const counts = [0, 0, 0, 0];
+  negotiations.forEach(n => { const r = v4Reached(n); for (let i = 0; i <= r; i++) counts[i]++; });
+  const lost = negotiations.filter(n => n.status === 'refused').length;
+  const max = counts[0] || 1;
+  const labels = ['Prospects', 'Contactés', 'Offres', 'Signés'];
+  const colors = ['linear-gradient(160deg,#a259ff,#8b46f0)', 'linear-gradient(160deg,#9150f0,#7a3fd8)', 'linear-gradient(160deg,#7d43dc,#6234b8)', 'linear-gradient(135deg,#a259ff,#ff3ea5)'];
+  let html = '';
+  counts.forEach((c, i) => {
+    const h = Math.max(30, Math.round(c / max * 100));
+    html += '<div class="st" style="--h:' + h + '%;--c:' + colors[i] + ';--i:' + i + '"><b>' + c + '</b><span>' + labels[i] + '</span></div>';
+    if (i < 3) { const d = counts[i] - counts[i + 1]; html += '<span class="lo' + (d ? '' : ' z') + '" title="Restées ou perdues à cette étape">−' + d + '</span>'; }
+  });
+  const conv = counts[0] ? Math.round(counts[3] / counts[0] * 100) : 0;
+  f.innerHTML = '<div class="hd">Entonnoir des négociations <span>conversion globale ' + conv + ' %' + (lost ? ' · ' + lost + ' refusée' + (lost > 1 ? 's' : '') : '') + '</span></div><div class="v4-fn">' + html + '</div>';
+}
+const _v4DealHtml = v2DealHtml;
+v2DealHtml = function(n) {
+  const html = _v4DealHtml.apply(this, arguments);
+  const col = v2NegCol(n);
+  if (col === 'refused') return html;
+  const cur = V4_STAGES.indexOf(col);
+  const names = ['Prospect', 'Premier contact', 'Offre', 'Signature'];
+  let s = '<div class="v4-steps" aria-label="Étape ' + (cur + 1) + ' sur 4 : ' + names[cur] + '">';
+  for (let i = 0; i < 4; i++) {
+    const done = i < cur || col === 'accepted';
+    s += '<i class="' + (done ? 'done' : i === cur ? 'cur' : '') + '" title="' + names[i] + '">' + (done ? '✓' : i + 1) + '</i>';
+    if (i < 3) s += '<u class="' + (i < cur || col === 'accepted' ? 'done' : '') + '"></u>';
+  }
+  s += '</div>';
+  return html.replace(/<div class="bar">[\s\S]*?<\/div>/, s);
+};
+const _v4RenderNegList = renderNegList;
+renderNegList = function() {
+  const r = _v4RenderNegList.apply(this, arguments);
+  try { v4RenderFunnel(); } catch (e) { console.warn(e); }
+  v4UpdateCounts();
+  return r;
+};
+
+// Bouton d'envoi qui change d'état sans changer de taille
+const _v4SaveNegotiation = saveNegotiation;
+saveNegotiation = function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const form = document.getElementById('negForm');
+  const btn = form && form.querySelector('button[type="submit"]');
+  if (!btn || V2_REDUCED) return _v4SaveNegotiation.call(this, e);
+  if (btn.classList.contains('sending') || btn.classList.contains('sent')) return;
+  const html = btn.innerHTML;
+  const w = btn.offsetWidth;
+  btn.style.width = w + 'px';
+  btn.classList.add('v4-morph', 'sending');
+  btn.innerHTML = '<span class="v4-spin"></span>Envoi…';
+  const restore = () => { btn.classList.remove('sending', 'sent'); btn.innerHTML = html; btn.style.width = ''; };
+  setTimeout(() => {
+    btn.classList.remove('sending');
+    btn.classList.add('sent');
+    btn.innerHTML = '✓ Enregistrée';
+    setTimeout(async () => {
+      try { await _v4SaveNegotiation.call(this, e); } finally { setTimeout(restore, 200); }
+    }, 320);
+  }, 420);
+};
+
+// Glisser pour activer un contrat
+function v4SetupSlide() {
+  const modal = document.getElementById('activateContractModal');
+  const form = modal && modal.querySelector('form');
+  if (!form || form.querySelector('.v4-slide')) return;
+  const submit = form.querySelector('button[type="submit"]');
+  if (submit) submit.classList.add('v4-hide-submit');
+  const s = document.createElement('div');
+  s.className = 'v4-slide';
+  s.innerHTML = '<div class="fill"></div><div class="lbl">Glisser pour activer</div>' +
+    '<button type="button" class="knob" aria-label="Activer le contrat (Entrée)">' + V4_SVG.arrow + '</button>';
+  const acts = form.querySelector('.modal-actions');
+  form.insertBefore(s, acts);
+  const knob = s.querySelector('.knob'), fill = s.querySelector('.fill'), lbl = s.querySelector('.lbl');
+  let startX = 0, x = 0, drag = false;
+  const max = () => s.clientWidth - knob.offsetWidth - 10;
+  const set = (v) => { x = Math.max(0, Math.min(max(), v)); knob.style.transform = 'translateX(' + x + 'px)'; fill.style.width = (x + 58) + 'px'; };
+  const complete = () => {
+    s.classList.add('snap', 'ok');
+    set(max());
+    lbl.textContent = 'Activation…';
+    setTimeout(() => {
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+      setTimeout(() => { if (modal.classList.contains('active')) v4ResetSlide(); }, 500);
+    }, 180);
+  };
+  knob.addEventListener('pointerdown', (e) => { drag = true; startX = e.clientX - x; s.classList.remove('snap'); knob.setPointerCapture(e.pointerId); });
+  knob.addEventListener('pointermove', (e) => { if (drag) set(e.clientX - startX); });
+  const end = () => {
+    if (!drag) return;
+    drag = false;
+    if (x >= max() * 0.88) complete();
+    else { s.classList.add('snap'); set(0); }
+  };
+  knob.addEventListener('pointerup', end);
+  knob.addEventListener('pointercancel', end);
+  knob.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); complete(); } });
+}
+function v4ResetSlide() {
+  const s = document.querySelector('#activateContractModal .v4-slide');
+  if (!s) return;
+  s.classList.remove('ok');
+  s.classList.add('snap');
+  s.querySelector('.knob').style.transform = '';
+  s.querySelector('.fill').style.width = '';
+  s.querySelector('.lbl').textContent = 'Glisser pour activer';
+}
+const _v4OpenActivate = openActivateContractModal;
+openActivateContractModal = function() {
+  const r = _v4OpenActivate.apply(this, arguments);
+  v4SetupSlide();
+  v4ResetSlide();
+  return r;
+};
+const _v4ConfirmActivate = confirmActivateContract;
+confirmActivateContract = async function(e) {
+  const n = activatingNegId ? negotiations.find(x => x.id === activatingNegId) : null;
+  const was = n ? !!n.activated : true;
+  const r = await _v4ConfirmActivate.apply(this, arguments);
+  if (n && !was && n.activated) v4ShowDone(n);
+  return r;
+};
+function v4ShowDone(n) {
+  const p = players.find(x => x.id === n.playerId);
+  const ov = document.createElement('div');
+  ov.className = 'v4-done';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-label', 'Contrat activé');
+  const dates = p && p.contractStart
+    ? 'du ' + formatDateShort(p.contractStart) + (p.contractIndefinite ? ' · CDI' : p.contractEnd ? ' au ' + formatDateShort(p.contractEnd) : '')
+    : '';
+  const salary = p && p.contractSalary ? ' · ' + formatSalary(p.contractSalary, p.contractSalaryFreq) : '';
+  ov.innerHTML = '<div class="card2"><div class="ck"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+    '<h3>Contrat activé</h3><p>' + v2Esc((p ? p.pseudo : 'Le joueur') + ' rejoint ' + n.orgName) + v2Esc(salary) + (dates ? '<br>' + v2Esc(dates) : '') + '</p>' +
+    '<div class="acts">' + (p ? '<button type="button" class="btn btn-ghost" data-a="see">Voir la fiche</button>' : '') + '<button type="button" class="btn btn-primary" data-a="ok">Super !</button></div></div>';
+  const close = () => { if (!ov.isConnected) return; ov.style.transition = 'opacity .25s'; ov.style.opacity = '0'; setTimeout(() => ov.remove(), 260); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  ov.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]');
+    if (e.target === ov || a) close();
+    if (a && a.dataset.a === 'see' && p) { switchTab('players'); setTimeout(() => openDetail(p.id), 120); }
+  });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(ov);
+  const ok = ov.querySelector('[data-a="ok"]');
+  if (ok) ok.focus();
+}
+
+/* ---------------------------------------------------------------------
+   23 — Formulaires : liste déroulante d'organisations, erreurs en ligne, envoi de photo
+   --------------------------------------------------------------------- */
+function v4OrgNames() {
+  const map = new Map();
+  const add = (name, logo, src) => {
+    const n = (name || '').trim();
+    if (!n) return;
+    const k = n.toLowerCase();
+    if (!map.has(k)) map.set(k, { name: n, logo: logo || '', src });
+    else if (logo && !map.get(k).logo) map.get(k).logo = logo;
+  };
+  orgs.forEach(o => add(o.name, o.logo, 'Organisation'));
+  players.forEach(p => add(p.organization, p.orgLogo, 'Joueur'));
+  negotiations.forEach(n => add(n.orgName, '', 'Négociation'));
+  return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+}
+function v4Combo(input) {
+  if (!input || input.dataset.v4combo) return;
+  input.dataset.v4combo = '1';
+  if (input.hasAttribute('list')) input.removeAttribute('list');
+  input.setAttribute('autocomplete', 'off');
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.setAttribute('aria-expanded', 'false');
+  const host = input.parentElement;
+  host.classList.add('v4-combo-host');
+  let box = null, items = [], idx = -1;
+  const close = () => { if (box) box.remove(); box = null; idx = -1; input.setAttribute('aria-expanded', 'false'); };
+  const pick = (name) => {
+    input.value = name;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    close();
+  };
+  const hl = (name, q) => {
+    if (!q) return v2Esc(name);
+    const i = name.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return v2Esc(name);
+    return v2Esc(name.slice(0, i)) + '<b>' + v2Esc(name.slice(i, i + q.length)) + '</b>' + v2Esc(name.slice(i + q.length));
+  };
+  const open = () => {
+    const q = input.value.trim();
+    items = v4OrgNames().filter(o => !q || o.name.toLowerCase().includes(q.toLowerCase()));
+    if (items.length === 1 && items[0].name.toLowerCase() === q.toLowerCase()) items = [];
+    if (!items.length) { close(); return; }
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'v4-combo';
+      box.setAttribute('role', 'listbox');
+      host.appendChild(box);
+      box.addEventListener('mousedown', (e) => e.preventDefault());
+    }
+    idx = Math.min(idx, items.length - 1);
+    box.innerHTML = items.slice(0, 8).map((o, i) => '<div role="option" data-i="' + i + '"' + (i === idx ? ' class="on"' : '') + '>' +
+      '<span class="lg">' + (o.logo ? '<img src="' + escapeAttr(o.logo) + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:6px" />' : v2Esc(o.name.slice(0, 2))) + '</span>' +
+      '<span>' + hl(o.name, q) + '</span><small>' + o.src + '</small></div>').join('');
+    box.querySelectorAll('[data-i]').forEach(d => d.onclick = () => pick(items[+d.dataset.i].name));
+    input.setAttribute('aria-expanded', 'true');
+  };
+  input.addEventListener('input', open);
+  input.addEventListener('focus', open);
+  input.addEventListener('blur', () => setTimeout(close, 120));
+  input.addEventListener('keydown', (e) => {
+    if (!box) { if (e.key === 'ArrowDown') { open(); e.preventDefault(); } return; }
+    const n = Math.min(items.length, 8);
+    if (e.key === 'ArrowDown') { idx = (idx + 1) % n; e.preventDefault(); open(); }
+    else if (e.key === 'ArrowUp') { idx = (idx - 1 + n) % n; e.preventDefault(); open(); }
+    else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); pick(items[idx].name); }
+    else if (e.key === 'Escape') { e.stopPropagation(); close(); }
+  });
+}
+function v4SetupForms() {
+  v4Combo(document.getElementById('organization'));
+  v4Combo(document.getElementById('negOrgName'));
+  // Erreurs affichées sous le champ plutôt qu'en bulle du navigateur
+  let first = true;
+  document.addEventListener('invalid', (e) => {
+    const el = e.target;
+    if (!el.closest || !el.closest('.modal form')) return;
+    e.preventDefault();
+    const msg = el.id === 'pseudo' ? 'Le pseudo est obligatoire'
+      : el.validity && el.validity.valueMissing ? 'Ce champ est obligatoire'
+      : (el.validationMessage || 'Valeur invalide');
+    el.classList.remove('v4-invalid'); void el.offsetWidth; el.classList.add('v4-invalid');
+    let err = el.parentElement.querySelector(':scope > .v4-err');
+    if (!err) {
+      err = document.createElement('div');
+      err.className = 'v4-err';
+      err.id = 'v4err-' + (el.id || Math.random().toString(36).slice(2));
+      el.insertAdjacentElement('afterend', err);
+      el.setAttribute('aria-describedby', err.id);
+    }
+    err.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>' + v2Esc(msg);
+    el.setAttribute('aria-invalid', 'true');
+    if (first) { first = false; el.focus(); setTimeout(() => { first = true; }, 0); }
+  }, true);
+  const clear = (e) => {
+    const el = e.target;
+    if (!el.classList || !el.classList.contains('v4-invalid')) return;
+    if (el.checkValidity && !el.checkValidity()) return;
+    el.classList.remove('v4-invalid');
+    el.removeAttribute('aria-invalid');
+    const err = el.parentElement.querySelector(':scope > .v4-err');
+    if (err) err.remove();
+  };
+  document.addEventListener('input', clear, true);
+  document.addEventListener('change', clear, true);
+}
+const _v4LoadPhoto = loadPhoto;
+loadPhoto = function(event, kind) {
+  const file = event && event.target && event.target.files && event.target.files[0];
+  const r = _v4LoadPhoto.apply(this, arguments);
+  const id = { photo: 'photoPreview', orgLogo: 'orgLogoPreview', orgFormLogo: 'orgFormLogoPreview' }[kind];
+  const prev = id && document.getElementById(id);
+  if (!file || file.size > 3 * 1024 * 1024 || !prev) return r;
+  const host = prev.parentElement;
+  let up = host.querySelector(':scope > .v4-up');
+  if (up) up.remove();
+  up = document.createElement('div');
+  up.className = 'v4-up';
+  up.innerHTML = '<span>Envoi de « ' + v2Esc(file.name.slice(0, 40)) + ' »…</span><div class="bar"><i></i></div>';
+  host.appendChild(up);
+  requestAnimationFrame(() => requestAnimationFrame(() => { up.querySelector('i').style.width = '100%'; }));
+  setTimeout(() => { up.classList.add('ok'); up.querySelector('span').textContent = '✓ Photo prête'; }, V2_REDUCED ? 0 : 750);
+  setTimeout(() => { if (up.isConnected) up.remove(); }, 2600);
+  return r;
+};
+
+/* ---------------------------------------------------------------------
+   24 — Calendrier : Jour / Semaine / Mois, agenda, mini-calendrier
+   --------------------------------------------------------------------- */
+let v4CalMode = 'week';
+try { v4CalMode = localStorage.getItem('v4_cal_mode') || 'week'; } catch (e) {}
+let v4CalDate = new Date(); v4CalDate.setHours(0, 0, 0, 0);
+let v4MiniMonth = null;
+const V4_EV_COLORS = { 'contract-start': '#39ff84', 'contract-end': '#ff5252', birthday: '#ffd23d', cup: '#ff8a3d', negotiation: '#22d3ee', reminder: '#ff3ea5' };
+const V4_EV_KIND = { 'contract-start': 'Début de contrat', 'contract-end': 'Fin de contrat', birthday: 'Anniversaire', cup: 'Cup', negotiation: 'Négociation', reminder: 'Rappel' };
+let v4CalEvents = [];
+function v4WeekStart(d) { const s = new Date(d); s.setHours(0, 0, 0, 0); s.setDate(s.getDate() - ((s.getDay() + 6) % 7)); return s; }
+function v4EventsBetween(a, b) {
+  const end = new Date(b); end.setHours(23, 59, 59, 999);
+  // buildCalendarEvents calcule les anniversaires sur l'année du début : on couvre les deux années si besoin
+  let ev = buildCalendarEvents(a, end);
+  if (a.getFullYear() !== end.getFullYear()) {
+    const jan = new Date(end.getFullYear(), 0, 1);
+    ev = ev.filter(e => e.type !== 'birthday' || v2DateMs(e.date) < jan.getTime()).concat(buildCalendarEvents(jan, end).filter(e => e.type === 'birthday'));
+  }
+  return ev;
+}
+function v4SetCalMode(m) {
+  v4CalMode = m;
+  try { localStorage.setItem('v4_cal_mode', m); } catch (e) {}
+  renderCalendar();
+}
+function v4CalPick(iso) {
+  v4CalDate = new Date(iso + 'T00:00:00');
+  calCurrentMonth = new Date(v4CalDate.getFullYear(), v4CalDate.getMonth(), 1);
+  if (v4CalMode === 'month') v4CalMode = 'day';
+  renderCalendar();
+}
+function v4CalEvClick(i) { const e = v4CalEvents[i]; if (e && e.action) e.action(); }
+function v4MiniShift(d) { v4MiniMonth = new Date(v4MiniMonth.getFullYear(), v4MiniMonth.getMonth() + d, 1); v4RenderMini(); }
+function v4RenderMini() {
+  const box = document.getElementById('v4Mini');
+  if (!box) return;
+  const m = v4MiniMonth;
+  const start = v4WeekStart(new Date(m.getFullYear(), m.getMonth(), 1));
+  const end = new Date(m.getFullYear(), m.getMonth() + 1, 0);
+  const days = new Set(v4EventsBetween(new Date(m.getFullYear(), m.getMonth(), 1), end).map(e => e.date));
+  const today = v4Iso(new Date()), sel = v4Iso(v4CalDate);
+  let g = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => '<span>' + d + '</span>').join('');
+  const weeks = Math.ceil(((end.getDate() + ((new Date(m.getFullYear(), m.getMonth(), 1).getDay() + 6) % 7))) / 7);
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const iso = v4Iso(d);
+    g += '<button type="button" class="' + (d.getMonth() !== m.getMonth() ? 'o ' : '') + (iso === today ? 'td ' : '') + (iso === sel ? 'sel' : '') + '" onclick="v4CalPick(\'' + iso + '\')" aria-label="' + escapeAttr(d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })) + '">' + d.getDate() + (days.has(iso) ? '<i></i>' : '') + '</button>';
+  }
+  box.innerHTML = '<h4><button type="button" onclick="v4MiniShift(-1)" aria-label="Mois précédent">‹</button>' + v2Esc(v4Cap(m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))) + '<button type="button" onclick="v4MiniShift(1)" aria-label="Mois suivant">›</button></h4><div class="g">' + g + '</div>';
+}
+function v4EvInitials(e) {
+  const p = players.find(x => e.label && e.label.indexOf(x.pseudo) >= 0);
+  return p ? (p.pseudo || '?').slice(0, 2).toUpperCase() : (e.label || '?').replace(/[^A-Za-zÀ-ÿ0-9]/g, '').slice(0, 2).toUpperCase();
+}
+function v4DecorateCalendar() {
+  const cc = document.getElementById('calendarContent');
+  const tb = cc && cc.querySelector('.calendar-toolbar');
+  if (!tb) return;
+  const seg = document.createElement('div');
+  seg.className = 'v4-seg v4-calseg';
+  seg.setAttribute('role', 'group');
+  seg.setAttribute('aria-label', 'Vue du calendrier');
+  seg.innerHTML = '<span class="pill"></span>' + [['day', 'Jour'], ['week', 'Semaine'], ['month', 'Mois']].map(([v, l]) => '<button type="button" data-v="' + v + '" onclick="v4SetCalMode(\'' + v + '\')">' + l + '</button>').join('');
+  tb.appendChild(seg);
+  v4SyncSeg(seg, v4CalMode);
+  requestAnimationFrame(() => v4MoveSegPill(seg));
+  if (v4CalMode === 'month') return;
+
+  const grid = cc.querySelector('.calendar-grid');
+  if (grid) grid.classList.add('v4-cal-hidden');
+  const title = cc.querySelector('.cal-month-title');
+  const days = [];
+  if (v4CalMode === 'week') {
+    const s = v4WeekStart(v4CalDate);
+    for (let i = 0; i < 7; i++) { const d = new Date(s); d.setDate(s.getDate() + i); days.push(d); }
+    if (title) title.classList.add('v4-t');
+    if (title) title.textContent = 'Semaine du ' + s.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  } else {
+    days.push(new Date(v4CalDate));
+    if (title) title.classList.add('v4-t');
+    if (title) title.textContent = v4Cap(v4CalDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+  }
+  const nav = cc.querySelector('.calendar-nav');
+  if (nav) nav.querySelectorAll('.icon-btn').forEach((b, i) => b.title = (i ? 'Suivant' : 'Précédent') + (v4CalMode === 'week' ? 'e semaine' : ' jour'));
+  v4CalEvents = v4EventsBetween(days[0], days[days.length - 1]);
+  const byDate = {};
+  v4CalEvents.forEach((e, i) => { (byDate[e.date] = byDate[e.date] || []).push(i); });
+  const today = v4Iso(new Date());
+  const cols = days.map(d => {
+    const iso = v4Iso(d);
+    const evs = (byDate[iso] || []).map((i, k) => {
+      const e = v4CalEvents[i];
+      return '<button type="button" class="v4-ev" style="--c:' + (V4_EV_COLORS[e.type] || '#a259ff') + ';--i:' + k + '" onclick="v4CalEvClick(' + i + ')" title="' + escapeAttr(e.label) + '">' + v2Esc(e.label) + '<small>' + (V4_EV_KIND[e.type] || '') + '</small></button>';
+    }).join('');
+    const dow = d.getDay();
+    return '<div class="v4-day' + (iso === today ? ' today' : '') + (dow === 0 || dow === 6 ? ' we' : '') + '">' +
+      '<div class="dh" onclick="v4CalPick(\'' + iso + '\')"><small>' + v4Cap(d.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', '')) + '</small><b>' + d.getDate() + '</b></div>' +
+      '<div class="db">' + evs + '</div></div>';
+  }).join('');
+
+  // Agenda : aujourd'hui, sinon les 7 prochains jours
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const t7 = new Date(t0); t7.setDate(t0.getDate() + 7);
+  const upcoming = v4EventsBetween(t0, t7).sort((a, b) => a.date.localeCompare(b.date));
+  const todays = upcoming.filter(e => e.date === today);
+  const ag = (todays.length ? todays : upcoming.slice(0, 6));
+  const agStart = v4CalEvents.length;
+  v4CalEvents = v4CalEvents.concat(ag);
+  const agHtml = ag.length ? ag.map((e, k) => '<button type="button" class="v4-ag" onclick="v4CalEvClick(' + (agStart + k) + ')"><span class="bd" style="--c:' + (V4_EV_COLORS[e.type] || '#a259ff') + '">' + v2Esc(v4EvInitials(e)) + '</span><span><b>' + v2Esc(e.label) + '</b><small>' + (e.date === today ? (V4_EV_KIND[e.type] || '') : v2Esc(formatDateShort(e.date))) + '</small></span></button>').join('')
+    : '<p class="v4-muted">Rien de prévu cette semaine.</p>';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'v4-cal';
+  wrap.innerHTML = '<div class="v4-wk' + (v4CalMode === 'day' ? ' day' : '') + '" style="--n:' + days.length + '">' + cols + '</div>' +
+    '<div class="v4-side2"><div class="v4-agenda"><h4>' + (todays.length ? 'Aujourd\'hui' : 'À venir') + '<small>' + ag.length + ' élément' + (ag.length > 1 ? 's' : '') + '</small></h4>' + agHtml + '</div><div class="v4-mini" id="v4Mini"></div></div>';
+  if (grid) grid.insertAdjacentElement('afterend', wrap); else cc.appendChild(wrap);
+  v4MiniMonth = new Date(v4CalDate.getFullYear(), v4CalDate.getMonth(), 1);
+  v4RenderMini();
+}
+const _v4RenderCalendar = renderCalendar;
+renderCalendar = function() {
+  const r = _v4RenderCalendar.apply(this, arguments);
+  try { v4DecorateCalendar(); } catch (e) { console.warn(e); }
+  return r;
+};
+const _v4CalPrev = calPrevMonth, _v4CalNext = calNextMonth, _v4CalToday = calGoToday;
+function v4CalShift(dir) {
+  v4CalDate = new Date(v4CalDate);
+  v4CalDate.setDate(v4CalDate.getDate() + dir * (v4CalMode === 'week' ? 7 : 1));
+  calCurrentMonth = new Date(v4CalDate.getFullYear(), v4CalDate.getMonth(), 1);
+  renderCalendar();
+}
+calPrevMonth = function() { if (v4CalMode === 'month') return _v4CalPrev.apply(this, arguments); v4CalShift(-1); };
+calNextMonth = function() { if (v4CalMode === 'month') return _v4CalNext.apply(this, arguments); v4CalShift(1); };
+calGoToday = function() { v4CalDate = new Date(); v4CalDate.setHours(0, 0, 0, 0); return _v4CalToday.apply(this, arguments); };
+
+/* ---------------------------------------------------------------------
+   25 — Anneau d'annulation sur les toasts, suppression en pixels
+   --------------------------------------------------------------------- */
+function v4WatchToasts() {
+  const stack = document.getElementById('v2Toasts');
+  if (!stack || stack.dataset.v4) return;
+  stack.dataset.v4 = '1';
+  new MutationObserver((muts) => {
+    muts.forEach(m => m.addedNodes.forEach(n => {
+      if (!(n instanceof HTMLElement)) return;
+      const act = n.matches('.act') ? n : n.querySelector && n.querySelector('.act');
+      if (!act || act.querySelector('.v4-ring') || !/annuler/i.test(act.textContent)) return;
+      const toast = act.closest('.v2-toast');
+      const prog = toast && toast.querySelector('.prog');
+      const total = prog ? parseFloat(prog.style.animationDuration) || 3500 : 3500;
+      const born = toast && toast.dataset.v4born ? +toast.dataset.v4born : Date.now();
+      const left = Math.max(300, total - (Date.now() - born));
+      act.insertAdjacentHTML('afterbegin', '<svg class="v4-ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="bg" cx="10" cy="10" r="8" pathLength="100"/><circle class="fg" cx="10" cy="10" r="8" pathLength="100" style="animation-duration:' + left + 'ms"/></svg>');
+    }));
+  }).observe(stack, { childList: true, subtree: true });
+}
+const _v4ShowToast = showToast;
+showToast = function() {
+  const r = _v4ShowToast.apply(this, arguments);
+  const stack = document.getElementById('v2Toasts');
+  if (stack && stack.lastElementChild) stack.lastElementChild.dataset.v4born = Date.now();
+  v4WatchToasts();
+  return r;
+};
+function v4Dissolve(rect, color) {
+  if (V2_REDUCED || !rect || !rect.width) return;
+  const pad = 140;
+  const c = document.createElement('canvas');
+  c.className = 'v4-dissolve';
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = rect.width + pad * 2, H = rect.height + pad * 2;
+  c.width = W * dpr; c.height = H * dpr;
+  c.style.left = (rect.left - pad) + 'px'; c.style.top = (rect.top - pad) + 'px';
+  c.style.width = W + 'px'; c.style.height = H + 'px';
+  document.body.appendChild(c);
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const cs = getComputedStyle(document.documentElement);
+  const base = [cs.getPropertyValue('--bg-3').trim() || '#1c1c28', cs.getPropertyValue('--bg-2').trim() || '#14141d', color || '#a259ff', '#ff3ea5'];
+  const size = Math.max(6, Math.round(Math.sqrt(rect.width * rect.height / 700)));
+  const parts = [];
+  for (let y = 0; y < rect.height; y += size) for (let x = 0; x < rect.width; x += size) {
+    parts.push({ x: x + pad, y: y + pad, vx: 1 + Math.random() * 3.5, vy: -1.5 - Math.random() * 3, d: (x / rect.width) * 260 + Math.random() * 180, c: base[Math.random() < 0.72 ? (Math.random() < 0.5 ? 0 : 1) : (Math.random() < 0.6 ? 2 : 3)] });
+  }
+  const t0 = performance.now();
+  const step = (now) => {
+    const t = now - t0;
+    ctx.clearRect(0, 0, W, H);
+    let alive = false;
+    parts.forEach(p => {
+      const k = Math.max(0, t - p.d) / 16;
+      const a = 1 - Math.min(1, Math.max(0, t - p.d) / 650);
+      if (a <= 0) return;
+      alive = true;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x + p.vx * k, p.y + p.vy * k + 0.04 * k * k, size - 1, size - 1);
+    });
+    if (alive && t < 1600) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
+const _v4DeletePlayer = deletePlayer;
+deletePlayer = async function(id) {
+  const el = document.querySelector('.card[onclick*="\'' + id + '\'"]') || document.querySelector('.v4-row[data-id="' + id + '"]');
+  const rect = el ? el.getBoundingClientRect() : null;
+  const p = players.find(x => x.id === id);
+  const color = p ? v2PlayerColor(p).val : null;
+  const r = await _v4DeletePlayer.apply(this, arguments);
+  if (p && !players.find(x => x.id === id) && rect && rect.bottom > 0 && rect.top < window.innerHeight) v4Dissolve(rect, color);
+  return r;
+};
+
+/* ---------------------------------------------------------------------
+   26 — Mobile : tirer pour rafraîchir
+   --------------------------------------------------------------------- */
+function v4SetupPull() {
+  if (!('ontouchstart' in window)) return;
+  const ind = document.createElement('div');
+  ind.className = 'v4-ptr';
+  ind.setAttribute('aria-hidden', 'true');
+  ind.innerHTML = V4_SVG.refresh;
+  document.body.appendChild(ind);
+  let y0 = null, dy = 0, busy = false;
+  const blocked = (t) => document.querySelector('.modal-overlay.active, .lock-screen.active, .auth-screen.active, .v2-sheet-wrap.open, .search-palette.active') || (t.closest && t.closest('.v2-kanban, .v4-tblwrap, .v2-swipe, input, textarea, select'));
+  document.addEventListener('touchstart', (e) => {
+    if (busy || window.scrollY > 0 || e.touches.length !== 1 || blocked(e.target)) { y0 = null; return; }
+    y0 = e.touches[0].clientY; dy = 0;
+    ind.classList.remove('back', 'ready', 'spin');
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (y0 == null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy <= 0 || window.scrollY > 0) { ind.style.transform = 'translateY(-60px)'; return; }
+    if (e.cancelable) e.preventDefault();
+    const pull = Math.min(130, dy * 0.5);
+    ind.style.transform = 'translateY(' + (pull - 50) + 'px)';
+    ind.querySelector('svg').style.transform = 'rotate(' + (pull * 3) + 'deg)';
+    ind.classList.toggle('ready', pull >= 70);
+  }, { passive: false });
+  document.addEventListener('touchend', () => {
+    if (y0 == null) return;
+    y0 = null;
+    const pull = Math.min(130, dy * 0.5);
+    ind.classList.add('back');
+    if (pull >= 70) {
+      busy = true;
+      ind.classList.add('spin');
+      ind.style.transform = 'translateY(30px)';
+      setTimeout(() => {
+        try { renderAll(); } catch (e) {}
+        ind.style.transform = 'translateY(-60px)';
+        setTimeout(() => { ind.classList.remove('spin', 'ready'); busy = false; }, 350);
+        showToast('Données à jour', 'success');
+      }, 700);
+    } else ind.style.transform = 'translateY(-60px)';
+  });
+}
+
+/* ---------------------------------------------------------------------
+   27 — Palette ⌘K : actions, correspondances surlignées, pied de page
+   --------------------------------------------------------------------- */
+const _v4BuildSearchIndex = buildSearchIndex;
+buildSearchIndex = function() {
+  const items = _v4BuildSearchIndex.apply(this, arguments);
+  const q = ((document.getElementById('searchPaletteInput') || {}).value || '').trim().toLowerCase();
+  const act = (label, meta, ic, fn, extra) => ({ type: 'action', label, meta, fallbackInit: ic, id: 'act:' + label, searchText: (extra || '') + ' action', action: fn });
+  const base = [
+    act('Ajouter un joueur', 'Action · nouveau profil', '+', () => { switchTab('players'); openAddModal(); }, 'nouveau créer'),
+    act('Nouvelle négociation', 'Action · pipeline', '+', () => { switchTab('orgs'); openNegFormModal(); }, 'négo offre'),
+    act('Comparer des joueurs', 'Action · radar', '⇄', () => openCompareModal(), 'comparateur'),
+    act('Changer de thème', 'Action · clair / sombre', '☾', () => toggleTheme(), 'thème sombre clair dark light'),
+    act('Revoir la visite guidée', 'Aide', '?', () => v4StartTour(true), 'tour aide découvrir'),
+  ].concat(Object.keys(V4_TAB_LABELS).map(t => act('Aller à : ' + V4_TAB_LABELS[t], 'Navigation', '↗', () => switchTab(t), 'onglet vue')));
+  const perPlayer = [];
+  if (q) {
+    players.filter(p => (p.pseudo || '').toLowerCase().includes(q)).slice(0, 3).forEach(p => {
+      perPlayer.push(act('Saisir un PR pour ' + p.pseudo, 'Action · Données', '↑', () => { switchTab('data'); setTimeout(() => { openDataModal(p.id); setTimeout(() => { const i = document.getElementById('newRankValue'); if (i) i.focus(); }, 150); }, 80); }, 'pr ranking'));
+      const other = players.find(x => x.id !== p.id);
+      if (other) perPlayer.push(act('Comparer ' + p.pseudo + ' avec…', 'Action · comparateur', '⇄', () => { openCompareModal(); comparePicks = [p.id, other.id, '']; renderCompareContent(); }, 'comparer'));
+    });
+  }
+  return q ? perPlayer.concat(items, base) : base.slice(0, 4).concat(items);
+};
+const _v4RenderSearchResults = renderSearchPaletteResults;
+renderSearchPaletteResults = function(q) {
+  const r = _v4RenderSearchResults.apply(this, arguments);
+  const box = document.getElementById('searchPaletteResults');
+  if (!box) return r;
+  box.querySelectorAll('.sp-group').forEach(g => { if (g.textContent === 'Autres') g.textContent = 'Actions'; });
+  box.querySelectorAll('.sp-result').forEach(el => {
+    const it = searchPaletteResults[+el.dataset.i];
+    if (it && it.type === 'action') el.classList.add('v4-act');
+  });
+  const needle = String(q || '').trim();
+  if (needle) {
+    const re = new RegExp('(' + needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    box.querySelectorAll('.sp-result .ttl, .sp-result .meta').forEach(el => {
+      el.innerHTML = v2Esc(el.textContent).replace(re, '<mark class="v4-hl-m">$1</mark>');
+    });
+  }
+  return r;
+};
+
+/* ---------------------------------------------------------------------
+   27 — Visite guidée (première visite)
+   --------------------------------------------------------------------- */
+let v4Tour = null;
+function v4Visible(el) {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+}
+function v4TourSteps() {
+  const mob = v4Mobile();
+  return [
+    { el: mob ? '#v2BottomNav' : '.tabs-row', t: 'Ta navigation', d: mob ? 'Passe d\'une vue à l\'autre depuis ce dock. « Plus » ouvre le reste.' : 'Toutes tes vues sont ici. Ctrl/⌘ B réduit la barre pour gagner de la place.' },
+    { el: '#v4Island', t: 'L\'alerte la plus urgente', d: 'Un contrat qui se termine, une relance à faire : l\'îlot l\'affiche. Clique dessus pour agir directement.' },
+    { el: '.v4-search', t: 'Tout retrouver', d: '⌘K (ou /) ouvre la recherche : joueurs, notes, négos et actions rapides comme « Saisir un PR ».' },
+    { el: '#notifBtn', t: 'Tes rappels', d: 'Les alertes et rappels arrivent ici. Tu peux aussi changer de thème juste à côté.' },
+  ].filter(s => v4Visible(document.querySelector(s.el)));
+}
+function v4CanTour() {
+  if (document.querySelector('.modal-overlay.active, .lock-screen.active, .auth-screen.active, .v4-intro, .v4-tour-tip')) return false;
+  const mb = document.getElementById('morningBriefing');
+  if (mb && getComputedStyle(mb).display !== 'none' && getComputedStyle(mb).visibility !== 'hidden' && mb.getBoundingClientRect().height > 0) return false;
+  return true;
+}
+function v4StartTour(force) {
+  if (v4Tour) return;
+  const steps = v4TourSteps();
+  if (!steps.length) return;
+  const spot = document.createElement('div');
+  spot.className = 'v4-tour-spot';
+  const tip = document.createElement('div');
+  tip.className = 'v4-tour-tip';
+  tip.setAttribute('role', 'dialog');
+  tip.setAttribute('aria-modal', 'true');
+  tip.setAttribute('aria-label', 'Visite guidée');
+  document.body.append(spot, tip);
+  v4Tour = { i: 0, steps, spot, tip };
+  const onKey = (e) => {
+    if (!v4Tour) return;
+    if (e.key === 'Escape') v4EndTour();
+    else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); v4TourGo(v4Tour.i + 1); }
+    else if (e.key === 'ArrowLeft') v4TourGo(Math.max(0, v4Tour.i - 1));
+  };
+  v4Tour.onKey = onKey;
+  v4Tour.onResize = () => v4TourGo(v4Tour.i);
+  document.addEventListener('keydown', onKey, true);
+  window.addEventListener('resize', v4Tour.onResize);
+  v4TourGo(0);
+}
+function v4TourGo(i) {
+  if (!v4Tour) return;
+  const { steps, spot, tip } = v4Tour;
+  if (i >= steps.length) { v4EndTour(); return; }
+  v4Tour.i = i;
+  const s = steps[i];
+  const el = document.querySelector(s.el);
+  if (!el) { v4EndTour(); return; }
+  const r = el.getBoundingClientRect();
+  const pad = 8;
+  spot.style.left = (r.left - pad) + 'px'; spot.style.top = (r.top - pad) + 'px';
+  spot.style.width = (r.width + pad * 2) + 'px'; spot.style.height = (r.height + pad * 2) + 'px';
+  tip.innerHTML = '<div class="stp">Étape ' + (i + 1) + ' sur ' + steps.length + '</div><h4>' + v2Esc(s.t) + '</h4><p>' + v2Esc(s.d) + '</p>' +
+    '<div class="dots">' + steps.map((_, k) => '<i class="' + (k === i ? 'on' : '') + '"></i>').join('') + '</div>' +
+    '<div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-a="skip">Passer</button><button type="button" class="btn btn-primary btn-sm" data-a="next">' + (i === steps.length - 1 ? 'Terminer' : 'Suivant') + '</button></div>';
+  tip.querySelector('[data-a="skip"]').onclick = v4EndTour;
+  tip.querySelector('[data-a="next"]').onclick = () => v4TourGo(i + 1);
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = r.left + r.width / 2 - tw / 2;
+  let top = r.bottom + 18;
+  if (r.width > window.innerWidth * 0.5 || r.height > window.innerHeight * 0.5) {
+    // grande cible (barre latérale) : bulle à côté
+    if (r.right + 18 + tw < window.innerWidth) { left = r.right + 18; top = r.top + 40; }
+  }
+  if (top + th > window.innerHeight - 12) top = r.top - th - 18;
+  left = Math.max(12, Math.min(window.innerWidth - tw - 12, left));
+  top = Math.max(12, top);
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  tip.querySelector('[data-a="next"]').focus();
+}
+function v4EndTour() {
+  if (!v4Tour) return;
+  document.removeEventListener('keydown', v4Tour.onKey, true);
+  window.removeEventListener('resize', v4Tour.onResize);
+  v4Tour.spot.remove(); v4Tour.tip.remove();
+  v4Tour = null;
+  try { localStorage.setItem('v4_tour_done', '1'); } catch (e) {}
+}
+function v4MaybeTour() {
+  try { if (localStorage.getItem('v4_tour_done')) return; } catch (e) { return; }
+  let tries = 0;
+  const tick = () => {
+    if (++tries > 40) return;
+    if (v4CanTour()) v4StartTour(); else setTimeout(tick, 1500);
+  };
+  setTimeout(tick, 2200);
+}
+
+/* ---------------------------------------------------------------------
+   27 — Écran d'accueil (une fois par session)
+   --------------------------------------------------------------------- */
+(function v4Intro() {
+  let seen = false;
+  try { seen = sessionStorage.getItem('v4_intro') === '1'; sessionStorage.setItem('v4_intro', '1'); } catch (e) { seen = true; }
+  if (seen || V2_REDUCED) return;
+  const ov = document.createElement('div');
+  ov.className = 'v4-intro';
+  ov.setAttribute('aria-hidden', 'true');
+  ov.innerHTML = '<div class="w"><i></i><span>Bonjour</span></div><div class="pb"><i></i></div>';
+  document.body.appendChild(ov);
+  const words = ['Bonjour', 'Hello', 'Hola', 'Ciao', 'Shayex'];
+  let k = 0;
+  const span = ov.querySelector('.w span');
+  const iv = setInterval(() => {
+    k++;
+    if (k >= words.length) { clearInterval(iv); return; }
+    span.textContent = words[k];
+    span.style.animation = 'none'; void span.offsetWidth; span.style.animation = '';
+  }, 280);
+  setTimeout(() => { ov.classList.add('out'); }, 1450);
+  setTimeout(() => { clearInterval(iv); ov.remove(); }, 2200);
+  ov.addEventListener('click', () => { ov.classList.add('out'); setTimeout(() => ov.remove(), 700); });
+})();
+
+/* ---------------------------------------------------------------------
+   28 — PIN en cases, ciel étoilé, effets de victoire
+   --------------------------------------------------------------------- */
+let v4PinPrev = 0;
+renderPinDots = function() {
+  const dots = document.getElementById('pinDots');
+  if (!dots) return;
+  dots.classList.add('v4-otp');
+  dots.setAttribute('role', 'status');
+  dots.setAttribute('aria-label', pinBuffer.length + ' chiffre' + (pinBuffer.length > 1 ? 's' : '') + ' sur 4');
+  const len = pinBuffer.length;
+  dots.innerHTML = '';
+  for (let i = 0; i < 4; i++) {
+    const d = document.createElement('div');
+    d.className = 'pin-dot' + (i < len ? ' filled' : '') + (i === len ? ' cur' : '') + (i === len - 1 && len > v4PinPrev ? ' pop' : '');
+    if (i < len) d.innerHTML = '<i></i>';
+    dots.appendChild(d);
+  }
+  v4PinPrev = len;
+};
+function v4Stars(host) {
+  if (!host || host.querySelector('.v4-stars')) return;
+  const box = document.createElement('div');
+  box.className = 'v4-stars';
+  box.setAttribute('aria-hidden', 'true');
+  const sh = (n) => Array.from({ length: n }, () => {
+    const x = Math.round(Math.random() * 2000), y = Math.round(Math.random() * 1400);
+    const a = (0.3 + Math.random() * 0.7).toFixed(2);
+    const c = Math.random() < 0.15 ? '255,62,165' : Math.random() < 0.15 ? '34,211,238' : '255,255,255';
+    return x + 'px ' + y + 'px 0 ' + (Math.random() < 0.2 ? '1px' : '0') + ' rgba(' + c + ',' + a + ')';
+  }).join(',');
+  box.innerHTML = '<i class="sf" style="box-shadow:' + sh(110) + '"></i><i class="sf b" style="box-shadow:' + sh(70) + '"></i>' +
+    '<i class="sh" style="left:78%;top:8%;animation-delay:1s"></i><i class="sh" style="left:58%;top:2%;animation-delay:4.2s"></i><i class="sh" style="left:96%;top:30%;animation-delay:6.1s"></i>';
+  host.insertBefore(box, host.firstChild);
+}
+let v4LastCash = 0;
+const _v4SubmitPerformance = submitPerformance;
+submitPerformance = function() {
+  v4LastCash = Number((document.getElementById('newPerfCash') || {}).value) || 0;
+  return _v4SubmitPerformance.apply(this, arguments);
+};
+function v4Sparkles(rect, n) {
+  if (V2_REDUCED || !rect) return;
+  const cols = ['#ffd23d', '#ff3ea5', '#22d3ee', '#a259ff', '#39ff84'];
+  for (let i = 0; i < (n || 12); i++) {
+    const s = document.createElement('span');
+    s.className = 'v4-spark';
+    s.innerHTML = V4_SVG.star;
+    const x = rect.left + Math.random() * rect.width, y = rect.top + Math.random() * rect.height;
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.style.setProperty('--c', cols[i % cols.length]);
+    s.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    s.style.setProperty('--dy', (-20 - Math.random() * 50) + 'px');
+    s.style.animationDelay = (Math.random() * 250) + 'ms';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1400);
+  }
+}
+function v4Victory(message, cash) {
+  if (V2_REDUCED) return;
+  document.querySelectorAll('.v4-vic').forEach(e => e.remove());
+  const ov = document.createElement('div');
+  ov.className = 'v4-vic';
+  ov.setAttribute('role', 'alert');
+  const target = cash > 0 ? '+' + fmtMoney(cash) : '';
+  ov.innerHTML = '<div><div class="g" data-t="VICTOIRE">VICTOIRE</div><div class="sub">' + v2Esc(message) + '</div>' + (target ? '<div class="cash">' + v2Esc(target) + '</div>' : '') + '</div>';
+  const cols = ['#ffd23d', '#ff3ea5', '#22d3ee', '#a259ff'];
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span');
+    s.className = 'v4-spark';
+    s.innerHTML = V4_SVG.star;
+    s.style.left = (8 + Math.random() * 84) + '%'; s.style.top = (12 + Math.random() * 76) + '%';
+    s.style.setProperty('--c', cols[i % cols.length]);
+    s.style.setProperty('--d', (Math.random() * 1.4).toFixed(2) + 's');
+    s.style.setProperty('--dy', (-10 - Math.random() * 30) + 'px');
+    ov.appendChild(s);
+  }
+  document.body.appendChild(ov);
+  const cashEl = ov.querySelector('.cash');
+  if (cashEl) {
+    const digits = '0123456789';
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / 1100);
+      cashEl.textContent = target.split('').map((ch, i) => /\d/.test(ch) && i / target.length > k ? digits[Math.floor(Math.random() * 10)] : ch).join('');
+      if (k < 1 && cashEl.isConnected) requestAnimationFrame(step); else cashEl.textContent = target;
+    };
+    requestAnimationFrame(step);
+  }
+  const close = () => { if (!ov.isConnected) return; ov.classList.add('out'); setTimeout(() => ov.remove(), 420); };
+  ov.addEventListener('click', close);
+  setTimeout(close, 3000);
+}
+const _v4Celebrate = v2Celebrate;
+v2Celebrate = function(title, message) {
+  const r = _v4Celebrate.apply(this, arguments);
+  try {
+    if (/^Victoire/i.test(title || '')) v4Victory(message, v4LastCash);
+    else if (/record/i.test(title || '')) {
+      const t = document.querySelector('#v2Toasts .v2-toast:last-child');
+      if (t) setTimeout(() => v4Sparkles(t.getBoundingClientRect(), 14), 120);
+    }
+  } catch (e) {}
+  return r;
+};
+
+/* ---------------------------------------------------------------------
+   Branchements
+   --------------------------------------------------------------------- */
+const _v4SwitchTab = switchTab;
+switchTab = function(name) {
+  const r = _v4SwitchTab.apply(this, arguments);
+  v4UpdateCrumb();
+  v4UpdateBasket();
+  try { v4RenderIsland(); } catch (e) {}
+  const peek = document.getElementById('v4Peek');
+  if (peek) peek.classList.remove('on');
+  return r;
+};
+const _v4RenderPlayersGrid = renderPlayersGrid;
+renderPlayersGrid = function() {
+  const r = _v4RenderPlayersGrid.apply(this, arguments);
+  try { v4DecoratePlayers(); v4RenderIsland(); } catch (e) { console.warn(e); }
+  v4UpdateCounts();
+  return r;
+};
+const _v4RenderDashboard = renderDashboard;
+renderDashboard = function() {
+  const r = _v4RenderDashboard.apply(this, arguments);
+  try { v4DecorateDashboard(); v4RenderIsland(); } catch (e) { console.warn(e); }
+  return r;
+};
+const _v4UpdateNotifications = updateNotifications;
+updateNotifications = function() {
+  const r = _v4UpdateNotifications.apply(this, arguments);
+  try { v4RenderIsland(); } catch (e) { console.warn(e); }
+  return r;
+};
+const _v4RenderAll = renderAll;
+renderAll = function() {
+  const r = _v4RenderAll.apply(this, arguments);
+  try { v4RenderIsland(); v4UpdateCounts(); } catch (e) { console.warn(e); }
+  return r;
+};
+setInterval(() => { try { v4RenderIsland(); } catch (e) {} }, 60000);
+const _v4ApplyTheme = applyTheme;
+applyTheme = function() {
+  const r = _v4ApplyTheme.apply(this, arguments);
+  v4SyncTheme();
+  return r;
+};
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && (e.key === 'b' || e.key === 'B')) {
+    const tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable)) return;
+    if (!v4Desktop()) return;
+    e.preventDefault();
+    v4ToggleSide();
+  }
+});
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.v4-seg').forEach(v4MoveSegPill);
+});
+
+function v4Init() {
+  try { v4SetupShell(); } catch (e) { console.warn(e); }
+  try { v4SetupDots(); } catch (e) { console.warn(e); }
+  try { v4SetupPeek(); } catch (e) { console.warn(e); }
+  try { v4SetupForms(); } catch (e) { console.warn(e); }
+  try { v4SetupSlide(); } catch (e) { console.warn(e); }
+  try { v4SetupPull(); } catch (e) { console.warn(e); }
+  try { v4Stars(document.getElementById('lockScreen')); v4Stars(document.getElementById('authScreen')); } catch (e) { console.warn(e); }
+  try { v4SetupPlayersToolbar(); } catch (e) { console.warn(e); }
+  v4MaybeTour();
+}
+v4Init();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { try { v4RenderIsland(); v4UpdateCounts(); } catch (e) {} });
 
 /* ============================================================
    INIT
