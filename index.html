@@ -4456,6 +4456,98 @@
     .v6-ev, .v2-hero-banner.v6-ban, .v6-ghost .sp { animation: none !important; }
     .header.v6-sticky, .header.v6-sticky *, .header.v6-sticky::before, .v6-ghost { transition: none !important; }
   }
+
+/* ===================== V7 : lot 6 — glisser vers une orga, bord lumineux, pastilles qui glissent, titres, sons ===================== */
+  /* 59 — Glisser un joueur sur une orga */
+  body.v7-dragging, body.v7-dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+  .v7-src { opacity: .4; transform: scale(.97); transition: opacity .2s, transform .2s; }
+  .v7-ghost { position: fixed; left: 0; top: 0; z-index: 3200; pointer-events: none; display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 7px; border-radius: 14px;
+    background: color-mix(in srgb, var(--bg-2) 92%, transparent); border: 1px solid var(--border-strong); color: var(--text); font-weight: 600; font-size: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(162,89,255,.25), 0 0 24px rgba(162,89,255,.25); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
+  .v7-ghost .av, .v7-dock-it .av, .v7-dock-h .av { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: 0 0 auto; font-size: 11px; font-weight: 800; color: #fff; overflow: hidden; background: var(--bg-3); }
+  .v7-ghost .av img, .v7-dock-it .av img { width: 100%; height: 100%; object-fit: cover; }
+  .v7-dock-wrap { position: fixed; inset: 0; z-index: 3100; pointer-events: none; }
+  .v7-dock-wrap.pick { pointer-events: auto; background: rgba(5,5,10,.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: v7Fade .25s both; }
+  .v7-dock { position: absolute; right: 20px; top: 50%; width: 290px; max-height: min(74vh, 620px); display: flex; flex-direction: column; pointer-events: auto;
+    transform: translateY(-50%); border-radius: 20px; background: color-mix(in srgb, var(--bg-1) 94%, transparent); border: 1px solid var(--border-strong);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 40px rgba(162,89,255,.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); animation: v7DockIn .4s cubic-bezier(.3,1.25,.5,1) both; }
+  .v7-dock-wrap.out .v7-dock { animation: v7DockOut .22s ease-in both; }
+  .v7-dock-wrap.pick.out { animation: v7Fade .22s reverse both; }
+  .v7-dock-h { display: flex; align-items: flex-start; gap: 10px; padding: 16px 16px 10px; }
+  .v7-dock-h b { display: block; font-size: 14px; font-weight: 700; }
+  .v7-dock-h small { display: block; font-size: 12px; color: var(--text-mute); margin-top: 2px; }
+  .v7-dock-h .x { margin-left: auto; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text-dim); cursor: pointer; display: grid; place-items: center; }
+  .v7-dock-list { list-style: none; margin: 0; padding: 4px 10px 12px; display: grid; gap: 6px; overflow-y: auto; }
+  .v7-dock-it { font: inherit; width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; min-height: 50px; border-radius: 13px; text-align: left; cursor: pointer;
+    border: 1.5px dashed var(--border-strong); background: var(--bg-2); color: var(--text); transition: border-color .15s, background .15s, transform .25s cubic-bezier(.3,1.4,.5,1); }
+  .v7-dock-it span.t { display: grid; min-width: 0; }
+  .v7-dock-it span.t b { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v7-dock-it span.t small { font-size: 11.5px; color: var(--text-mute); }
+  .v7-dock-it span.t small.go { color: var(--neon-cyan); }
+  .v7-dock-it span.t small.cur { color: var(--neon-green); }
+  .v7-dock-it:hover, .v7-dock-it:focus-visible, .v7-dock-it.over { border-style: solid; border-color: var(--neon-pink); background: color-mix(in srgb, var(--neon-pink) 9%, var(--bg-2)); }
+  .v7-dock-it.over { transform: scale(1.03); }
+  .v7-dock-it.other { background: transparent; color: var(--text-dim); }
+  .v7-dock-it.other .av { background: none; border: 1.5px dashed var(--border-strong); color: var(--text-dim); font-size: 16px; }
+  .v7-dock-it.hit { border-style: solid; border-color: var(--neon-green); background: color-mix(in srgb, var(--neon-green) 10%, var(--bg-2)); }
+  .v7-dock-empty { font-size: 12.5px; color: var(--text-mute); padding: 2px 6px 8px; }
+  @keyframes v7DockIn { from { opacity: 0; transform: translate(30px, -50%) scale(.96); } }
+  @keyframes v7DockOut { to { opacity: 0; transform: translate(30px, -50%) scale(.97); } }
+  @keyframes v7Fade { from { opacity: 0; } }
+  @media (max-width: 700px) {
+    .v7-dock { left: 12px; right: 12px; top: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: 70vh; transform: none; animation-name: v7SheetIn; }
+    .v7-dock-wrap.out .v7-dock { animation-name: v7SheetOut; }
+    @keyframes v7SheetIn { from { transform: translateY(40px); opacity: 0; } }
+    @keyframes v7SheetOut { to { transform: translateY(40px); opacity: 0; } }
+  }
+
+  /* 64 — Bord lumineux qui suit la souris */
+  .v7-rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .35s;
+    padding: 1.5px; background: radial-gradient(var(--v7r, 260px) circle at var(--rx, -999px) var(--ry, -999px), rgba(255,62,165,.95), rgba(162,89,255,.55) 35%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .v7-rim.on { opacity: 1; }
+  :root[data-theme="light"] .v7-rim { background: radial-gradient(var(--v7r, 260px) circle at var(--rx, -999px) var(--ry, -999px), rgba(219,39,119,.75), rgba(124,58,237,.45) 35%, transparent 70%); }
+  body.v7-rims .v2-halo::after { display: none; }
+
+  /* 65 — Pastilles qui glissent */
+  .v7-gl-on > :not(.v7-gl) { position: relative; z-index: 1; }
+  .v7-gl { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; will-change: transform; transition: opacity .2s; }
+  .v7-gl.grad { background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); box-shadow: 0 0 14px rgba(162,89,255,.35); }
+  .v7-gl.soft { background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .v7-gl.dock { background: rgba(162,89,255,.16); }
+  :root[data-theme="light"] .v7-gl.dock { background: rgba(124,58,237,.10); }
+  .v7-gl-on > .chart-range-btn.active, .v7-gl-on > .filter-chip.active { background: transparent; box-shadow: none; border-color: transparent; }
+  .v7-gl-on.v2-seg > button.on, .v7-gl-on.v2-race-speed > button.on { background: transparent; box-shadow: none; border-color: transparent; }
+  .v7-gl-on > .v2-bn.on::before { display: none; }
+  .v7-gl-on > .filter-chip, .v7-gl-on > .chart-range-btn { transition: color .2s, border-color .2s, background-color .15s; }
+  .v7-gl-on.v7-gl-anim > .filter-chip { background: transparent; }
+
+  /* Mobile : la carte reste opaque pour ne pas laisser voir les actions de balayage cachées dessous */
+  body.v2-fx .v2-swipe > .card { background: linear-gradient(180deg, var(--bg-2), var(--bg-1)); }
+
+  /* Thème clair : encadrés des cartes joueurs et compteurs des filtres lisibles (ils restaient gris foncé) */
+  :root[data-theme="light"] .card-meta, :root[data-theme="light"] .contract-strip:not(.expired):not(.warning):not(.indefinite) { background: rgba(20,20,40,0.035); }
+  :root[data-theme="light"] .filter-chip:not(.active) .count { background: rgba(20,20,40,0.07); color: var(--text-dim); }
+  :root[data-theme="light"] .v7-dock-it .av { color: var(--text); }
+
+  /* 66 — Titres qui se révèlent */
+  .v7-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .v7-ch { display: inline-block; white-space: pre; animation: v7Rise .6s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i) * 28ms); }
+  .v7-wd { display: inline-block; animation: v7Rise .7s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i) * 90ms); }
+  .v7-sub { animation: v7Up .55s .35s both; }
+  @keyframes v7Rise { from { opacity: 0; transform: translateY(.55em) rotate(5deg); filter: blur(5px); } }
+  @keyframes v7Up { from { opacity: 0; transform: translateY(6px); } }
+
+  /* 69 — Sons */
+  .v7-vol { display: flex; align-items: center; gap: 10px; }
+  .v7-vol input { width: 140px; accent-color: var(--neon-pink); }
+  .v7-vol input:disabled { opacity: .4; }
+  .switch:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v7-ch, .v7-wd, .v7-sub, .v7-dock, .v7-dock-wrap { animation: none !important; }
+    .v7-rim, .v7-src, .v7-dock-it { transition: none !important; }
+  }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -16367,6 +16459,553 @@ renderDashboard = function() {
   try { v6SetupHeader(); } catch (e) { console.error(e); }
   try { v6DecorateDashboard(); } catch (e) {}
 })();
+
+
+/* =====================================================================
+   V7 — LOT 6 : glisser un joueur sur une orga, bord lumineux,
+   pastilles qui glissent, titres qui se révèlent, sons d'interface
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   59 — Glisser un joueur sur une orga (souris) ou « Proposer à une orga »
+   --------------------------------------------------------------------- */
+const V7_DRAG_SRC = '#grid .card[onclick*="openDetail"], #view-players .v4-row[data-id]';
+const v7Drag = { st: null };
+
+function v7PidOf(el) {
+  if (el.dataset && el.dataset.id) return el.dataset.id;
+  const m = (el.getAttribute('onclick') || '').match(/openDetail\('([^']+)'\)/);
+  return m ? m[1] : null;
+}
+function v7Initials(s) { return String(s || '?').replace(/[^\p{L}\p{N} ]/gu, '').trim().slice(0, 2).toUpperCase() || '?'; }
+function v7PlayerAv(p) {
+  const c = v2PlayerColor(p).val;
+  return '<span class="av" style="background:' + c + '">' + (p.photo ? '<img src="' + escapeAttr(p.photo) + '" alt="">' : v2Esc(v7Initials(p.pseudo))) + '</span>';
+}
+function v7OrgChoices(p) {
+  const map = new Map();
+  const add = (name, logo, saved) => {
+    const k = String(name || '').trim().toLowerCase();
+    if (!k) return;
+    const cur = map.get(k);
+    if (cur) { if (logo && !cur.logo) cur.logo = logo; if (saved) cur.saved = true; return; }
+    map.set(k, { name: String(name).trim(), logo: logo || '', saved: !!saved });
+  };
+  orgs.forEach(o => add(o.name, o.logo, true));
+  negotiations.forEach(n => add(n.orgName));
+  players.forEach(x => add(x.organization, x.orgLogo));
+  return [...map.values()].map(o => {
+    const lc = o.name.toLowerCase();
+    const neg = negotiations.find(n => n.playerId === p.id && n.status === 'pending' && String(n.orgName || '').trim().toLowerCase() === lc);
+    const cur = String(p.organization || '').trim().toLowerCase() === lc;
+    return Object.assign(o, { neg, cur, rank: neg ? 0 : cur ? 3 : o.saved ? 1 : 2 });
+  }).sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, 'fr'));
+}
+function v7DockHtml(p, mode) {
+  const list = v7OrgChoices(p);
+  const items = list.map(o => {
+    const sub = o.neg ? '<small class="go">Négo en cours · l\'ouvrir</small>' : o.cur ? '<small class="cur">Son orga actuelle</small>' : '<small>Nouvelle négo</small>';
+    const av = '<span class="av" style="background:var(--bg-3)">' + (o.logo ? '<img src="' + escapeAttr(o.logo) + '" alt="">' : v2Esc(v7Initials(o.name))) + '</span>';
+    return '<li><button type="button" class="v7-dock-it" data-org="' + escapeAttr(o.name) + '">' + av + '<span class="t"><b>' + v2Esc(o.name) + '</b>' + sub + '</span></button></li>';
+  }).join('');
+  return '<div class="v7-dock" role="dialog" aria-modal="' + (mode === 'pick') + '" aria-labelledby="v7DockT">' +
+    '<div class="v7-dock-h">' + v7PlayerAv(p) + '<div><b id="v7DockT">' + (mode === 'pick' ? 'Proposer ' + v2Esc(p.pseudo) + ' à…' : 'Lâche ' + v2Esc(p.pseudo) + ' sur une orga') + '</b><small>' + (mode === 'pick' ? 'Choisis l\'orga : la négo s\'ouvre déjà remplie.' : 'La négo s\'ouvre déjà remplie. Échap pour annuler.') + '</small></div>' +
+    (mode === 'pick' ? '<button type="button" class="x" aria-label="Fermer" data-x="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' : '') + '</div>' +
+    '<ul class="v7-dock-list">' + (list.length ? '' : '<li class="v7-dock-empty">Aucune orga enregistrée pour l\'instant.</li>') + items +
+    '<li><button type="button" class="v7-dock-it other" data-org=""><span class="av">+</span><span class="t"><b>Autre orga…</b><small>Saisir le nom dans le formulaire</small></span></button></li></ul></div>';
+}
+function v7DockOpen(pid, mode) {
+  v7DockClose(true);
+  const p = players.find(x => x.id === pid);
+  if (!p) return null;
+  const w = document.createElement('div');
+  w.className = 'v7-dock-wrap' + (mode === 'pick' ? ' pick' : '');
+  w.id = 'v7Dock';
+  w.dataset.pid = pid;
+  w.innerHTML = v7DockHtml(p, mode);
+  document.body.appendChild(w);
+  if (mode === 'pick') {
+    v7Drag.ret = document.activeElement;
+    w.addEventListener('click', e => {
+      if (e.target === w || e.target.closest('[data-x]')) { v7DockClose(); return; }
+      const it = e.target.closest('.v7-dock-it');
+      if (it) v7DockChoose(it);
+    });
+    const first = w.querySelector('.v7-dock-it');
+    if (first) setTimeout(() => first.focus({ preventScroll: true }), 40);
+  }
+  return w;
+}
+function v7DockClose(now) {
+  const w = document.getElementById('v7Dock');
+  if (!w) return;
+  w.id = '';
+  if (now || V2_REDUCED) { w.remove(); return; }
+  w.classList.add('out');
+  setTimeout(() => w.remove(), 230);
+  if (v7Drag.ret && document.contains(v7Drag.ret)) { try { v7Drag.ret.focus({ preventScroll: true }); } catch (e) {} }
+  v7Drag.ret = null;
+}
+function v7DockChoose(it) {
+  const w = it.closest('.v7-dock-wrap');
+  const pid = w && w.dataset.pid;
+  it.classList.add('hit');
+  setTimeout(() => { v7DockClose(); v7NegFor(pid, it.dataset.org || ''); }, V2_REDUCED ? 0 : 220);
+}
+function v7NegFor(pid, orgName) {
+  if (!pid) return;
+  const lc = String(orgName || '').trim().toLowerCase();
+  const ex = lc && negotiations.find(n => n.playerId === pid && n.status === 'pending' && String(n.orgName || '').trim().toLowerCase() === lc);
+  if (typeof closeDetailModal === 'function') { try { closeDetailModal(); } catch (e) {} }
+  if (ex) { openNegFormModal(ex.id); return; }
+  openNegFormModal();
+  const ps = document.getElementById('negPlayerId'), on = document.getElementById('negOrgName');
+  if (ps) { ps.value = pid; ps.dispatchEvent(new Event('change', { bubbles: true })); }
+  if (on && orgName) { on.value = orgName; on.dispatchEvent(new Event('input', { bubbles: true })); }
+  setTimeout(() => { const f = document.getElementById(orgName ? 'negContactPerson' : 'negOrgName'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {} }, 120);
+}
+function v7DragStart(src, pid, e) {
+  const p = players.find(x => x.id === pid);
+  if (!p) return null;
+  const g = document.createElement('div');
+  g.className = 'v7-ghost';
+  g.innerHTML = v7PlayerAv(p) + v2Esc(p.pseudo);
+  document.body.appendChild(g);
+  document.body.classList.add('v7-dragging');
+  src.classList.add('v7-src');
+  try { window.getSelection().removeAllRanges(); } catch (er) {}
+  const dock = v7DockOpen(pid, 'drag');
+  const st = { src, pid, g, dock, over: null, x: e.clientX, y: e.clientY, vx: 0 };
+  v7DragMove(st, e);
+  return st;
+}
+function v7DragMove(st, e) {
+  st.vx = st.vx * .6 + (e.clientX - st.x) * .4;
+  st.x = e.clientX; st.y = e.clientY;
+  const rot = Math.max(-10, Math.min(10, st.vx * .8));
+  st.g.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY - 18) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const it = el && el.closest('#v7Dock .v7-dock-it');
+  if (it !== st.over) {
+    if (st.over) st.over.classList.remove('over');
+    st.over = it;
+    if (it) it.classList.add('over');
+  }
+}
+function v7DragEnd(st, cancel) {
+  document.body.classList.remove('v7-dragging');
+  st.src.classList.remove('v7-src');
+  const it = !cancel && st.over;
+  if (it) {
+    const r = it.getBoundingClientRect();
+    if (!V2_REDUCED) {
+      st.g.style.transition = 'transform .28s cubic-bezier(.3,1,.5,1), opacity .28s';
+      st.g.style.transform = 'translate(' + (r.left + 12) + 'px,' + (r.top + r.height / 2 - 18) + 'px) scale(.5)';
+      st.g.style.opacity = '0';
+      setTimeout(() => st.g.remove(), 300);
+    } else st.g.remove();
+    v7DockChoose(it);
+  } else {
+    st.g.remove();
+    v7DockClose();
+  }
+}
+document.addEventListener('pointerdown', e => {
+  if (!V2_FINE_POINTER || e.pointerType !== 'mouse' || e.button !== 0 || v7Drag.st) return;
+  const src = e.target.closest(V7_DRAG_SRC);
+  if (!src) return;
+  const inner = e.target.closest('button, a, input, select, textarea, label, [role="checkbox"], [onclick]');
+  if (inner && inner !== src) return;
+  const pid = v7PidOf(src);
+  if (!pid) return;
+  const sx = e.clientX, sy = e.clientY;
+  const move = ev => {
+    if (!v7Drag.st) {
+      if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
+      v7Drag.st = v7DragStart(src, pid, ev);
+      if (!v7Drag.st) return done();
+    }
+    ev.preventDefault();
+    v7DragMove(v7Drag.st, ev);
+  };
+  const up = ev => {
+    const st = v7Drag.st;
+    done();
+    if (!st) return;
+    // la carte ne doit pas s'ouvrir au relâchement
+    const block = c => { c.stopPropagation(); c.preventDefault(); };
+    window.addEventListener('click', block, { capture: true, once: true });
+    setTimeout(() => window.removeEventListener('click', block, { capture: true }), 60);
+    v7DragEnd(st, ev.type === 'pointercancel');
+  };
+  const key = ev => { if (ev.key === 'Escape' && v7Drag.st) { const st = v7Drag.st; done(); v7DragEnd(st, true); } };
+  function done() {
+    v7Drag.st = null;
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+    window.removeEventListener('keydown', key, true);
+  }
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+  window.addEventListener('keydown', key, true);
+});
+document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest(V7_DRAG_SRC)) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const w = document.getElementById('v7Dock');
+  if (w && w.classList.contains('pick')) { e.stopPropagation(); v7DockClose(); }
+}, true);
+
+// Dans la fiche : bouton « Proposer à une orga » (clavier, mobile, ou sans glisser)
+const _v7OpenDetail = openDetail;
+openDetail = function(id) {
+  const r = _v7OpenDetail.apply(this, arguments);
+  try {
+    const detail = document.getElementById('detailModal');
+    const acts = detail ? detail.querySelectorAll('.modal-actions') : [];
+    const box = acts[acts.length - 1];
+    if (box && !box.querySelector('.v7-prop')) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-ghost v7-prop';
+      b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/></svg> Proposer à une orga';
+      b.onclick = () => v7DockOpen(id, 'pick');
+      const rep = box.querySelector('.v6-rep-d');
+      box.insertBefore(b, rep ? rep.nextSibling : box.firstChild);
+    } else if (box) {
+      box.querySelector('.v7-prop').onclick = () => v7DockOpen(id, 'pick');
+    }
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+// Petite astuce, une seule fois, la première fois qu'on ouvre les joueurs sur ordinateur
+function v7DragHint() {
+  if (!V2_FINE_POINTER || !players.length) return;
+  try { if (localStorage.getItem('v7_drag_hint')) return; localStorage.setItem('v7_drag_hint', '1'); } catch (e) { return; }
+  setTimeout(() => showToast('Astuce : attrape une carte joueur et lâche-la sur une orga pour lancer une négo.', 'info'), 900);
+}
+
+/* ---------------------------------------------------------------------
+   64 — Bord lumineux qui suit la souris (s'étend aux cartes voisines)
+   --------------------------------------------------------------------- */
+const V7_RIM_SEL = V2_HALO_HOSTS + ', .org-card';
+const V7_RIM_R = 260;
+let v7RimPt = null, v7RimRaf = 0, v7RimLive = [];
+function v7RimFrame() {
+  v7RimRaf = 0;
+  const pt = v7RimPt;
+  const view = document.querySelector('.view.active');
+  const els = view && pt && !v7Drag.st && !document.querySelector('.modal-overlay.active') ? Array.from(view.querySelectorAll(V7_RIM_SEL)) : [];
+  const vh = window.innerHeight;
+  const rects = els.map(el => el.getBoundingClientRect());
+  const next = [];
+  els.forEach((el, i) => {
+    const r = rects[i];
+    if (r.bottom < 0 || r.top > vh || !r.width) return;
+    const dx = Math.max(r.left - pt.x, 0, pt.x - r.right), dy = Math.max(r.top - pt.y, 0, pt.y - r.bottom);
+    if (Math.hypot(dx, dy) > V7_RIM_R * .8) return;
+    let rim = el.querySelector(':scope > .v7-rim');
+    if (!rim) {
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      rim = document.createElement('span');
+      rim.className = 'v7-rim';
+      rim.setAttribute('aria-hidden', 'true');
+      el.appendChild(rim);
+    }
+    rim.style.setProperty('--rx', (pt.x - r.left).toFixed(0) + 'px');
+    rim.style.setProperty('--ry', (pt.y - r.top).toFixed(0) + 'px');
+    rim.classList.add('on');
+    next.push(rim);
+  });
+  v7RimLive.forEach(rim => { if (next.indexOf(rim) < 0) rim.classList.remove('on'); });
+  v7RimLive = next;
+}
+function v7RimKick() { if (!v7RimRaf) v7RimRaf = requestAnimationFrame(v7RimFrame); }
+if (V2_FINE_POINTER) {
+  document.body.classList.add('v7-rims');
+  document.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { v7RimPt = { x: e.clientX, y: e.clientY }; v7RimKick(); } }, { passive: true });
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget) { v7RimPt = null; v7RimKick(); } });
+  window.addEventListener('scroll', v7RimKick, { passive: true });
+  window.addEventListener('blur', () => { v7RimPt = null; v7RimKick(); });
+}
+
+/* ---------------------------------------------------------------------
+   65 — Pastilles qui glissent (périodes, filtres, sélecteurs, barre mobile)
+        + effet « liquide » sur la pastille du menu latéral
+   --------------------------------------------------------------------- */
+const V7_GL = [
+  { sel: '.chart-range-group', item: '.chart-range-btn', on: 'active', look: 'grad' },
+  { sel: '.filter-chips', item: '.filter-chip', on: 'active', look: 'grad' },
+  { sel: '.v2-seg', item: 'button', on: 'on', look: 'soft' },
+  { sel: '.v2-race-speed', item: 'button', on: 'on', look: 'soft' },
+  { sel: '#v2BottomNav', item: '.v2-bn', on: 'on', look: 'dock', inset: [6, 4] },
+];
+const v7GlLast = new Map();
+function v7Stretch(from, to) {
+  const x = Math.min(from.x, to.x), y = Math.min(from.y, to.y);
+  return { x, y, w: Math.max(from.x + from.w, to.x + to.w) - x, h: Math.max(from.y + from.h, to.y + to.h) - y };
+}
+function v7GlFrames(el, from, to) {
+  const k = r => ({ transform: 'translate(' + r.x + 'px,' + r.y + 'px)', width: r.w + 'px', height: r.h + 'px' });
+  // la pastille s'étire jusqu'à sa cible puis se rétracte avec un petit rebond
+  const mid = v7Stretch(from, to);
+  return el.animate([
+    Object.assign(k(from), { offset: 0, easing: 'cubic-bezier(.5,0,.8,.4)' }),
+    Object.assign(k(mid), { offset: .42, easing: 'cubic-bezier(.2,1.25,.4,1)' }),
+    Object.assign(k(to), { offset: 1 }),
+  ], { duration: 560 });
+}
+function v7Glide(box, g, key) {
+  if (!box.getClientRects().length) return;
+  let pill = box.querySelector(':scope > .v7-gl');
+  const fresh = !pill;
+  const a = Array.from(box.querySelectorAll(':scope > ' + g.item)).find(x => x.classList.contains(g.on));
+  if (!pill) {
+    if (!a) return;
+    pill = document.createElement('span');
+    pill.className = 'v7-gl ' + g.look;
+    pill.setAttribute('aria-hidden', 'true');
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    box.insertBefore(pill, box.firstChild);
+    box.classList.add('v7-gl-on');
+  }
+  if (!a) { pill.style.opacity = '0'; return; }
+  pill.style.opacity = '';
+  const ins = g.inset || [0, 0];
+  const to = { x: a.offsetLeft + ins[0], y: a.offsetTop + ins[1], w: a.offsetWidth - ins[0] * 2, h: a.offsetHeight - ins[1] * 2 };
+  const prev = fresh ? v7GlLast.get(key) : pill._at;
+  pill.style.borderRadius = g.look === 'dock' ? '16px' : getComputedStyle(a).borderRadius;
+  pill.style.transform = 'translate(' + to.x + 'px,' + to.y + 'px)';
+  pill.style.width = to.w + 'px';
+  pill.style.height = to.h + 'px';
+  pill._at = to;
+  v7GlLast.set(key, to);
+  if (!prev || V2_REDUCED) return;
+  if (Math.abs(prev.x - to.x) < 1 && Math.abs(prev.y - to.y) < 1 && Math.abs(prev.w - to.w) < 1) return;
+  if (pill._anim) pill._anim.cancel();
+  box.classList.add('v7-gl-anim');
+  const an = pill._anim = v7GlFrames(pill, prev, to);
+  an.onfinish = an.oncancel = () => { if (pill._anim === an) box.classList.remove('v7-gl-anim'); };
+}
+function v7GlideAll() {
+  V7_GL.forEach((g, gi) => document.querySelectorAll(g.sel).forEach((box, bi) => {
+    try { v7Glide(box, g, gi + ':' + (box.id || (box.closest('.view') || {}).id || '') + ':' + bi); } catch (e) { console.error(e); }
+  }));
+}
+let v7GlRaf = 0;
+function v7GlKick() { if (!v7GlRaf) v7GlRaf = requestAnimationFrame(() => { v7GlRaf = 0; v7GlideAll(); }); }
+document.addEventListener('click', v7GlKick);
+window.addEventListener('resize', v7GlKick);
+
+// Menu latéral : la pastille existante s'étire en glissant
+const _v7MoveTabInd = v2MoveTabIndicator;
+v2MoveTabIndicator = function() {
+  const row = document.querySelector('.tabs-row');
+  const ind = row && row.querySelector('.v2-tab-ind');
+  const a = row && row.querySelector('.tab.active');
+  const prev = ind && ind._v7at, prevTab = ind && ind._v7tab;
+  const r = _v7MoveTabInd.apply(this, arguments);
+  if (!ind || !a) return r;
+  const side = typeof v4SideOn === 'function' && v4SideOn();
+  const to = { x: a.offsetLeft, y: side ? a.offsetTop : 0, w: a.offsetWidth, h: side ? a.offsetHeight : ind.offsetHeight };
+  ind._v7at = to; ind._v7tab = a.dataset.tab;
+  if (!prev || V2_REDUCED || prevTab === a.dataset.tab) return r;
+  const k = q => side ? { transform: 'translate(' + q.x + 'px,' + q.y + 'px)', height: q.h + 'px' } : { transform: 'translateX(' + q.x + 'px)', width: q.w + 'px' };
+  const mid = v7Stretch(prev, to);
+  ind.style.transition = 'none';
+  if (ind._v7anim) ind._v7anim.cancel();
+  ind._v7anim = ind.animate([
+    Object.assign(k(prev), { easing: 'cubic-bezier(.5,0,.8,.4)' }),
+    Object.assign(k(mid), { offset: .42, easing: 'cubic-bezier(.2,1.25,.4,1)' }),
+    k(to),
+  ], { duration: 580 });
+  ind._v7anim.onfinish = ind._v7anim.oncancel = () => { ind.style.transition = ''; };
+  return r;
+};
+
+/* ---------------------------------------------------------------------
+   66 — Titres qui se révèlent à chaque changement d'onglet
+   --------------------------------------------------------------------- */
+function v7SplitChars(el, text) {
+  let i = 0;
+  el.innerHTML = '<span class="v7-sr">' + v2Esc(text) + '</span><span aria-hidden="true">' +
+    Array.from(text).map(ch => '<span class="v7-ch" style="--i:' + (i++) + '">' + v2Esc(ch) + '</span>').join('') + '</span>';
+}
+const _v7UpdateCrumb = v4UpdateCrumb;
+v4UpdateCrumb = function() {
+  const el = document.getElementById('v4CrumbCur');
+  const before = el ? el.dataset.v7t : null;
+  const r = _v7UpdateCrumb.apply(this, arguments);
+  if (!el) return r;
+  const t = el.textContent;
+  el.dataset.v7t = t;
+  if (V2_REDUCED || t === before) return r;
+  v7SplitChars(el, t);
+  return r;
+};
+function v7RevealHello() {
+  if (V2_REDUCED) return;
+  const h = document.querySelector('#view-dashboard .v4-hello h2');
+  if (!h || h.dataset.v7) return;
+  h.dataset.v7 = '1';
+  let i = 0;
+  Array.from(h.childNodes).forEach(n => {
+    if (n.nodeType === 3) {
+      const parts = n.textContent.split(/(\s+)/).filter(Boolean);
+      const frag = document.createDocumentFragment();
+      parts.forEach(w => {
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        const s = document.createElement('span'); s.className = 'v7-wd'; s.style.setProperty('--i', i++); s.textContent = w; frag.appendChild(s);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) { n.classList.add('v7-wd'); n.style.setProperty('--i', i++); }
+  });
+  const sub = h.parentElement && h.parentElement.querySelector('p');
+  if (sub) sub.classList.add('v7-sub');
+}
+let v7HelloArm = true;
+const _v7SwitchTab = switchTab;
+switchTab = function(name) {
+  const changed = name !== currentTab;
+  if (name === 'dashboard' && changed) v7HelloArm = true;
+  const r = _v7SwitchTab.apply(this, arguments);
+  try {
+    if (name === 'dashboard' && v7HelloArm) { v7HelloArm = false; v7RevealHello(); }
+    if (name === 'players') v7DragHint();
+    v7GlKick();
+  } catch (e) { console.error(e); }
+  return r;
+};
+const _v7RenderDashboard = renderDashboard;
+renderDashboard = function() {
+  const r = _v7RenderDashboard.apply(this, arguments);
+  try { if (v7HelloArm && currentTab === 'dashboard') { v7HelloArm = false; v7RevealHello(); } v7GlKick(); } catch (e) { console.error(e); }
+  return r;
+};
+['renderPlayersGrid', 'renderOrgsList', 'renderNegList'].forEach(fn => {
+  const orig = window[fn];
+  if (typeof orig !== 'function') return;
+  window[fn] = function() { const r = orig.apply(this, arguments); v7GlKick(); return r; };
+});
+
+/* ---------------------------------------------------------------------
+   69 — Sons d'interface discrets (désactivés par défaut)
+   --------------------------------------------------------------------- */
+const V7_SND = { on: false, vol: 45 };
+try { V7_SND.on = localStorage.getItem('v7_snd') === '1'; const v = parseInt(localStorage.getItem('v7_vol'), 10); if (isFinite(v)) V7_SND.vol = Math.max(0, Math.min(100, v)); } catch (e) {}
+const V7_PRI = { save: 1, notif: 2, err: 3, win: 4 };
+let v7Ac = null, v7SndQ = null, v7SndT = 0, v7SndHush = 0;
+function v7Tone(f, t0, d, type, g) {
+  const t = v7Ac.currentTime + t0;
+  const o = v7Ac.createOscillator(), v = v7Ac.createGain();
+  const vol = Math.pow(V7_SND.vol / 100, 1.6) * g;
+  o.type = type;
+  o.frequency.setValueAtTime(f, t);
+  v.gain.setValueAtTime(0.0001, t);
+  v.gain.linearRampToValueAtTime(Math.max(0.0002, vol), t + 0.012);
+  v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(v).connect(v7Ac.destination);
+  o.start(t); o.stop(t + d + 0.03);
+}
+const V7_SOUNDS = {
+  save: () => { v7Tone(660, 0, .12, 'sine', .35); v7Tone(990, .07, .18, 'sine', .3); },
+  notif: () => { v7Tone(880, 0, .25, 'triangle', .25); v7Tone(1320, .1, .3, 'triangle', .18); },
+  err: () => { v7Tone(220, 0, .16, 'square', .1); v7Tone(180, .12, .22, 'square', .1); },
+  win: () => { [523, 659, 784, 1047].forEach((f, i) => v7Tone(f, i * .08, .32, 'triangle', .25)); },
+};
+function v7Play(kind) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || !V7_SOUNDS[kind] || V7_SND.vol <= 0) return;
+    v7Ac = v7Ac || new AC();
+    if (v7Ac.state === 'suspended') v7Ac.resume();
+    V7_SOUNDS[kind]();
+  } catch (e) {}
+}
+function v7Sound(kind) {
+  if (!V7_SND.on || document.hidden || !V7_PRI[kind]) return;
+  if (Date.now() < v7SndHush && kind !== 'win') return;
+  if (v7SndQ && V7_PRI[v7SndQ] >= V7_PRI[kind]) return;
+  v7SndQ = kind;
+  clearTimeout(v7SndT);
+  v7SndT = setTimeout(() => {
+    const k = v7SndQ; v7SndQ = null;
+    if (k === 'win') v7SndHush = Date.now() + 900;
+    v7Play(k);
+  }, 70);
+}
+const _v7ShowToast = showToast;
+showToast = function(message, type) {
+  const r = _v7ShowToast.apply(this, arguments);
+  try {
+    const k = type === 'success' ? 'save' : type === 'error' ? 'err' : type === 'celebrate' ? 'win' : type === 'warning' ? 'notif' : null;
+    if (k) v7Sound(k);
+  } catch (e) {}
+  return r;
+};
+let v7NotifCount = null;
+const _v7UpdateNotifications = updateNotifications;
+updateNotifications = function() {
+  const r = _v7UpdateNotifications.apply(this, arguments);
+  try {
+    const badge = document.getElementById('notifBadge');
+    const n = badge && badge.style.display !== 'none' ? parseInt(badge.textContent, 10) || 0 : 0;
+    if (v7NotifCount !== null && n > v7NotifCount) v7Sound('notif');
+    v7NotifCount = n;
+  } catch (e) {}
+  return r;
+};
+function v7SetSound(on) {
+  V7_SND.on = !!on;
+  try { localStorage.setItem('v7_snd', on ? '1' : '0'); } catch (e) {}
+  const sw = document.getElementById('v7SndSw');
+  if (sw) { sw.classList.toggle('on', V7_SND.on); sw.setAttribute('aria-checked', V7_SND.on); }
+  const vol = document.getElementById('v7SndVol');
+  if (vol) vol.disabled = !V7_SND.on;
+  const t = document.getElementById('v7SndTest');
+  if (t) t.disabled = !V7_SND.on;
+  if (V7_SND.on) v7Play('save');
+}
+function v7SetVolume(v) {
+  V7_SND.vol = Math.max(0, Math.min(100, +v || 0));
+  try { localStorage.setItem('v7_vol', String(V7_SND.vol)); } catch (e) {}
+}
+let v7TestI = 0;
+function v7TestSound() { const ks = ['save', 'notif', 'win', 'err']; v7Play(ks[v7TestI++ % ks.length]); }
+const _v7RenderSettings = renderSettingsModalContent;
+renderSettingsModalContent = function() {
+  const r = _v7RenderSettings.apply(this, arguments);
+  try {
+    const sc = document.getElementById('settingsContent');
+    if (!sc || sc.querySelector('#v7SndSw')) return r;
+    const sec = Array.from(sc.querySelectorAll('.settings-section')).find(s => { const h = s.querySelector('h3'); return h && /Apparence/i.test(h.textContent); }) || sc.querySelector('.settings-section');
+    if (!sec) return r;
+    const wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<div class="setting-row">' +
+        '<div class="info"><div class="lbl" id="v7SndLbl">Sons d\'interface</div><div class="desc">Petits sons pour les enregistrements, les alertes, les erreurs et les contrats signés</div></div>' +
+        '<div class="control"><div class="switch' + (V7_SND.on ? ' on' : '') + '" id="v7SndSw" role="switch" tabindex="0" aria-labelledby="v7SndLbl" aria-checked="' + V7_SND.on + '"></div></div>' +
+      '</div>' +
+      '<div class="setting-row">' +
+        '<div class="info"><div class="lbl"><label for="v7SndVol">Volume des sons</label></div><div class="desc">« Tester » joue tour à tour les quatre sons</div></div>' +
+        '<div class="control v7-vol"><input type="range" id="v7SndVol" min="0" max="100" step="5" value="' + V7_SND.vol + '"' + (V7_SND.on ? '' : ' disabled') + '>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="v7SndTest"' + (V7_SND.on ? '' : ' disabled') + '>Tester</button></div>' +
+      '</div>';
+    while (wrap.firstChild) sec.appendChild(wrap.firstChild);
+    const sw = sc.querySelector('#v7SndSw');
+    sw.addEventListener('click', () => v7SetSound(!V7_SND.on));
+    sw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v7SetSound(!V7_SND.on); } });
+    sc.querySelector('#v7SndVol').addEventListener('input', e => v7SetVolume(e.target.value));
+    sc.querySelector('#v7SndVol').addEventListener('change', () => v7Play('save'));
+    sc.querySelector('#v7SndTest').addEventListener('click', v7TestSound);
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+setTimeout(v7GlideAll, 400);
 
 /* ============================================================
    INIT
