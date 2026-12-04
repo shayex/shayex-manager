@@ -3651,6 +3651,117 @@
     .v2-tab-ind, .v2-goal .arc, .v2-sheet, .v2-fab { transition: none !important; }
   }
 
+
+/* ===================== V3 : course au Power Ranking ===================== */
+  .v2-race { margin-bottom: 28px; position: relative; overflow: hidden; }
+  .v2-race h4 small { font-weight: 400; font-size: 12px; color: var(--text-mute); }
+  .v2-race-stage { position: relative; }
+  .v2-race-date {
+    position: absolute; right: 4px; bottom: 0; pointer-events: none;
+    font-size: clamp(34px, 6vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+    color: var(--text); opacity: .07; text-transform: capitalize; white-space: nowrap;
+  }
+  .v2-race-rows { position: relative; }
+  .v2-race-row {
+    position: absolute; left: 0; right: 0; top: 0; height: 38px;
+    display: flex; align-items: center; gap: 10px;
+    transition: transform .55s cubic-bezier(.5,0,.2,1), opacity .4s;
+  }
+  .v2-race-row .rk { width: 20px; text-align: right; font-weight: 700; font-size: 13px; color: var(--text-mute); flex: 0 0 auto; }
+  .v2-race-row .nm { width: 120px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; flex: 0 0 auto; min-width: 0; }
+  .v2-race-row .nm span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v2-race-row .trk { flex: 1; position: relative; height: 30px; min-width: 0; }
+  .v2-race-row .bar {
+    position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; min-width: 6px;
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 10px;
+    font-size: 12px; font-weight: 800; color: #0b0b12; white-space: nowrap; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  }
+  .v2-race-row .dl { position: absolute; top: 50%; transform: translateY(-50%); margin-left: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .v2-race-row.off { opacity: 0; pointer-events: none; }
+  .v2-race-row.na .bar { opacity: .25; }
+  .v2-race-ctl { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+  .v2-race-play {
+    width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; flex: 0 0 auto;
+    display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    box-shadow: 0 6px 18px rgba(255,62,165,.35); transition: transform .15s;
+  }
+  .v2-race-play:hover { transform: scale(1.06); }
+  .v2-race-play:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 3px; }
+  .v2-race-tl { flex: 1; min-width: 0; }
+  .v2-race-tl input[type=range] { width: 100%; margin: 0; accent-color: var(--neon-pink); cursor: pointer; }
+  .v2-race-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-mute); margin-top: 2px; }
+  .v2-race-speed { display: flex; gap: 4px; flex: 0 0 auto; }
+  .v2-race-speed button {
+    font: inherit; font-size: 12px; padding: 6px 9px; border-radius: 8px; cursor: pointer;
+    color: var(--text-dim); background: transparent; border: 1px solid var(--border);
+  }
+  .v2-race-speed button.on { color: var(--text); background: var(--bg-3); border-color: var(--border-strong); }
+  @media (max-width: 600px) {
+    .v2-race-row .nm { width: 78px; }
+    .v2-race-row .nm .v2-mini-av { display: none; }
+    .v2-race-speed button:not(.on) { display: none; }
+    .v2-race-ticks span:nth-child(2), .v2-race-ticks span:nth-child(4) { display: none; }
+    .v2-race h4 { flex-wrap: wrap; }
+  }
+
+/* ===================== V3 : fond aurore, verre, halo, aimant, onde ===================== */
+  .v2-aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .v2-aurora i {
+    position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%;
+    filter: blur(90px); opacity: .22; will-change: transform;
+    animation: v2Aurora 26s ease-in-out infinite alternate;
+  }
+  .v2-aurora i:nth-child(1) { background: #a259ff; left: -18vmax; top: -22vmax; }
+  .v2-aurora i:nth-child(2) { background: #ff3ea5; right: -20vmax; top: -10vmax; animation-duration: 32s; animation-delay: -8s; opacity: .17; }
+  .v2-aurora i:nth-child(3) { background: #22d3ee; left: 25vw; bottom: -36vmax; animation-duration: 38s; animation-delay: -15s; opacity: .12; }
+  @keyframes v2Aurora {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(8vw, 6vh) scale(1.12); }
+    100% { transform: translate(-6vw, 10vh) scale(.95); }
+  }
+  body.v2-fx::before, body.v2-fx::after { display: none; }
+  :root[data-theme="light"] .v2-aurora i { opacity: .10; }
+  :root[data-theme="light"] .v2-aurora i:nth-child(3) { opacity: .07; }
+
+  /* Cartes légèrement translucides : le fond aurore transparaît */
+  body.v2-fx .card { background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 84%, transparent) 0%, color-mix(in srgb, var(--bg-1) 84%, transparent) 100%); }
+  body.v2-fx .dash-stat,
+  body.v2-fx .dash-panel,
+  body.v2-fx .chart-panel { background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 80%, transparent), color-mix(in srgb, var(--bg-1) 80%, transparent)); }
+
+  /* Halo qui suit la souris */
+  .v2-halo-host { isolation: isolate; }
+  .v2-halo {
+    position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    opacity: 0; transition: opacity .3s;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255,62,165,.13), transparent 60%);
+  }
+  .v2-halo::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255,62,165,.85), rgba(162,89,255,.45) 40%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .v2-halo-host.v2-halo-on > .v2-halo { opacity: 1; }
+  .card > .v2-halo::after { display: none; } /* la carte a déjà son propre contour au survol */
+  :root[data-theme="light"] .v2-halo { background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(124,58,237,.07), transparent 60%); }
+
+  /* Onde au clic (calque posé au-dessus du bouton, sans toucher à son style) */
+  .v2-ripple-box { position: fixed; pointer-events: none; overflow: hidden; z-index: 99999; }
+  .v2-ripple-box i {
+    position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+    background: currentColor; opacity: .28; transform: scale(0);
+    animation: v2Ripple .6s ease-out forwards;
+  }
+  @keyframes v2Ripple { to { transform: scale(var(--s, 30)); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v2-aurora i { animation: none; }
+    .v2-race-row { transition: none; }
+  }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -12209,6 +12320,315 @@ switchTab = function(name) {
     v2SetupPipeline();
     v2ShowSkeletons();
   } catch (e) { console.error('V2 init', e); }
+})();
+
+
+
+/* ---------------------------------------------------------------------
+   IDÉE 11 — Course au Power Ranking (dashboard)
+   --------------------------------------------------------------------- */
+const V2_RACE_ROW_H = 44;
+const V2_RACE_MAX_ROWS = 8;
+const V2_RACE_SPEEDS = { 1: 16000, 2: 8000, 4: 4000 };
+const v2Race = { t: 1, playing: false, speed: 2, raf: 0, last: 0, data: null, root: null, autoplayed: false, observer: null };
+
+function v2RaceData() {
+  const list = players
+    .map((p, i) => ({ p, pts: playerPoints(p), color: CHART_COLORS[i % CHART_COLORS.length].val }))
+    .filter(x => x.pts.length > 0);
+  if (list.length < 2) return null;
+  const start = Math.min.apply(null, list.map(x => x.pts[0].dateMs));
+  const end = Math.max.apply(null, list.map(x => x.pts[x.pts.length - 1].dateMs));
+  if (!isFinite(start) || !isFinite(end) || end - start < V2_DAY * 7) return null;
+  return { list, start, end };
+}
+
+function v2RaceValue(item, ms) {
+  if (ms < item.pts[0].dateMs) return null;
+  return interpolateInPoints(item.pts, ms);
+}
+
+function v2RacePanelHtml() {
+  const d = v2Race.data;
+  if (!d) return '';
+  const fmtM = ms => new Date(ms).toLocaleDateString('fr-FR', { month: 'short', year: '2-digit' }).replace('.', '');
+  const ticks = [];
+  const n = 5;
+  for (let i = 0; i < n; i++) ticks.push('<span>' + v2Esc(fmtM(d.start + (d.end - d.start) * i / (n - 1))) + '</span>');
+  const rows = d.list.map((x, i) =>
+    '<div class="v2-race-row" data-i="' + i + '">' +
+      '<span class="rk"></span>' +
+      '<span class="nm">' + v2MiniAvatar(x.p) + '<span>' + v2Esc(x.p.pseudo) + '</span></span>' +
+      '<div class="trk"><div class="bar" style="background:linear-gradient(90deg,' + x.color + '99,' + x.color + ');"></div><span class="dl"></span></div>' +
+    '</div>').join('');
+  const visible = Math.min(V2_RACE_MAX_ROWS, d.list.length);
+  return '<div class="dash-panel v2-race" id="v2Race">' +
+    '<h4>Course au Power Ranking <small>' + v2Esc(formatDateShort(new Date(d.start).toISOString().slice(0, 10))) + ' → ' + v2Esc(formatDateShort(new Date(d.end).toISOString().slice(0, 10))) + '</small></h4>' +
+    '<div class="v2-race-stage">' +
+      '<div class="v2-race-date" aria-hidden="true"></div>' +
+      '<div class="v2-race-rows" style="height:' + (visible * V2_RACE_ROW_H) + 'px;">' + rows + '</div>' +
+    '</div>' +
+    '<div class="v2-race-ctl">' +
+      '<button type="button" class="v2-race-play" aria-label="Lancer la course"></button>' +
+      '<div class="v2-race-tl"><input type="range" min="0" max="1000" step="1" aria-label="Date de la course" /><div class="v2-race-ticks">' + ticks.join('') + '</div></div>' +
+      '<div class="v2-race-speed" role="group" aria-label="Vitesse">' +
+        [1, 2, 4].map(s => '<button type="button" data-s="' + s + '"' + (s === v2Race.speed ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>x' + s + '</button>').join('') +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+const V2_ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+const V2_ICON_PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+
+function v2RaceDraw() {
+  const root = v2Race.root, d = v2Race.data;
+  if (!root || !d) return;
+  const ms = d.start + (d.end - d.start) * v2Race.t;
+  const vals = d.list.map(x => v2RaceValue(x, ms));
+  const prev = d.list.map(x => v2RaceValue(x, ms - 30 * V2_DAY));
+  const order = d.list.map((x, i) => i).sort((a, b) => {
+    const va = vals[a], vb = vals[b];
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    return vb - va;
+  });
+  const max = Math.max(1, ...vals.filter(v => v != null));
+  const rows = root.querySelectorAll('.v2-race-row');
+  const trkW = rows[0] ? rows[0].querySelector('.trk').clientWidth : 0;
+  order.forEach((i, rank) => {
+    const row = rows[i], v = vals[i];
+    row.style.transform = 'translateY(' + (Math.min(rank, V2_RACE_MAX_ROWS) * V2_RACE_ROW_H) + 'px)';
+    row.classList.toggle('off', rank >= V2_RACE_MAX_ROWS);
+    row.classList.toggle('na', v == null);
+    row.querySelector('.rk').textContent = v == null ? '' : rank + 1;
+    const w = v == null ? 0 : Math.max(2, v / max * (trkW && trkW < 420 ? 58 : 82));
+    const bar = row.querySelector('.bar');
+    bar.style.width = w + '%';
+    const label = v == null ? '' : Math.round(v).toLocaleString('fr-FR') + ' pts';
+    const inside = trkW * w / 100 >= 96;
+    bar.textContent = inside ? label : '';
+    const dl = row.querySelector('.dl');
+    const delta = (v != null && prev[i] != null) ? Math.round(v - prev[i]) : 0;
+    const dtxt = delta ? (delta > 0 ? '+' : '') + formatPointsCompact(delta) : '';
+    dl.style.left = w + '%';
+    const dcol = delta < 0 ? 'var(--neon-red)' : 'var(--neon-green)';
+    if (v == null) dl.innerHTML = '<span style="color:var(--text-mute)">pas encore suivi</span>';
+    else if (inside) dl.innerHTML = '<span style="color:' + dcol + '">' + dtxt + '</span>';
+    else dl.innerHTML = '<span style="color:var(--text)">' + label + '</span>' + (dtxt ? ' <span style="color:' + dcol + '">' + dtxt + '</span>' : '');
+  });
+  const date = new Date(ms).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  root.querySelector('.v2-race-date').textContent = date;
+  const range = root.querySelector('input[type=range]');
+  if (document.activeElement !== range || v2Race.playing) range.value = Math.round(v2Race.t * 1000);
+  range.setAttribute('aria-valuetext', date);
+  const play = root.querySelector('.v2-race-play');
+  play.innerHTML = v2Race.playing ? V2_ICON_PAUSE : V2_ICON_PLAY;
+  play.setAttribute('aria-label', v2Race.playing ? 'Mettre la course en pause' : 'Lancer la course');
+}
+
+function v2RaceTick(now) {
+  if (!v2Race.playing) return;
+  if (!v2Race.root || !v2Race.root.isConnected) { v2Race.playing = false; return; }
+  const dt = v2Race.last ? now - v2Race.last : 0;
+  v2Race.last = now;
+  v2Race.t = Math.min(1, v2Race.t + dt / V2_RACE_SPEEDS[v2Race.speed]);
+  if (v2Race.t >= 1) v2Race.playing = false;
+  v2RaceDraw();
+  if (v2Race.playing) v2Race.raf = requestAnimationFrame(v2RaceTick);
+}
+
+function v2RacePlay(fromStart) {
+  if (!v2Race.root) return;
+  if (fromStart || v2Race.t >= 1) v2Race.t = 0;
+  v2Race.playing = true;
+  v2Race.last = 0;
+  cancelAnimationFrame(v2Race.raf);
+  v2RaceDraw();
+  v2Race.raf = requestAnimationFrame(v2RaceTick);
+}
+function v2RacePause() {
+  v2Race.playing = false;
+  cancelAnimationFrame(v2Race.raf);
+  v2RaceDraw();
+}
+
+function v2RaceMount() {
+  const dash = document.getElementById('dashboardContent');
+  if (!dash) return;
+  const old = dash.querySelector('#v2Race');
+  if (old) old.remove();
+  cancelAnimationFrame(v2Race.raf);
+  v2Race.playing = false;
+  v2Race.data = v2RaceData();
+  v2Race.root = null;
+  if (!v2Race.data) return;
+  const html = v2RacePanelHtml();
+  const chart = dash.querySelector('.chart-panel');
+  if (chart) chart.insertAdjacentHTML('afterend', html);
+  else dash.insertAdjacentHTML('beforeend', html);
+  const root = dash.querySelector('#v2Race');
+  v2Race.root = root;
+  v2Race.t = 1;
+
+  root.querySelector('.v2-race-play').addEventListener('click', () => {
+    if (v2Race.playing) v2RacePause(); else v2RacePlay(false);
+  });
+  const range = root.querySelector('input[type=range]');
+  range.addEventListener('input', () => {
+    v2Race.playing = false;
+    cancelAnimationFrame(v2Race.raf);
+    v2Race.t = Number(range.value) / 1000;
+    v2RaceDraw();
+  });
+  root.querySelectorAll('.v2-race-speed button').forEach(b => b.addEventListener('click', () => {
+    v2Race.speed = Number(b.dataset.s);
+    root.querySelectorAll('.v2-race-speed button').forEach(x => {
+      x.classList.toggle('on', x === b);
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+  }));
+  v2RaceDraw();
+
+  // Lecture automatique une seule fois par visite, quand le panneau devient visible
+  if (!v2Race.autoplayed && !V2_REDUCED && 'IntersectionObserver' in window) {
+    if (v2Race.observer) v2Race.observer.disconnect();
+    v2Race.observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting && e.intersectionRatio > 0.5) && !v2Race.autoplayed && currentTab === 'dashboard') {
+        v2Race.autoplayed = true;
+        v2Race.observer.disconnect();
+        v2RacePlay(true);
+      }
+    }, { threshold: [0.5] });
+    v2Race.observer.observe(root);
+  }
+}
+
+const _v3RenderDashboard = renderDashboard;
+renderDashboard = function() {
+  _v3RenderDashboard.apply(this, arguments);
+  try { v2RaceMount(); } catch (e) { console.error(e); }
+};
+
+/* ---------------------------------------------------------------------
+   IDÉE 16 — Fond aurore, halo qui suit la souris, boutons aimantés, onde au clic
+   --------------------------------------------------------------------- */
+const V2_HALO_HOSTS = '.card, .dash-stat, .dash-panel, .chart-panel, .v2-deal, .v2-col';
+const V2_MAGNET = '.btn-primary, .v2-fab';
+const V2_RIPPLE = '.btn, .tab, .btn-compare, .v2-race-play, .v2-bn, .v2-fab, .v2-qa button, .v2-seg button';
+const V2_FINE_POINTER = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+
+function v2SetupAurora() {
+  if (document.querySelector('.v2-aurora')) return;
+  const a = document.createElement('div');
+  a.className = 'v2-aurora';
+  a.setAttribute('aria-hidden', 'true');
+  a.innerHTML = '<i></i><i></i><i></i>';
+  document.body.insertBefore(a, document.body.firstChild);
+  document.body.classList.add('v2-fx');
+}
+
+let v2HaloHost = null, v2MagnetEl = null, v2PointerFrame = 0, v2LastPointer = null;
+
+function v2HaloLeave() {
+  if (v2HaloHost) v2HaloHost.classList.remove('v2-halo-on');
+  v2HaloHost = null;
+}
+function v2MagnetLeave() {
+  if (v2MagnetEl) v2MagnetEl.style.transform = '';
+  v2MagnetEl = null;
+}
+
+function v2OnPointerFrame() {
+  v2PointerFrame = 0;
+  const e = v2LastPointer;
+  if (!e) return;
+  const target = e.target instanceof Element ? e.target : null;
+
+  // Halo
+  const host = target && target.closest(V2_HALO_HOSTS);
+  if (host !== v2HaloHost) {
+    v2HaloLeave();
+    if (host) {
+      let halo = host.querySelector(':scope > .v2-halo');
+      if (!halo) {
+        if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+        halo = document.createElement('span');
+        halo.className = 'v2-halo';
+        halo.setAttribute('aria-hidden', 'true');
+        host.insertBefore(halo, host.firstChild);
+      }
+      host.classList.add('v2-halo-host');
+      // laisse le temps au navigateur d'appliquer l'état initial pour que le fondu se voie
+      requestAnimationFrame(() => { if (v2HaloHost === host) host.classList.add('v2-halo-on'); });
+      v2HaloHost = host;
+    }
+  }
+  if (v2HaloHost) {
+    const r = v2HaloHost.getBoundingClientRect();
+    const halo = v2HaloHost.querySelector(':scope > .v2-halo');
+    if (halo) {
+      halo.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      halo.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+  }
+
+  // Bouton aimanté
+  if (!V2_REDUCED) {
+    const mag = target && target.closest(V2_MAGNET);
+    if (mag !== v2MagnetEl) v2MagnetLeave();
+    if (mag && !mag.disabled) {
+      v2MagnetEl = mag;
+      const r = mag.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      mag.style.transform = 'translate(' + (dx * 5).toFixed(1) + 'px,' + (dy * 3 - 1).toFixed(1) + 'px)';
+    }
+  }
+}
+
+function v2SetupPointerFx() {
+  if (!V2_FINE_POINTER) return;
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    v2LastPointer = e;
+    if (!v2PointerFrame) v2PointerFrame = requestAnimationFrame(v2OnPointerFrame);
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { v2HaloLeave(); v2MagnetLeave(); });
+  window.addEventListener('blur', () => { v2HaloLeave(); v2MagnetLeave(); });
+}
+
+function v2SetupRipple() {
+  if (V2_REDUCED) return;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    const btn = e.target instanceof Element && e.target.closest(V2_RIPPLE);
+    if (!btn || btn.disabled) return;
+    const r = btn.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const cs = getComputedStyle(btn);
+    const box = document.createElement('span');
+    box.className = 'v2-ripple-box';
+    box.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + cs.borderRadius + ';color:' + cs.color + ';';
+    const dot = document.createElement('i');
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
+    dot.style.setProperty('--s', (far * 2 / 12 + 1).toFixed(1));
+    box.appendChild(dot);
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 650);
+  }, { passive: true });
+}
+
+(function v3Init() {
+  try {
+    v2SetupAurora();
+    v2SetupPointerFx();
+    v2SetupRipple();
+  } catch (e) { console.error('V3 init', e); }
 })();
 
 
