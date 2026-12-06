@@ -11233,14 +11233,6 @@ openDetail = function(id) {
       div.innerHTML = histSection;
       modalActions.parentNode.insertBefore(div.firstChild, modalActions);
     }
-    // Add "Briefing négo" button
-    if (!modalActions.querySelector('.btn-briefing')) {
-      const btn = document.createElement('button');
-      btn.className = 'btn btn-ghost btn-briefing';
-      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Briefing négo';
-      btn.onclick = () => { closeDetailModal(); openBriefingModal(id); };
-      modalActions.insertBefore(btn, modalActions.firstChild);
-    }
   }
   // Salary in org block
   const cd = computeContractStatus(p);
@@ -11920,13 +11912,7 @@ openDetail = function(id) {
   const detail = document.getElementById('detailContent');
   if (!detail) return;
   const modalActions = detail.querySelector('.modal-actions');
-  if (modalActions && !modalActions.querySelector('.btn-presskit')) {
-    const btn = document.createElement('button');
-    btn.className = 'btn btn-ghost btn-presskit';
-    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="12" cy="14" r="3"/></svg>Press kit';
-    btn.onclick = () => { closeDetailModal(); openPressKitModal(id); };
-    modalActions.insertBefore(btn, modalActions.firstChild);
-  }
+  // Bouton « Press kit » retiré de la fiche joueur
 };
 
 /* ============================================================
@@ -16926,17 +16912,6 @@ openDetail = function(id) {
         v6CareerRefresh();
       });
     }
-    const acts = detail.querySelectorAll('.modal-actions');
-    const box = acts[acts.length - 1];
-    if (box && !box.querySelector('.v6-rep-d')) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'btn btn-ghost v6-rep-d';
-      b.innerHTML = V6_ICON_DOC + ' Bilan PDF';
-      b.onclick = () => { closeDetailModal(); v6ReportOpen(id); };
-      const close = [...box.children].find(x => /closeDetailModal/.test(x.getAttribute('onclick') || ''));
-      box.insertBefore(b, close ? close.nextSibling : box.firstChild);
-    }
   } catch (e) { console.error(e); }
   return r;
 };
@@ -17286,8 +17261,8 @@ openDetail = function(id) {
       b.className = 'btn btn-ghost v7-prop';
       b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/></svg> Proposer à une orga';
       b.onclick = () => v7DockOpen(id, 'pick');
-      const rep = box.querySelector('.v6-rep-d');
-      box.insertBefore(b, rep ? rep.nextSibling : box.firstChild);
+      const close = [...box.children].find(x => /closeDetailModal/.test(x.getAttribute('onclick') || ''));
+      box.insertBefore(b, close ? close.nextSibling : box.firstChild);
     } else if (box) {
       box.querySelector('.v7-prop').onclick = () => v7DockOpen(id, 'pick');
     }
