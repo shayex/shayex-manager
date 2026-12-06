@@ -4642,6 +4642,101 @@
     body.v8-glass .card, body.v8-glass .player-mini { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(155deg, color-mix(in srgb, var(--accent, var(--neon-purple)) 12%, var(--bg-2)), var(--bg-1) 70%); }
   }
 
+  /* ============================================================
+     v9 — 88 bloc-notes · 95 graphique qui se transforme · 96 statut d'enregistrement
+     ============================================================ */
+  /* 96 — pastille d'enregistrement */
+  .v9-save {
+    display: inline-flex; align-items: center; gap: 6px; flex: none;
+    height: 32px; padding: 0 12px 0 10px; border-radius: 99px;
+    border: 1px solid var(--border); background: var(--bg-2); color: var(--text-mute);
+    font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: default;
+    transition: color .3s, background .3s, border-color .3s;
+  }
+  .v9-save svg { width: 14px; height: 14px; flex: none; }
+  .v9-save.ing { color: var(--neon-cyan); border-color: rgba(34,211,238,.35); background: rgba(34,211,238,.08); }
+  .v9-save.ok { color: var(--neon-green); border-color: rgba(57,255,132,.35); background: rgba(57,255,132,.08); }
+  .v9-save.off, .v9-save.err { color: var(--neon-orange); border-color: rgba(255,138,61,.4); background: rgba(255,138,61,.09); }
+  .v9-save.can { cursor: pointer; }
+  .v9-save.can:hover { border-color: var(--neon-orange); }
+  .v9-save:focus-visible { outline: 2px solid var(--neon-purple); outline-offset: 2px; }
+  .v9-save .spn { animation: v9Spin .8s linear infinite; transform-origin: 12px 12px; }
+  @keyframes v9Spin { to { transform: rotate(360deg); } }
+  .v9-save .ckd { stroke-dasharray: 20; stroke-dashoffset: 20; animation: v9Draw .45s .05s ease forwards; }
+  @keyframes v9Draw { to { stroke-dashoffset: 0; } }
+  :root[data-theme="light"] .v9-save.ok { color: #16a34a; }
+  :root[data-theme="light"] .v9-save.ing { color: #0891b2; }
+  :root[data-theme="light"] .v9-save.off, :root[data-theme="light"] .v9-save.err { color: #c2410c; }
+  .v9-save .tx { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+  body.v9-padopen .v2-toasts { right: 380px; }
+  @media (max-width: 1200px) {
+    .v9-save { width: 32px; padding: 0; justify-content: center; }
+    .v9-save .tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+
+  /* 88 — bloc-notes rapide */
+  .v9-pad-fab {
+    position: fixed; right: 24px; bottom: 24px; z-index: 94;
+    width: 50px; height: 50px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    display: grid; place-items: center; color: #1a1400;
+    background: linear-gradient(135deg, #ffd23d, #ff8a3d);
+    box-shadow: 0 8px 24px rgba(255,138,61,.42), 0 0 0 1px rgba(255,255,255,.12) inset;
+    transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .25s, opacity .25s;
+  }
+  .v9-pad-fab svg { width: 20px; height: 20px; }
+  .v9-pad-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 30px rgba(255,138,61,.55); }
+  .v9-pad-fab:focus-visible { outline: 2px solid #ffd23d; outline-offset: 3px; }
+  .v9-pad-fab[aria-expanded="true"] { transform: rotate(90deg); }
+  .v9-pad-fab .dot { position: absolute; top: 3px; right: 3px; width: 11px; height: 11px; border-radius: 50%; background: var(--neon-pink); border: 2px solid var(--bg-0, #07070b); transform: scale(0); transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+  .v9-pad-fab.has .dot { transform: scale(1); }
+  .v9-pad-fab[aria-expanded="true"] .dot { transform: scale(0); }
+  body.v9-padfab .v2-toasts { bottom: 88px; }
+  .v9-pad {
+    position: fixed; right: 24px; bottom: 86px; z-index: 96;
+    width: 340px; max-width: calc(100vw - 32px); height: 300px; max-height: calc(100vh - 140px);
+    display: flex; flex-direction: column; gap: 8px; padding: 12px 14px;
+    border-radius: 18px; color: var(--text);
+    background: linear-gradient(180deg, rgba(255,210,61,.12), rgba(255,210,61,.05)), var(--bg-1);
+    border: 1px solid rgba(255,210,61,.38);
+    box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.2);
+    transform-origin: 100% 100%; transform: translateY(16px) scale(.9); opacity: 0; visibility: hidden;
+    transition: transform .35s cubic-bezier(.3,1.3,.5,1), opacity .22s, visibility .35s;
+  }
+  .v9-pad.open { transform: none; opacity: 1; visibility: visible; transition: transform .35s cubic-bezier(.3,1.3,.5,1), opacity .22s, visibility 0s; }
+  .v9-pad-h { display: flex; align-items: center; gap: 8px; }
+  .v9-pad-h b { font-size: 13.5px; color: #ffd23d; letter-spacing: -.01em; }
+  .v9-pad-h span { flex: 1; font-size: 11.5px; color: var(--text-mute); }
+  .v9-pad-x { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text-dim); cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .v9-pad-x:hover { color: var(--text); border-color: var(--border-strong); }
+  .v9-pad .v8-dic { flex: 1; display: flex; min-height: 0; }
+  .v9-pad textarea {
+    flex: 1; width: 100%; min-height: 0; resize: none; border: 0; outline: none; padding: 2px 0;
+    background: none; color: var(--text); font: inherit; font-size: 14px; line-height: 1.5;
+  }
+  .v9-pad .v8-dic > textarea { padding-right: 48px; border: 0 !important; box-shadow: none !important; }
+  .v9-pad textarea::placeholder { color: var(--text-mute); }
+  .v9-pad-f { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; align-items: center; font-size: 12px; color: var(--text-mute); }
+  .v9-pad-f select { min-width: 0; height: 32px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-2); color: var(--text); font: inherit; font-size: 12.5px; }
+  .v9-pad-a { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+  .v9-pad-a .btn { height: 34px; }
+  .v9-pad-go { font: inherit; font-size: 13px; font-weight: 700; height: 34px; padding: 0 14px; border-radius: 10px; border: 0; cursor: pointer; color: #1a1400; background: linear-gradient(135deg, #ffd23d, #ff8a3d); box-shadow: 0 6px 16px rgba(255,138,61,.3); }
+  .v9-pad-go:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .v9-pad-go:focus-visible, .v9-pad-x:focus-visible { outline: 2px solid #ffd23d; outline-offset: 2px; }
+  .v9-pad-clr { font: inherit; font-size: 12.5px; background: none; border: 0; color: var(--text-mute); cursor: pointer; padding: 6px 4px; }
+  .v9-pad-clr:hover { color: var(--text); }
+  :root[data-theme="light"] .v9-pad { background: linear-gradient(180deg, #fff8d6, #fffbe9); border-color: rgba(202,138,4,.35); box-shadow: 0 24px 60px rgba(40,30,90,.18); }
+  :root[data-theme="light"] .v9-pad-h b { color: #a16207; }
+  @media (max-width: 700px) {
+    .v9-pad-fab { display: none; }
+    body.v9-padfab .v2-toasts { bottom: 96px; }
+    body.v9-padopen .v2-toasts { right: 16px; bottom: calc(96px + min(320px, 55vh)); }
+    .v9-pad { left: 12px; right: 12px; width: auto; max-width: none; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); height: min(320px, 55vh); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v9-pad, .v9-pad-fab { transition: opacity .15s, visibility .15s; transform: none !important; }
+    .v9-save .spn { animation-duration: 2s; }
+  }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -17318,6 +17413,400 @@ renderSettingsModalContent = function() {
   } catch (e) { console.error(e); }
   return r;
 };
+
+/* ============================================================
+   v9 — 96 statut d'enregistrement · 95 graphique qui se transforme · 88 bloc-notes
+   ============================================================ */
+
+/* ---------- 96 · Statut d'enregistrement ---------- */
+const V9_IC = {
+  idle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ckd" d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="spn" d="M12 3a9 9 0 1 0 9 9"/></svg>',
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M17.5 17.5H7a5 5 0 0 1-1.6-9.7M10 5.2A6 6 0 0 1 18 9a4 4 0 0 1 2.6 7"/></svg>',
+  err: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>'
+};
+const v9Sv = { pending: 0, errN: 0, syncing: false, flushing: false, last: 0, okUntil: 0, ingSince: 0, timer: 0, queue: {} };
+try { v9Sv.queue = JSON.parse(localStorage.getItem('v9_queue') || '{}') || {}; } catch (e) { v9Sv.queue = {}; }
+function v9Cloud() { try { return !!(currentUser && supabaseClient); } catch (e) { return false; } }
+function v9QCount() { return Object.keys(v9Sv.queue).length; }
+function v9QSave() { try { localStorage.setItem('v9_queue', JSON.stringify(v9Sv.queue)); } catch (e) {} }
+function v9Queue(key, op) { v9Sv.queue[key] = op; v9QSave(); }
+function v9Unqueue(key) { if (key in v9Sv.queue) { delete v9Sv.queue[key]; v9QSave(); } }
+function v9Ago(ms) {
+  const s = Math.round((Date.now() - ms) / 1000);
+  if (s < 45) return 'à l\'instant';
+  const m = Math.round(s / 60);
+  if (m < 60) return 'il y a ' + m + ' min';
+  const h = Math.round(m / 60);
+  return h < 24 ? 'il y a ' + h + ' h' : 'il y a ' + Math.round(h / 24) + ' j';
+}
+function v9SaveEl() {
+  let el = document.getElementById('v9Save');
+  if (el) return el;
+  const box = document.querySelector('.header .header-actions');
+  if (!box) return null;
+  el = document.createElement('button');
+  el.type = 'button';
+  el.id = 'v9Save';
+  el.className = 'v9-save';
+  el.setAttribute('aria-live', 'polite');
+  el.innerHTML = '<span class="ic"></span><span class="tx"></span>';
+  el.addEventListener('click', () => { if (v9QCount()) v9Flush(true); });
+  box.insertBefore(el, box.firstChild);
+  return el;
+}
+function v9SaveRender() {
+  const el = v9SaveEl();
+  if (!el) return;
+  const q = v9QCount(), now = Date.now();
+  let k, txt, tip;
+  if (v9Sv.pending > 0 || v9Sv.syncing || v9Sv.flushing || now - v9Sv.ingSince < 350) {
+    k = 'ing'; txt = v9Sv.flushing ? 'Synchronisation de ' + q + ' modif.…' : 'Enregistrement…';
+    tip = 'Tes modifications sont en cours d\'enregistrement';
+  } else if (q && v9Cloud() && !navigator.onLine) {
+    k = 'off'; txt = 'Hors ligne · ' + q + ' en attente';
+    tip = 'Sans connexion : tes modifications sont gardées sur cet appareil et partiront au retour du réseau';
+  } else if (q && v9Cloud()) {
+    k = 'err'; txt = q + ' à synchroniser';
+    tip = 'Le cloud n\'a pas répondu. Clique pour réessayer maintenant';
+  } else if (v9Cloud() && !navigator.onLine) {
+    k = 'off'; txt = 'Hors ligne';
+    tip = 'Sans connexion : ce que tu modifies sera gardé et envoyé au retour du réseau';
+  } else if (now < v9Sv.okUntil) {
+    k = 'ok'; txt = 'Enregistré';
+    tip = v9Cloud() ? 'Enregistré dans le cloud' : 'Enregistré sur cet appareil';
+  } else {
+    k = 'idle'; txt = v9Sv.last ? 'Enregistré ' + v9Ago(v9Sv.last) : (v9Cloud() ? 'Synchronisé' : 'Tout est enregistré');
+    tip = v9Cloud() ? 'Tes données sont à jour dans le cloud' : 'Tes données sont enregistrées sur cet appareil';
+  }
+  if (k === 'ing' && !(v9Sv.pending > 0 || v9Sv.syncing || v9Sv.flushing)) { clearTimeout(v9Sv.minT); v9Sv.minT = setTimeout(v9SaveRender, 360 - (now - v9Sv.ingSince)); }
+  const state = k + '|' + txt;
+  el.classList.toggle('can', k === 'err' || (k === 'off' && navigator.onLine));
+  el.title = tip;
+  el.setAttribute('aria-label', txt + '. ' + tip);
+  if (el.dataset.st === state) return;
+  const kChanged = !el.dataset.st || el.dataset.st.split('|')[0] !== k;
+  el.dataset.st = state;
+  el.className = 'v9-save ' + k + (el.classList.contains('can') ? ' can' : '');
+  if (kChanged) el.querySelector('.ic').innerHTML = V9_IC[k];
+  el.querySelector('.tx').textContent = txt;
+  el.setAttribute('aria-live', k === 'idle' ? 'off' : 'polite');
+}
+function v9Begin() {
+  if (!v9Sv.pending) v9Sv.ingSince = Date.now();
+  v9Sv.pending++;
+  v9SaveRender();
+}
+function v9End(ok) {
+  v9Sv.pending = Math.max(0, v9Sv.pending - 1);
+  if (v9Sv.pending) return;
+  if (ok) { v9Sv.last = Date.now(); }
+  const wait = Math.max(0, 350 - (Date.now() - v9Sv.ingSince));
+  clearTimeout(v9Sv.timer);
+  v9Sv.timer = setTimeout(() => {
+    if (ok && !v9QCount()) v9Sv.okUntil = Date.now() + 2200;
+    v9SaveRender();
+    setTimeout(v9SaveRender, 2300);
+  }, wait);
+}
+const _v9SetSync = setSyncStatus;
+setSyncStatus = function(status) {
+  const r = _v9SetSync.apply(this, arguments);
+  if (status === 'error') v9Sv.errN++;
+  const was = v9Sv.syncing;
+  v9Sv.syncing = status === 'syncing';
+  if (was && !v9Sv.syncing && status === 'online') { v9Sv.last = Date.now(); v9Sv.okUntil = Date.now() + 2200; setTimeout(v9SaveRender, 2300); }
+  v9SaveRender();
+  return r;
+};
+const _v9Store = appStorage;
+appStorage = Object.assign({}, _v9Store, {
+  hasNative() { return _v9Store.hasNative(); },
+  get(key) { return _v9Store.get(key); },
+  async set(key, value) {
+    if (v9Cloud() && !navigator.onLine) {
+      try { localStorage.setItem(key, value); }
+      catch (e) { throw new Error('Stockage saturé (limite navigateur). Réduis la taille des images ou supprime des éléments.'); }
+      v9Queue(key, 'set');
+      v9Sv.last = Date.now();
+      v9SaveRender();
+      return { key, value };
+    }
+    v9Begin();
+    const e0 = v9Sv.errN;
+    try {
+      const r = await _v9Store.set(key, value);
+      if (v9Cloud() && v9Sv.errN !== e0) v9Queue(key, 'set'); else v9Unqueue(key);
+      v9End(true);
+      return r;
+    } catch (err) { v9End(false); throw err; }
+  },
+  async delete(key) {
+    if (v9Cloud() && !navigator.onLine) {
+      try { localStorage.removeItem(key); } catch (e) {}
+      v9Queue(key, 'del');
+      v9SaveRender();
+      return { key, deleted: true };
+    }
+    v9Begin();
+    try { const r = await _v9Store.delete(key); v9Unqueue(key); v9End(true); return r; }
+    catch (err) { v9End(false); throw err; }
+  }
+});
+async function v9Flush(manual) {
+  if (v9Sv.flushing || !v9QCount() || !v9Cloud() || !navigator.onLine) { if (manual && !navigator.onLine) showToast('Toujours hors ligne : tes modifications attendent le réseau', 'warning'); return; }
+  v9Sv.flushing = true; v9Sv.ingSince = Date.now(); v9SaveRender();
+  const before = v9QCount();
+  let failed = false;
+  for (const key of Object.keys(v9Sv.queue)) {
+    const op = v9Sv.queue[key];
+    try {
+      if (op === 'del') { await _v9Store.delete(key); v9Unqueue(key); continue; }
+      const v = localStorage.getItem(key);
+      if (v == null) { v9Unqueue(key); continue; }
+      const e0 = v9Sv.errN;
+      await _v9Store.set(key, v);
+      if (v9Sv.errN !== e0) { failed = true; break; }
+      v9Unqueue(key);
+    } catch (e) { failed = true; break; }
+  }
+  v9Sv.flushing = false;
+  if (!failed) {
+    v9Sv.last = Date.now(); v9Sv.okUntil = Date.now() + 2200;
+    try { _v9SetSync('online'); } catch (e) {}
+    if (before) showToast(before > 1 ? before + ' modifications synchronisées' : 'Modification synchronisée', 'success');
+  } else if (manual) showToast('Le cloud ne répond pas encore, nouvel essai dans un moment', 'warning');
+  v9SaveRender();
+  setTimeout(v9SaveRender, 2300);
+}
+window.addEventListener('online', () => { v9SaveRender(); setTimeout(() => v9Flush(false), 800); });
+window.addEventListener('offline', v9SaveRender);
+setInterval(() => { if (v9QCount()) v9Flush(false); v9SaveRender(); }, 30000);
+setTimeout(() => { v9SaveRender(); if (v9QCount()) v9Flush(false); }, 2500);
+v9SaveRender();
+
+/* ---------- 95 · Graphique qui se transforme ---------- */
+let v9PrPrev = null, v9Morph = null;
+function v9PrSig(d) {
+  return (d.active || []).map(p => p.id + ':' + p.points.length + ':' + (p.points[0] ? p.points[0].dateMs + '/' + p.points[0].value : '') + ':' + (p.points.length ? p.points[p.points.length - 1].value : '')).join('|') + '#' + d.yMin + '/' + d.yMax;
+}
+const _v9RenderPR = renderPowerRankingChart;
+renderPowerRankingChart = function() {
+  const prev = currentChartData;
+  const r = _v9RenderPR.apply(this, arguments);
+  v9PrPrev = prev && prev.active && prev.active.length ? prev : null;
+  return r;
+};
+function v9Blend(m, e) {
+  const next = m.next, low = next.yMin;
+  const active = [];
+  next.active.forEach(np => {
+    const op = m.prev.get(np.id);
+    let pts;
+    if (op && op.points.length && np.points.length) {
+      const first = np.points[0].dateMs;
+      const tail = op.points.filter(pt => pt.dateMs < first);
+      pts = tail.concat(np.points.map(pt => {
+        const ov = interpolateInPoints(op.points, pt.dateMs);
+        return Object.assign({}, pt, { value: ov == null ? pt.value : ov + (pt.value - ov) * e });
+      }));
+    } else {
+      pts = np.points.map(pt => Object.assign({}, pt, { value: low + (pt.value - low) * e }));
+    }
+    const cups = (np.cups || []).map(c => { const v = interpolateInPoints(pts, c.dateMs); return v == null ? c : Object.assign({}, c, { value: v }); });
+    active.push(Object.assign({}, np, { points: pts, cups }));
+  });
+  m.prev.forEach((op, id) => {
+    if (next.active.some(p => p.id === id) || !op.points.length) return;
+    active.push(Object.assign({}, op, { cups: [], points: op.points.map(pt => Object.assign({}, pt, { value: pt.value + (low - pt.value) * e })) }));
+  });
+  return Object.assign({}, next, { active });
+}
+const _v9PrDraw = v5PrDraw;
+v5PrDraw = function() {
+  const m = v9Morph;
+  if (!m) return _v9PrDraw.apply(this, arguments);
+  if (currentChartData !== m.next) { v9Morph = null; return _v9PrDraw.apply(this, arguments); }
+  const k = Math.min(1, (performance.now() - m.t0) / m.dur);
+  if (k >= 1) { v9Morph = null; return _v9PrDraw.apply(this, arguments); }
+  const e = 1 - Math.pow(1 - k, 3);
+  currentChartData = v9Blend(m, e);
+  try { return _v9PrDraw.apply(this, arguments); }
+  finally { currentChartData = m.next; }
+};
+const _v9SetupChart = setupChartInteractions;
+setupChartInteractions = function() {
+  const svg = document.getElementById('powerChart');
+  const fresh = !!svg && svg !== v5Pr.svg;
+  const prev = v9PrPrev; v9PrPrev = null;
+  const data = currentChartData;
+  if (fresh && prev && data && data.active && data.active.length && !V2_REDUCED && v5Pr.drawn && v9PrSig(prev) !== v9PrSig(data)) {
+    const map = new Map();
+    prev.active.forEach(p => { if (p.points && p.points.length) map.set(p.id, p); });
+    v9Morph = { prev: map, next: data, t0: performance.now(), dur: 650 };
+  } else if (fresh) v9Morph = null;
+  const r = _v9SetupChart.apply(this, arguments);
+  if (v9Morph && fresh && v5Pr.dom === v5Pr.target) {
+    const loop = () => { if (!v9Morph || v5Pr.svg !== svg) return; v5PrDraw(); if (v9Morph) requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+  return r;
+};
+
+/* ---------- 88 · Bloc-notes rapide ---------- */
+const V9_PAD_KEY = 'quick_pad';
+const v9Pad = { loaded: false, text: '', timer: 0, el: null, fab: null };
+function v9PadBuild() {
+  if (v9Pad.el) return;
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'v9-pad-fab';
+  fab.id = 'v9PadFab';
+  fab.title = 'Bloc-notes';
+  fab.setAttribute('aria-label', 'Ouvrir le bloc-notes');
+  fab.setAttribute('aria-expanded', 'false');
+  fab.setAttribute('aria-controls', 'v9Pad');
+  fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><i class="dot" aria-hidden="true"></i>';
+  fab.addEventListener('click', () => v9PadToggle());
+  const el = document.createElement('section');
+  el.className = 'v9-pad';
+  el.id = 'v9Pad';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'false');
+  el.setAttribute('aria-labelledby', 'v9PadTitle');
+  el.innerHTML =
+    '<div class="v9-pad-h"><b id="v9PadTitle">Bloc-notes</b><span id="v9PadSt" aria-live="polite"></span>' +
+      '<button type="button" class="v9-pad-x" id="v9PadX" aria-label="Fermer le bloc-notes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<textarea id="v9PadText" aria-label="Texte du bloc-notes" placeholder="Note en vrac : une idée, un numéro, une info à retenir…"></textarea>' +
+    '<div class="v9-pad-f"><label for="v9PadWho">Pour</label><select id="v9PadWho"></select><select id="v9PadCat" aria-label="Catégorie de la note"></select></div>' +
+    '<div class="v9-pad-a"><button type="button" class="v9-pad-clr" id="v9PadClr">Effacer</button><button type="button" class="v9-pad-go" id="v9PadGo">En faire une note</button></div>';
+  document.body.appendChild(el);
+  document.body.appendChild(fab);
+  document.body.classList.add('v9-padfab');
+  v9Pad.el = el; v9Pad.fab = fab;
+  const ta = el.querySelector('#v9PadText');
+  ta.addEventListener('input', () => {
+    v9Pad.text = ta.value;
+    v9PadStatus('Enregistrement…');
+    v9PadDot();
+    clearTimeout(v9Pad.timer);
+    v9Pad.timer = setTimeout(v9PadPersist, 900);
+    v9PadCanGo();
+  });
+  el.querySelector('#v9PadX').addEventListener('click', () => { v9PadToggle(false); fab.focus(); });
+  el.querySelector('#v9PadClr').addEventListener('click', () => {
+    if (!ta.value) return;
+    const old = ta.value;
+    ta.value = ''; v9Pad.text = ''; v9PadPersist(); v9PadDot(); v9PadCanGo(); ta.focus();
+    showToast('Bloc-notes effacé', 'info', { action: { label: 'Annuler', onClick: () => { ta.value = old; v9Pad.text = old; v9PadPersist(); v9PadDot(); v9PadCanGo(); } } });
+  });
+  el.querySelector('#v9PadGo').addEventListener('click', v9PadToNote);
+  el.querySelector('#v9PadWho').addEventListener('change', e => { try { localStorage.setItem('v9_pad_who', e.target.value); } catch (x) {} v9PadCanGo(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !el.classList.contains('open')) return;
+    const inPad = el.contains(document.activeElement);
+    if (!inPad && (document.querySelector('.modal-overlay.active, .search-palette.active, .v2-sheet-wrap.open') || (document.activeElement && document.activeElement !== document.body))) return;
+    if (typeof v8Rec !== 'undefined' && v8Rec && v8Rec.ta && v8Rec.ta.id === 'v9PadText') return;
+    e.stopPropagation(); v9PadToggle(false); fab.focus();
+  }, true);
+  if (typeof v8DicWrap === 'function') v8DicWrap(ta);
+}
+function v9PadStatus(t) { const s = document.getElementById('v9PadSt'); if (s) s.textContent = t; }
+function v9PadDot() { if (v9Pad.fab) v9Pad.fab.classList.toggle('has', !!v9Pad.text.trim()); }
+function v9PadCanGo() {
+  const go = document.getElementById('v9PadGo'), who = document.getElementById('v9PadWho');
+  if (go) go.disabled = !v9Pad.text.trim() || !who || !who.value;
+}
+async function v9PadLoad() {
+  if (v9Pad.loaded) return;
+  v9Pad.loaded = true;
+  try {
+    const r = await appStorage.get(V9_PAD_KEY);
+    if (r && r.value) { const o = JSON.parse(r.value); v9Pad.text = (o && typeof o.t === 'string') ? o.t : ''; }
+  } catch (e) {}
+  const ta = document.getElementById('v9PadText');
+  if (ta && !ta.value) ta.value = v9Pad.text;
+  v9PadDot(); v9PadCanGo();
+  v9PadStatus(v9Pad.text.trim() ? 'Enregistré' : 'Vide');
+}
+async function v9PadPersist() {
+  clearTimeout(v9Pad.timer);
+  try {
+    await appStorage.set(V9_PAD_KEY, JSON.stringify({ t: v9Pad.text, at: Date.now() }));
+    v9PadStatus(v9Pad.text.trim() ? 'Enregistré' : 'Vide');
+  } catch (e) { v9PadStatus('Non enregistré'); }
+}
+function v9PadFill() {
+  const who = document.getElementById('v9PadWho'), cat = document.getElementById('v9PadCat');
+  if (!who || !cat) return;
+  const list = (players || []).slice().sort((a, b) => String(a.pseudo || '').localeCompare(String(b.pseudo || ''), 'fr'));
+  let cur = who.value;
+  const open = document.querySelector('#notesModal.active, #detailModal.active');
+  if (open && typeof editingId !== 'undefined' && editingId && list.some(p => p.id === editingId)) cur = editingId;
+  if (!cur) { try { cur = localStorage.getItem('v9_pad_who') || ''; } catch (e) {} }
+  who.innerHTML = list.length ? list.map(p => '<option value="' + escapeAttr(p.id) + '">' + escapeHtml(p.pseudo || '?') + '</option>').join('') : '<option value="">Aucun joueur</option>';
+  if (cur && list.some(p => p.id === cur)) who.value = cur;
+  if (!cat.options.length) cat.innerHTML = '<option value="">Sans catégorie</option>' + NOTE_CATEGORIES.map(c => '<option value="' + c.id + '">' + escapeHtml(c.label) + '</option>').join('');
+  v9PadCanGo();
+}
+function v9PadToggle(force) {
+  v9PadBuild();
+  const on = force == null ? !v9Pad.el.classList.contains('open') : !!force;
+  v9Pad.el.classList.toggle('open', on);
+  document.body.classList.toggle('v9-padopen', on);
+  v9Pad.fab.setAttribute('aria-expanded', on);
+  v9Pad.fab.setAttribute('aria-label', on ? 'Fermer le bloc-notes' : 'Ouvrir le bloc-notes');
+  if (!on) { if (v9Pad.timer) v9PadPersist(); if (typeof v8Rec !== 'undefined' && v8Rec && v8Rec.ta && v8Rec.ta.id === 'v9PadText') v8DicStop(true); return; }
+  v9PadFill();
+  v9PadLoad().then(() => {
+    const ta = document.getElementById('v9PadText');
+    if (ta) requestAnimationFrame(() => { ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); });
+  });
+}
+async function v9PadToNote() {
+  const ta = document.getElementById('v9PadText'), who = document.getElementById('v9PadWho'), cat = document.getElementById('v9PadCat');
+  const text = (ta.value || '').trim();
+  if (!text) { ta.focus(); return; }
+  const p = players.find(x => x.id === who.value);
+  if (!p) { showToast('Choisis un joueur pour cette note', 'error'); return; }
+  if (!p.noteHistory) p.noteHistory = [];
+  const note = { id: genId('n'), text, category: cat.value || undefined, createdAt: Date.now() };
+  p.noteHistory.push(note);
+  try {
+    await savePlayerKey(p);
+  } catch (err) {
+    p.noteHistory = p.noteHistory.filter(n => n !== note);
+    showToast(err.message, 'error');
+    return;
+  }
+  ta.value = ''; v9Pad.text = ''; v9PadPersist(); v9PadDot(); v9PadCanGo();
+  ta.focus({ preventScroll: true });
+  showToast('Note ajoutée à ' + p.pseudo, 'success');
+  try {
+    const nm = document.getElementById('notesModal');
+    if (nm && nm.classList.contains('active') && editingId === p.id) renderNotesModal(p);
+    if (currentTab === 'notes') renderNotesGrid();
+  } catch (e) {}
+}
+const _v9OpenSheet = v2OpenSheet;
+v2OpenSheet = function(kind) {
+  const r = _v9OpenSheet.apply(this, arguments);
+  try {
+    if (kind !== 'actions') return r;
+    const qa = document.querySelector('#v2SheetBody .v2-qa');
+    if (!qa || qa.querySelector('.v9-qa-pad')) return r;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'v9-qa-pad';
+    b.innerHTML = '<span style="color:#ffd23d;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>Bloc-notes';
+    b.addEventListener('click', () => { v2CloseSheet(); setTimeout(() => v9PadToggle(true), 120); });
+    qa.appendChild(b);
+  } catch (e) { console.error(e); }
+  return r;
+};
+v9PadBuild();
+v9PadLoad();
 
 /* ============================================================
    INIT
