@@ -4737,6 +4737,149 @@
     .v9-save .spn { animation-duration: 2s; }
   }
 
+/* ===================== V10 : finitions téléphone ===================== */
+  @media (max-width: 700px) {
+    html { -webkit-text-size-adjust: 100%; }
+    body { -webkit-tap-highlight-color: transparent; }
+    .app {
+      padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(120px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    }
+
+    /* En-tête : logo + boutons sur une seule ligne, îlot dessous */
+    .header { flex-wrap: wrap; gap: 10px 8px; padding-bottom: 12px; margin-bottom: 16px; }
+    .header .brand { flex: 1 1 0; min-width: 0; }
+    .header .brand h1 { font-size: 15.5px; letter-spacing: -.01em; }
+    .header .logo { width: 32px; height: 32px; }
+    .header .header-actions { gap: 5px; }
+    .header .notif-btn, .header .v4-search { width: 36px; height: 36px; border-radius: 11px; }
+    .header .v9-save { width: 32px; height: 32px; }
+    .v4-theme { width: 52px; height: 30px; }
+    .v4-theme .knob { width: 22px; height: 22px; }
+    :root[data-theme="light"] .v4-theme .knob { transform: translateX(22px); }
+    .v4-island { height: 40px; border-radius: 14px; }
+    .v4-island .t { flex: 0 1 auto; max-width: 62%; white-space: nowrap; }
+    .v4-island .d { flex: 1 1 0; min-width: 0; white-space: nowrap; margin-left: 0; }
+    .header.v6-sticky { padding-top: calc(12px + env(safe-area-inset-top, 0px)); margin-top: calc(-12px - env(safe-area-inset-top, 0px)); }
+    .header.v6-sticky.v6-cond { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+    .header.v6-sticky::before { inset: 0 -16px; -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+
+    /* Accueil */
+    .v4-hello { margin: 2px 0 16px; gap: 12px; align-items: flex-start; }
+    .v4-hello h2 { font-size: 27px; }
+    .v4-hello p { font-size: 13px; line-height: 1.45; margin-top: 4px; }
+    .v4-hello .v6-rep-btn { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 11px; }
+
+    .dash-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .dash-stat { padding: 14px 14px 12px; border-radius: 16px; }
+    .dash-stat::after { width: 70px; height: 70px; top: -24px; right: -24px; }
+    .dash-stat .stat-lbl { font-size: 10px; letter-spacing: .06em; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dash-stat .stat-val { font-size: 25px; line-height: 1.15; white-space: nowrap; }
+    .dash-stat .stat-sub { font-size: 11px; line-height: 1.35; }
+    .dash-stat .v2-spark { height: 26px; margin-top: 8px; }
+
+    .dash-panel, .chart-panel { padding: 16px; border-radius: 18px; }
+    .chart-panel { margin-bottom: 16px; }
+    .dash-twocol { gap: 14px; }
+    .dash-panel h4 { margin-bottom: 12px; }
+
+    /* Objectifs : une rangée qu'on fait défiler */
+    .v2-goals {
+      grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(92px, 1fr);
+      gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin: 4px -16px 0; padding: 0 16px 2px; scroll-padding-inline: 16px;
+    }
+    .v2-goals::-webkit-scrollbar { display: none; }
+    .v2-goal { scroll-snap-align: start; padding: 10px 4px 8px; background: var(--bg-3); border: 1px solid var(--border); border-radius: 14px; }
+    .v2-goal svg { width: 72px; height: 72px; }
+    .v2-goal .who { font-size: 12px; }
+    .v2-goal .what { font-size: 10.5px; line-height: 1.3; }
+
+    /* Graphique : boutons sur une ligne défilante */
+    .chart-head { gap: 10px; margin-bottom: 10px; }
+    .chart-head h4 { flex: 1 1 100%; }
+    .chart-controls, .filter-chips {
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+      margin-left: -16px; margin-right: -16px; padding: 2px 16px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent);
+      mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent);
+    }
+    .chart-controls { flex: 1 1 100%; max-width: none; }
+    .chart-controls::-webkit-scrollbar, .filter-chips::-webkit-scrollbar { display: none; }
+    .chart-controls > *, .filter-chips > * { flex: 0 0 auto; }
+    .chart-legend { gap: 6px; }
+    .chart-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .chart-stat-row { grid-template-columns: 1fr; gap: 6px; padding: 10px; border-radius: 12px; }
+    .chart-stat-row .stats-grid { gap: 2px; }
+
+    /* Joueurs : filtres sur une ligne défilante */
+    .toolbar { gap: 10px; margin-bottom: 16px; }
+    .search { min-width: 0; flex: 1 1 100%; }
+    .filter-bar { gap: 10px; margin-bottom: 14px; }
+    .filter-chips { flex: 1 1 100%; }
+    .filter-bar > select, .filter-bar .sort-select { margin-left: auto; }
+    .grid { gap: 14px; }
+
+    /* Négos */
+    .v4-fn { height: 112px; }
+    .v4-fn .st { padding: 8px 7px; border-radius: 11px; }
+    .v4-fn .st span { font-size: 10.5px; }
+
+    /* Fenêtres : panneau qui monte du bas */
+    .modal-overlay { align-items: flex-end; padding: calc(20px + env(safe-area-inset-top, 0px)) 0 0; }
+    .modal {
+      max-width: none !important; width: 100%;
+      max-height: calc(100vh - 20px - env(safe-area-inset-top, 0px));
+      max-height: calc(100dvh - 20px - env(safe-area-inset-top, 0px));
+      border-radius: 26px 26px 0 0; border-bottom: 0;
+      padding: 30px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+      overscroll-behavior: contain;
+      box-shadow: 0 -1px 0 rgba(162,89,255,.25), 0 -20px 60px rgba(0,0,0,.55);
+    }
+    .modal::before {
+      content: ""; position: absolute; top: 9px; left: 50%; width: 40px; height: 5px; margin-left: -20px;
+      border-radius: 4px; background: var(--border-strong); pointer-events: none; z-index: 6;
+    }
+    #detailModal .modal::before { background: rgba(255,255,255,.45); }
+    .modal-overlay.active .modal { animation: v10SheetUp .5s cubic-bezier(.2,1,.3,1); }
+    @keyframes v10SheetUp { from { transform: translateY(100%); } to { transform: none; } }
+    .modal.v10-drag { transition: none !important; }
+    .modal.v10-moved { animation: none !important; }
+    .modal.v10-back { transition: transform .35s cubic-bezier(.2,1,.3,1); }
+    .modal-close { top: 18px; right: 16px; width: 34px; height: 34px; border-radius: 11px; }
+    .modal h2 { font-size: 20px; padding-right: 44px; }
+    .modal .modal-sub { margin-bottom: 18px; }
+    .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .modal-actions { gap: 8px; }
+
+    /* Réglages : la commande passe sous le texte si elle est large */
+    .setting-row { flex-wrap: wrap; gap: 10px 12px; }
+    .setting-row .info { flex: 1 1 170px; }
+    .setting-row .control { margin-left: auto; }
+    .setting-row .control:has(input[type="range"]) { flex: 1 1 100%; }
+    .setting-row .control input[type="range"] { flex: 1; min-width: 0; }
+
+    /* Retour tactile */
+    .dash-stat, .player-mini, .v2-qa button, .v2-goal { transition: transform .18s cubic-bezier(.3,1.4,.5,1), background .2s, border-color .2s; }
+    .dash-stat:active, .player-mini:active, .v2-qa button:active, .v2-goal:active { transform: scale(.97); }
+    .dash-stat:hover { transform: none; }
+
+    /* Panneau d'actions fermé : vraiment caché */
+    .v2-sheet-wrap:not(.open) .v2-sheet { visibility: hidden; transition: transform .45s cubic-bezier(.2,1,.3,1), visibility 0s .45s; }
+  }
+  @media (max-width: 380px) {
+    .header .brand h1 { font-size: 14.5px; }
+    .dash-stat .stat-val { font-size: 22px; }
+    .v4-hello h2 { font-size: 24px; }
+  }
+  @supports (-webkit-touch-callout: none) {
+    @media (max-width: 700px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea { font-size: 16px !important; }
+    }
+  }
+  @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+    .modal-overlay.active .modal { animation: none; }
+  }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -17807,6 +17950,92 @@ v2OpenSheet = function(kind) {
 };
 v9PadBuild();
 v9PadLoad();
+
+/* ============================================================
+   V10 — Finitions téléphone : fenêtres en panneau qu'on glisse
+   vers le bas pour fermer, barre du navigateur assortie au fond
+   ============================================================ */
+(function v10Viewport() {
+  const m = document.querySelector('meta[name="viewport"]');
+  if (m && !/viewport-fit/.test(m.content)) m.content += ', viewport-fit=cover';
+})();
+
+function v10ThemeColor() {
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (!m) return;
+  const c = getComputedStyle(document.documentElement).getPropertyValue('--bg-0').trim();
+  if (c) m.setAttribute('content', c);
+}
+v10ThemeColor();
+new MutationObserver(v10ThemeColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+const V10_MQ = window.matchMedia('(max-width: 700px)');
+const V10_NODRAG = 'input, textarea, select, button, a, label, [contenteditable], .chart-host, svg, canvas, .v2-kanban, .v4-tblwrap, .v2-goals, .chart-controls, .filter-chips, [draggable="true"]';
+let v10Drag = null;
+
+function v10CloseModal(modal) {
+  const ov = modal.closest('.modal-overlay');
+  const btn = modal.querySelector(':scope > .modal-close') || modal.querySelector('.modal-close');
+  if (btn) btn.click(); else if (ov) ov.classList.remove('active');
+  return !ov || !ov.classList.contains('active');
+}
+
+document.addEventListener('touchstart', (e) => {
+  v10Drag = null;
+  if (!V10_MQ.matches || e.touches.length !== 1) return;
+  const modal = e.target.closest && e.target.closest('.modal-overlay.active .modal');
+  if (!modal) return;
+  const t = e.touches[0], r = modal.getBoundingClientRect();
+  const inGrip = t.clientY - r.top < 44;
+  if (!inGrip && (modal.scrollTop > 0 || e.target.closest(V10_NODRAG))) return;
+  v10Drag = { modal, y0: t.clientY, x0: t.clientX, t0: Date.now(), dy: 0, on: false, grip: inGrip };
+}, { passive: true });
+
+document.addEventListener('touchmove', (e) => {
+  const d = v10Drag;
+  if (!d) return;
+  const t = e.touches[0], dy = t.clientY - d.y0, dx = t.clientX - d.x0;
+  if (!d.on) {
+    if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
+    if (dy <= 0 || Math.abs(dx) > Math.abs(dy) || (!d.grip && d.modal.scrollTop > 0)) { v10Drag = null; return; }
+    d.on = true; d.modal.classList.add('v10-drag', 'v10-moved');
+  }
+  e.preventDefault();
+  d.dy = Math.max(0, dy);
+  d.modal.style.transform = 'translateY(' + (d.dy < 0 ? 0 : d.dy) + 'px)';
+  const ov = d.modal.closest('.modal-overlay');
+  if (ov) ov.style.backgroundColor = 'rgba(7,7,11,' + (0.75 * Math.max(0.2, 1 - d.dy / 500)).toFixed(3) + ')';
+}, { passive: false });
+
+function v10DragEnd() {
+  const d = v10Drag; v10Drag = null;
+  if (!d || !d.on) return;
+  const m = d.modal, ov = m.closest('.modal-overlay');
+  const v = d.dy / Math.max(1, Date.now() - d.t0);
+  m.classList.remove('v10-drag');
+  const reset = () => { m.style.transform = ''; if (ov) ov.style.backgroundColor = ''; };
+  if (d.dy > 130 || (d.dy > 40 && v > 0.6)) {
+    const anim = m.animate ? m.animate([{ transform: 'translateY(' + d.dy + 'px)' }, { transform: 'translateY(100%)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' }) : null;
+    const done = () => {
+      const closed = v10CloseModal(m);
+      if (anim) anim.cancel();
+      reset();
+      if (!closed) { m.classList.add('v10-back'); setTimeout(() => m.classList.remove('v10-back'), 360); }
+    };
+    if (anim) anim.onfinish = done; else done();
+  } else {
+    m.classList.add('v10-back');
+    m.style.transform = 'translateY(0)';
+    if (ov) ov.style.backgroundColor = '';
+    setTimeout(() => { m.classList.remove('v10-back'); reset(); }, 360);
+  }
+}
+document.addEventListener('touchend', v10DragEnd, { passive: true });
+const v10MoObs = new MutationObserver((list) => list.forEach((r) => {
+  if (!r.target.classList.contains('active')) r.target.querySelectorAll('.modal.v10-moved').forEach((m) => m.classList.remove('v10-moved'));
+}));
+document.querySelectorAll('.modal-overlay').forEach((o) => v10MoObs.observe(o, { attributes: true, attributeFilter: ['class'] }));
+document.addEventListener('touchcancel', v10DragEnd, { passive: true });
 
 /* ============================================================
    INIT
