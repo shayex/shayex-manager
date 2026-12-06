@@ -4880,6 +4880,134 @@
     .modal-overlay.active .modal { animation: none; }
   }
 
+/* ===================== V11 : salaires, raccourcis, chiffres, icônes, pièces, halo, capture ===================== */
+  /* 98 · Salaires versés */
+  .v11-sal h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .v11-sal-sum { font-size: 12px; font-weight: 600; color: var(--text-dim); text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .v11-sal-bar { height: 7px; border-radius: 9px; background: var(--bg-3); overflow: hidden; margin-bottom: 12px; }
+  .v11-sal-bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan)); transition: width .6s cubic-bezier(.3,1.2,.5,1); }
+  .v11-sal-ms { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .v11-sal-m {
+    font: inherit; text-align: left; cursor: pointer; display: grid; gap: 2px; padding: 8px 10px; min-height: 48px;
+    border-radius: 11px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text);
+    transition: border-color .25s, background .25s, transform .15s;
+  }
+  .v11-sal-m:hover { border-color: var(--border-strong); }
+  .v11-sal-m:active { transform: scale(.96); }
+  .v11-sal-m b { font-size: 13px; font-weight: 600; }
+  .v11-sal-m span { font-size: 11px; color: var(--text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v11-sal-m.p { border-color: rgba(57,255,132,.4); background: rgba(57,255,132,.07); }
+  .v11-sal-m.p span { color: var(--neon-green); }
+  .v11-sal-m.l { border-color: rgba(255,138,61,.55); background: rgba(255,138,61,.09); }
+  .v11-sal-m.l span { color: var(--neon-orange); font-weight: 600; }
+  .v11-sal-m.o { opacity: .6; }
+  .v11-sal-more { font: inherit; font-size: 12px; margin-top: 8px; background: none; border: 0; color: var(--neon-purple); cursor: pointer; padding: 6px 0; }
+  .v11-sal .v11-sal-al { font-size: 12.5px; color: var(--neon-green); margin-top: 10px; }
+  .v11-sal .v11-sal-al.bad { color: var(--neon-orange); }
+  .v11-sal-al b { font-weight: 700; }
+  .v11-sal .v11-sal-hint { font-size: 11.5px; color: var(--text-mute); margin-top: 4px; line-height: 1.45; }
+  :root[data-theme="light"] .v11-sal-m.p { background: rgba(22,163,74,.07); border-color: rgba(22,163,74,.35); }
+  :root[data-theme="light"] .v11-sal-m.l { background: rgba(234,88,12,.07); border-color: rgba(234,88,12,.4); }
+
+  /* 106 · Grands chiffres soignés */
+  .dash-stat .stat-val, .chart-stat-row .stats-grid .val, .v2-palmares b { font-variant-numeric: tabular-nums; }
+  .v11-u { font-size: .56em; font-weight: 500; color: var(--text-dim); margin-left: .16em; letter-spacing: 0; vertical-align: baseline; }
+  .v2-palmares b .v11-u { color: inherit; opacity: .7; }
+  .v11-tr { font-weight: 600; white-space: nowrap; }
+  .v11-tr.up { color: var(--neon-green); }
+  .v11-tr.down { color: var(--neon-red); }
+
+  /* 107 · Icônes qui s'animent */
+  svg[data-v11] * { transform-box: fill-box; transform-origin: center; }
+  svg[data-v11="pop"].v11-go > * { animation: v11Pop .5s cubic-bezier(.3,1.6,.5,1) both; }
+  svg[data-v11="pop"].v11-go > :nth-child(2) { animation-delay: .06s; }
+  svg[data-v11="pop"].v11-go > :nth-child(3) { animation-delay: .12s; }
+  svg[data-v11="pop"].v11-go > :nth-child(4) { animation-delay: .18s; }
+  @keyframes v11Pop { 40% { transform: scale(.6); } }
+  svg[data-v11="hop"].v11-go > circle { animation: v11Hop .55s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes v11Hop { 40% { transform: translateY(-3.5px); } }
+  svg[data-v11="draw"].v11-go .v11-dr { stroke-dasharray: 1; animation: v11Draw .8s ease-out; }
+  @keyframes v11Draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  svg[data-v11="wig"].v11-go { animation: v11Wig .6s ease; }
+  @keyframes v11Wig { 20% { transform: rotate(-9deg); } 45% { transform: rotate(7deg); } 70% { transform: rotate(-4deg); } }
+  svg[data-v11="rise"].v11-go > * { animation: v11Rise .55s cubic-bezier(.3,1.5,.5,1); transform-origin: bottom; }
+  @keyframes v11Rise { 0% { transform: scaleY(.55); } }
+  svg[data-v11="flip"].v11-go { animation: v11Flip .6s ease; }
+  @keyframes v11Flip { 50% { transform: rotateX(80deg); } }
+  svg[data-v11="dots"].v11-go > * { animation: v11Hop .45s cubic-bezier(.3,1.6,.5,1) both; }
+  svg[data-v11="dots"].v11-go > :nth-child(2) { animation-delay: .07s; }
+  svg[data-v11="dots"].v11-go > :nth-child(3) { animation-delay: .14s; }
+  svg[data-v11="ring"].v11-go { animation: v11Ring .8s ease; transform-origin: 50% 8%; }
+  @keyframes v11Ring { 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+  svg[data-v11="zoom"].v11-go { animation: v11Zoom .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes v11Zoom { 40% { transform: scale(1.28) rotate(-8deg); } }
+  svg[data-v11="spin"].v11-go { animation: v11Spin .55s cubic-bezier(.3,1.4,.5,1); }
+  @keyframes v11Spin { from { transform: rotate(-90deg); } }
+  svg[data-v11="gear"].v11-go { animation: v11Gear .7s cubic-bezier(.3,1.2,.5,1); }
+  @keyframes v11Gear { from { transform: rotate(0); } to { transform: rotate(120deg); } }
+
+  /* 108 · Pluie de pièces */
+  .v11-coins { position: fixed; inset: 0; z-index: 1300; pointer-events: none; perspective: 400px; }
+  .v11-coins i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6b0, #ffd23d 45%, #c79100); box-shadow: 0 0 10px rgba(255,210,61,.6), inset 0 0 0 1.5px rgba(160,110,0,.5); }
+  .v11-gain-hit { animation: v11GainHit 1.4s ease; border-radius: 6px; }
+  @keyframes v11GainHit { 0%, 100% { text-shadow: none; } 20% { text-shadow: 0 0 18px rgba(57,255,132,.8); transform: scale(1.08); } 45% { transform: none; } }
+  .dash-stat.v11-gain-card { animation: v11GainCard 2.2s ease; }
+  @keyframes v11GainCard { 15%, 55% { border-color: rgba(57,255,132,.6); box-shadow: 0 0 0 1px rgba(57,255,132,.35), 0 0 30px rgba(57,255,132,.25); } }
+
+  /* 110 · Halo d'urgence */
+  .v11-halo { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; }
+  .card.v11-hw .v11-halo { box-shadow: inset 0 0 0 1.5px rgba(255,138,61,.55), inset 0 0 26px rgba(255,138,61,.16); }
+  .card.v11-hu .v11-halo { box-shadow: inset 0 0 0 2px rgba(255,82,82,.95), inset 0 0 46px rgba(255,82,82,.38); animation: v11Breath var(--v11sp, 1.4s) ease-in-out infinite; }
+  .card.v11-hu { box-shadow: 0 0 30px rgba(255,82,82,.3); border-color: rgba(255,82,82,.6); }
+  .card.v11-hu .contract-strip { border-color: rgba(255,82,82,.6); background: rgba(255,82,82,.1); }
+  .card.v11-hu .contract-strip .val { color: var(--neon-red); font-weight: 700; }
+  @keyframes v11Breath { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  .v4-row.v11-hw > td:first-child { box-shadow: inset 3px 0 0 var(--neon-orange); }
+  .v4-row.v11-hw { background: rgba(255,138,61,.05); }
+  .v4-row.v11-hu > td:first-child { box-shadow: inset 3px 0 0 var(--neon-red); }
+  .v4-row.v11-hu { animation: v11RowBreath var(--v11sp, 1.4s) ease-in-out infinite; }
+  @keyframes v11RowBreath { 0%, 100% { background: rgba(255,82,82,.04); } 50% { background: rgba(255,82,82,.13); } }
+
+  /* 111 · Lire le PR depuis une capture */
+  .v11-ocr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .v11-ocr-btn { display: inline-flex; align-items: center; gap: 7px; }
+  .v11-ocr-btn svg { width: 15px; height: 15px; }
+  .v11-ocr-btn:disabled { opacity: .55; cursor: progress; }
+  .v11-ocr-st { font-size: 12px; color: var(--text-mute); flex: 1 1 200px; line-height: 1.4; }
+  .v11-ocr-st.ok { color: var(--neon-green); }
+  .v11-ocr-st.warn { color: var(--neon-yellow); }
+  .v11-ocr-st.bad { color: var(--neon-orange); }
+  .v11-ocr-st b { color: var(--text); }
+  .v11-ocr-sw, .v11-ocr-c, .v11-oz-pick button { font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; min-height: 30px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg-3); color: var(--text); cursor: pointer; margin: 2px 4px 2px 0; }
+  .v11-ocr-sw:hover, .v11-ocr-c:hover, .v11-oz-pick button:hover { border-color: var(--neon-purple); }
+  .v11-ocr-cands { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 11.5px; color: var(--text-mute); }
+  .v11-ocr-cands:empty { display: none; }
+  .v11-ocr-cands span { margin-right: 4px; }
+  .v11-drop.v11-over, .v11-ocr-zone.v11-over { outline: 2px dashed var(--neon-cyan); outline-offset: 3px; }
+  input.v11-filled { animation: v11Filled 1.2s ease; }
+  @keyframes v11Filled { 0%, 60% { border-color: var(--neon-green) !important; box-shadow: 0 0 0 4px rgba(57,255,132,.18); } }
+  .v11-ocr-zone { margin: 0 0 16px; }
+  .v11-oz-main {
+    font: inherit; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; color: var(--text);
+    padding: 14px 16px; border-radius: 16px; border: 1.5px dashed var(--border-strong);
+    background: linear-gradient(135deg, rgba(34,211,238,.06), rgba(162,89,255,.06));
+    transition: border-color .2s, background .2s;
+  }
+  .v11-oz-main:hover { border-color: var(--neon-cyan); }
+  .v11-oz-ic { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 12px; display: grid; place-items: center; color: var(--neon-cyan); background: rgba(34,211,238,.12); }
+  .v11-oz-ic svg { width: 22px; height: 22px; }
+  .v11-oz-main b { display: block; font-size: 14px; font-weight: 600; }
+  .v11-oz-main small { display: block; font-size: 12px; color: var(--text-dim); margin-top: 2px; line-height: 1.4; }
+  .v11-ocr-zone.busy .v11-oz-ic { animation: v11Busy 1.1s ease-in-out infinite; }
+  @keyframes v11Busy { 50% { transform: scale(.88); opacity: .6; } }
+  .v11-oz-pick { display: flex; flex-wrap: wrap; margin-top: 8px; }
+  .v11-oz-pick:empty { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    svg[data-v11].v11-go, svg[data-v11].v11-go *, .card.v11-hu .v11-halo, .v4-row.v11-hu, .v11-gain-hit, .dash-stat.v11-gain-card, .v11-ocr-zone.busy .v11-oz-ic { animation: none !important; }
+    .card.v11-hu .v11-halo { opacity: 1; }
+  }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -18036,6 +18164,682 @@ const v10MoObs = new MutationObserver((list) => list.forEach((r) => {
 }));
 document.querySelectorAll('.modal-overlay').forEach((o) => v10MoObs.observe(o, { attributes: true, attributeFilter: ['class'] }));
 document.addEventListener('touchcancel', v10DragEnd, { passive: true });
+
+/* ============================================================
+   V11 — Idées 98, 103, 106, 107, 108, 110, 111
+   ============================================================ */
+const V11_RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V11_MO = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const V11_MOL = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const v11Pad2 = n => String(n).padStart(2, '0');
+const v11Today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const v11Ddmm = d => v11Pad2(d.getDate()) + '/' + v11Pad2(d.getMonth() + 1);
+
+/* ---------------------------------------------------------------------
+   98 — Suivi des salaires versés
+   --------------------------------------------------------------------- */
+const V11_SAL_GRACE = 5; // jours de tolérance après la fin du mois
+function v11SalSince() {
+  let s = null;
+  try { s = localStorage.getItem('v11_sal_since'); } catch (e) {}
+  if (!s) {
+    const d = new Date(); s = d.getFullYear() + '-' + v11Pad2(d.getMonth() + 1);
+    try { localStorage.setItem('v11_sal_since', s); } catch (e) {}
+  }
+  return s;
+}
+v11SalSince();
+
+function v11SalInfo(p) {
+  if (!p || !p.contractStart || !(Number(p.contractSalary) > 0)) return null;
+  if (normalizeSalaryFreq(p.contractSalaryFreq) !== 'monthly') return null;
+  const today = v11Today0();
+  const start = new Date(p.contractStart + 'T00:00:00');
+  if (isNaN(start) || start > today) return null;
+  let end = new Date(today.getFullYear(), today.getMonth(), 1);
+  if (!p.contractIndefinite && p.contractEnd) {
+    const ce = new Date(p.contractEnd + 'T00:00:00');
+    if (!isNaN(ce) && ce < end) end = new Date(ce.getFullYear(), ce.getMonth(), 1);
+  }
+  const since = v11SalSince(), pays = p.salaryPayments || {}, amount = Number(p.contractSalary);
+  const months = [];
+  for (let d = new Date(start.getFullYear(), start.getMonth(), 1); d <= end; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    const key = d.getFullYear() + '-' + v11Pad2(d.getMonth() + 1);
+    const due = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+    const late = Math.floor((today - due) / 86400000);
+    const paidAt = pays[key] || null;
+    let state;
+    if (paidAt) state = 'p';
+    else if (late > V11_SAL_GRACE) state = key >= since ? 'l' : 'o';
+    else state = 'u';
+    months.push({ key, y: d.getFullYear(), m: d.getMonth(), due, late, paidAt, state });
+  }
+  const counted = months.filter(m => m.state === 'p' || m.state === 'l');
+  const received = months.filter(m => m.state === 'p').length * amount;
+  return { months, amount, received, expected: counted.length * amount, late: months.filter(m => m.state === 'l') };
+}
+
+function v11SalStateTxt(m) {
+  if (m.state === 'p') { const d = new Date(m.paidAt + 'T00:00:00'); return '✓ Payé' + (isNaN(d) ? '' : ' le ' + v11Ddmm(d)); }
+  if (m.state === 'l') return 'En retard · J+' + m.late;
+  if (m.state === 'o') return 'Non suivi';
+  return 'À venir · ' + v11Ddmm(m.due);
+}
+
+function v11SalHtml(p) {
+  const info = v11SalInfo(p);
+  if (!info) return '';
+  const all = info.months, showAll = v11SalHtml.open === p.id;
+  const list = showAll ? all : all.slice(-12);
+  const yNow = new Date().getFullYear();
+  const pct = info.expected ? Math.round(info.received / info.expected * 100) : 0;
+  const org = p.organization ? escapeHtml(p.organization) : 'l\'orga';
+  const alert = info.late.length
+    ? '<p class="v11-sal-al bad">⚠ <b>' + info.late.length + ' salaire' + (info.late.length > 1 ? 's' : '') + ' en retard</b> · ' + info.late.map(m => V11_MOL[m.m]).join(', ') + ' · relancer ' + org + '</p>'
+    : '<p class="v11-sal-al">✓ Aucun retard' + (info.expected && info.received >= info.expected ? ' · tout est à jour' : '') + '</p>';
+  return '<div class="detail-section v11-sal" id="v11Sal">' +
+    '<h4>Salaires versés <span class="v11-sal-sum">' + escapeHtml(fmtMoney(info.received)) + ' reçus sur ' + escapeHtml(fmtMoney(info.expected)) + '</span></h4>' +
+    '<div class="v11-sal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Salaires reçus"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="v11-sal-ms">' + list.map(m =>
+      '<button type="button" class="v11-sal-m ' + m.state + '" data-k="' + m.key + '" aria-pressed="' + (m.state === 'p') + '" title="' + (m.state === 'p' ? 'Cliquer pour annuler le paiement' : 'Cliquer pour marquer payé') + '">' +
+        '<b>' + V11_MO[m.m] + (m.y !== yNow ? ' ' + String(m.y).slice(2) : '') + '</b><span>' + escapeHtml(v11SalStateTxt(m)) + '</span></button>').join('') +
+    '</div>' +
+    (all.length > 12 ? '<button type="button" class="v11-sal-more" data-more="1">' + (showAll ? 'Voir les 12 derniers mois' : 'Voir les ' + all.length + ' mois du contrat') + '</button>' : '') +
+    alert +
+    '<p class="v11-sal-hint">Clique sur un mois quand le salaire de ' + escapeHtml(fmtMoney(info.amount)) + ' est arrivé. Un mois non payé ' + V11_SAL_GRACE + ' jours après sa fin passe en retard.</p>' +
+  '</div>';
+}
+
+function v11SalMount(p) {
+  const box = document.getElementById('detailContent');
+  if (!box || !p) return;
+  const old = document.getElementById('v11Sal');
+  const html = v11SalHtml(p);
+  if (old) { if (html) old.outerHTML = html; else old.remove(); return; }
+  if (!html) return;
+  const secs = [...box.querySelectorAll(':scope > .detail-section')];
+  const orgSec = secs.find(s => { const h = s.querySelector('h4'); return h && /^Organisation/.test(h.textContent.trim()); });
+  const anchor = orgSec ? orgSec.nextSibling : box.querySelector(':scope > .modal-actions');
+  const tmp = document.createElement('div'); tmp.innerHTML = html;
+  box.insertBefore(tmp.firstChild, anchor || null);
+}
+
+async function v11SalToggle(pid, key) {
+  const p = players.find(x => x.id === pid);
+  if (!p) return;
+  p.salaryPayments = Object.assign({}, p.salaryPayments || {});
+  const was = p.salaryPayments[key] || null;
+  if (was) delete p.salaryPayments[key]; else p.salaryPayments[key] = todayISO();
+  const mo = V11_MOL[+key.slice(5) - 1] + ' ' + key.slice(0, 4);
+  v11SalMount(p);
+  const btn = document.querySelector('#v11Sal .v11-sal-m[data-k="' + key + '"]');
+  if (btn) { btn.focus({ preventScroll: true }); if (!was && !V11_RM) btn.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1.04)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3,1.4,.5,1)' }); }
+  try {
+    await savePlayerKey(p);
+    updateNotifications();
+    showToast(was ? 'Paiement de ' + mo + ' annulé' : 'Salaire de ' + mo + ' marqué payé', 'success', {
+      action: { label: 'Annuler', onClick: () => v11SalToggle(pid, key) },
+    });
+  } catch (e) { showToast(e.message, 'error'); }
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('#v11Sal button');
+  if (!b) return;
+  const pid = document.getElementById('detailModal').dataset.v11pid;
+  const p = players.find(x => x.id === pid);
+  if (!p) return;
+  if (b.dataset.more) { v11SalHtml.open = v11SalHtml.open === p.id ? null : p.id; v11SalMount(p); return; }
+  if (b.dataset.k) v11SalToggle(p.id, b.dataset.k);
+});
+
+const _v11OpenDetail = openDetail;
+openDetail = function(id) {
+  const r = _v11OpenDetail.apply(this, arguments);
+  const dm = document.getElementById('detailModal');
+  if (dm) dm.dataset.v11pid = id;
+  try { v11SalMount(players.find(x => x.id === id)); } catch (e) { console.error(e); }
+  return r;
+};
+
+const _v11Notifs = computeNotifications;
+computeNotifications = function() {
+  const list = _v11Notifs.apply(this, arguments) || [];
+  try {
+    players.forEach(p => {
+      const info = v11SalInfo(p);
+      if (!info || !info.late.length) return;
+      const first = info.late[0];
+      const id = 'sal-late:' + p.id + ':' + info.late.map(m => m.key).join(',');
+      if (typeof dismissedNotifIds !== 'undefined' && dismissedNotifIds.has(id)) return;
+      list.push({
+        id, type: 'warning', priority: 4,
+        title: 'Salaire en retard : ' + p.pseudo,
+        desc: (info.late.length > 1 ? info.late.length + ' mois non reçus' : V11_MOL[first.m] + ' non reçu') + ' · J+' + first.late + (p.organization ? ' · relancer ' + p.organization : ''),
+        action: "switchTab('players');setTimeout(function(){openDetail('" + p.id + "');setTimeout(function(){var s=document.getElementById('v11Sal');if(s)s.scrollIntoView({block:'center',behavior:'smooth'});},500);},150);",
+      });
+    });
+    list.sort((a, b) => { if (a.type !== b.type) return a.type === 'danger' ? -1 : 1; return (a.priority || 99) - (b.priority || 99); });
+  } catch (e) { console.error(e); }
+  return list;
+};
+
+/* ---------------------------------------------------------------------
+   103 — Raccourcis sur l'icône de l'app installée
+   --------------------------------------------------------------------- */
+const V11_SHORTCUTS = [['Saisir un PR', 'PR', 'pr'], ['Nouvelle négo', 'Négo', 'neg'], ['Bloc-notes', 'Notes', 'pad'], ['Rechercher', 'Recherche', 'search']];
+(function v11Manifest() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.querySelector('link[rel="manifest"]');
+  const m = link && /^data:application\/manifest\+json;base64,(.+)$/.exec(link.getAttribute('href') || '');
+  if (!m) return;
+  try {
+    const j = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+    const base = location.origin + location.pathname;
+    j.start_url = base;
+    j.scope = base.replace(/[^/]*$/, '');
+    j.shortcuts = V11_SHORTCUTS.map(([name, short_name, a]) => ({ name, short_name, url: base + '?a=' + a }));
+    link.setAttribute('href', 'data:application/manifest+json;base64,' + btoa(unescape(encodeURIComponent(JSON.stringify(j)))));
+  } catch (e) { console.error('manifest', e); }
+})();
+
+function v11Launch() {
+  const q = new URLSearchParams(location.search);
+  const a = q.get('a');
+  if (!a || v11Launch.done) return;
+  v11Launch.done = true;
+  q.delete('a');
+  try { history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) {}
+  const acts = {
+    pr: () => v2QuickData(),
+    neg: () => openNegFormModal(),
+    pad: () => v9PadToggle(true),
+    search: () => openSearchPalette(),
+  };
+  if (!acts[a]) return;
+  let tries = 0;
+  const go = () => {
+    if (document.querySelector('.lock-screen.active, .auth-screen.active') && tries++ < 1200) { setTimeout(go, 500); return; }
+    try { closeMorningBriefing(); } catch (e) {}
+    setTimeout(() => { try { acts[a](); } catch (e) { console.error(e); } }, 250);
+  };
+  go();
+}
+const _v11Boot = bootApp;
+bootApp = async function() {
+  const r = await _v11Boot.apply(this, arguments);
+  try { v11Launch(); } catch (e) {}
+  return r;
+};
+
+/* ---------------------------------------------------------------------
+   106 — Grands chiffres soignés
+   --------------------------------------------------------------------- */
+const V11_NB = ' ';
+function v11Num(s) { return s.replace(/(\d)\.(\d)/g, '$1,$2'); }
+function v11FmtVal(el) {
+  const raw = el.textContent.trim();
+  const m = /^([+\-−]?[\d\s  ]*\d(?:[.,]\d+)?)\s*(k€|k|M€|M|€|%|pts)?$/.exec(raw);
+  if (!m || !m[2] && !/\./.test(m[1])) { el.dataset.v11txt = el.textContent; return; }
+  if (!el.dataset.v5Final && el.closest('.dash-stat')) el.dataset.v5Final = raw;
+  el.innerHTML = escapeHtml(v11Num(m[1])) + (m[2] ? '<span class="v11-u">' + escapeHtml(m[2]) + '</span>' : '');
+  el.setAttribute('aria-label', raw.replace(/(\d)\.(\d)/g, '$1,$2'));
+  el.dataset.v11txt = el.textContent;
+}
+function v11FmtSub(el) {
+  const raw = el.textContent;
+  let h = escapeHtml(raw);
+  h = h.replace(/(\d)\.(\d)/g, '$1,$2').replace(/(\d)\s?%/g, '$1' + V11_NB + '%').replace(/(\d)j\b/g, '$1' + V11_NB + 'j');
+  h = h.replace(/^(↑|↓)\s*([+\-−]?[\d\s  ,]+(?:k|€|pts)?)\s*/, (all, ar, n) => '<span class="v11-tr ' + (ar === '↑' ? 'up' : 'down') + '">' + ar + ' ' + n.trim() + '</span> ');
+  if (h !== escapeHtml(raw)) el.innerHTML = h;
+  el.dataset.v11txt = el.textContent;
+}
+function v11FmtAll(root) {
+  root = root || document;
+  root.querySelectorAll('.dash-stat .stat-val, .chart-stat-row .stats-grid .val, .v2-palmares b').forEach(el => {
+    if (el.querySelector('.v5-odo') || el.dataset.v11txt === el.textContent) return;
+    v11FmtVal(el);
+  });
+  root.querySelectorAll('.dash-stat .stat-sub, .chart-stat-row .chart-trend').forEach(el => {
+    if (el.dataset.v11txt === el.textContent) return;
+    v11FmtSub(el);
+  });
+}
+let v11FmtRaf = 0;
+const v11FmtObs = new MutationObserver(() => { cancelAnimationFrame(v11FmtRaf); v11FmtRaf = requestAnimationFrame(() => v11FmtAll()); });
+['dashboardContent', 'detailContent'].forEach(id => { const el = document.getElementById(id); if (el) v11FmtObs.observe(el, { childList: true, subtree: true, characterData: true }); });
+
+/* ---------------------------------------------------------------------
+   107 — Icônes qui s'animent
+   --------------------------------------------------------------------- */
+const V11_ICO = { dashboard: 'pop', players: 'hop', data: 'draw', notes: 'wig', orgs: 'rise', calendar: 'flip', more: 'dots' };
+function v11IcoTag() {
+  document.querySelectorAll('.tabs-row .tab[data-tab] > svg, .v2-bn[data-tab] > svg').forEach(svg => {
+    const t = svg.parentElement.dataset.tab;
+    if (V11_ICO[t] && !svg.dataset.v11) {
+      svg.dataset.v11 = V11_ICO[t];
+      if (V11_ICO[t] === 'draw') svg.querySelectorAll('path').forEach((p, i) => { if (i > 0) { p.setAttribute('pathLength', '1'); p.classList.add('v11-dr'); } });
+    }
+  });
+  const tag = (sel, k) => document.querySelectorAll(sel).forEach(svg => { if (!svg.dataset.v11) svg.dataset.v11 = k; });
+  tag('#notifBtn svg', 'ring');
+  tag('.v4-search > svg', 'zoom');
+  tag('.v2-fab svg', 'spin');
+  tag('.gear-btn svg', 'gear');
+}
+function v11IcoPlay(svg) {
+  if (V11_RM || !svg) return;
+  svg.classList.remove('v11-go');
+  void svg.getBoundingClientRect();
+  svg.classList.add('v11-go');
+  clearTimeout(svg._v11t);
+  svg._v11t = setTimeout(() => svg.classList.remove('v11-go'), 950);
+}
+const V11_ICO_HOST = '.tabs-row .tab, .v2-bn, #notifBtn, .v4-search, .v2-fab, .gear-btn';
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const h = e.target.closest && e.target.closest(V11_ICO_HOST);
+  if (!h || (e.relatedTarget && h.contains(e.relatedTarget))) return;
+  v11IcoPlay(h.querySelector('svg[data-v11]'));
+});
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse') return;
+  const h = e.target.closest && e.target.closest(V11_ICO_HOST);
+  if (h) v11IcoPlay(h.querySelector('svg[data-v11]'));
+}, { passive: true });
+v11IcoTag();
+setTimeout(v11IcoTag, 1500);
+
+/* ---------------------------------------------------------------------
+   108 — Pluie de pièces sur les gains
+   --------------------------------------------------------------------- */
+let v11GainFlash = false;
+function v11CashOf(p) { return (p && p.performances || []).reduce((s, x) => s + (Number(x.cash) || 0), 0); }
+function v11CountUp(el, from, to, fmt, dur) {
+  if (!el) return;
+  if (V11_RM) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const f = (t) => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(from + (to - from) * e));
+    if (k < 1 && el.isConnected) requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+}
+function v11Coins(fromRect, delta, before, after, again) {
+  const vis = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; };
+  const target = document.querySelector('#dataModal.active #dataModalContent .detail-grid > div:nth-child(2) .val');
+  // La ligne de la cup qu'on vient d'ajouter, si le total est hors de l'écran
+  const cashEls = [...document.querySelectorAll('#dataModal.active #dataModalContent .h-cash')];
+  const fresh = cashEls.find(e => e.textContent.trim() === fmtMoney(delta)) || cashEls[0];
+  if (!again && !vis(target) && fresh && !vis(fresh)) {
+    fresh.scrollIntoView({ block: 'nearest', behavior: V11_RM ? 'auto' : 'smooth' });
+    setTimeout(() => {
+      const nb = [...document.querySelectorAll('#dataModalContent .add-form-actions .btn-primary')].find(x => /submitPerformance/.test(x.getAttribute('onclick') || ''));
+      v11Coins(nb && vis(nb) ? nb.getBoundingClientRect() : null, delta, before, after, true);
+    }, V11_RM ? 0 : 420);
+    return;
+  }
+  const dest = vis(target) ? target : vis(fresh) ? fresh : null;
+  const tr = dest ? dest.getBoundingClientRect() : { left: innerWidth / 2 - 40, top: 24, width: 80, height: 20 };
+  const fr = fromRect && fromRect.width ? fromRect : { left: innerWidth / 2 - 30, top: innerHeight - 120, width: 60, height: 30 };
+  const sx = fr.left + fr.width / 2, sy = fr.top + fr.height / 2;
+  const tx = tr.left + Math.min(tr.width, 120) / 2, ty = tr.top + tr.height / 2;
+  const land = () => {
+    if (dest && dest !== target && dest.isConnected) { dest.classList.remove('v11-gain-hit'); void dest.offsetWidth; dest.classList.add('v11-gain-hit'); }
+    if (target && target.isConnected) {
+      v11CountUp(target, before, after, fmtMoney, 900);
+      target.classList.remove('v11-gain-hit'); void target.offsetWidth; target.classList.add('v11-gain-hit');
+    }
+  };
+  v11GainFlash = true;
+  if (V11_RM) { land(); return; }
+  const layer = document.createElement('div');
+  layer.className = 'v11-coins';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  const n = Math.min(16, 6 + Math.round(Math.log10(delta + 1) * 2));
+  let last = 0;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('i');
+    layer.appendChild(c);
+    const mx = sx + (tx - sx) * 0.45 + (Math.random() - 0.5) * 160;
+    const my = Math.min(sy, ty) - 50 - Math.random() * 70;
+    const dur = 750 + Math.random() * 300, delay = i * 40;
+    last = Math.max(last, dur + delay);
+    c.animate([
+      { transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.3)', opacity: 0 },
+      { transform: 'translate(' + mx + 'px,' + my + 'px) scale(1) rotateY(180deg)', opacity: 1, offset: 0.45 },
+      { transform: 'translate(' + (tx + (Math.random() - 0.5) * 36) + 'px,' + ty + 'px) scale(.45) rotateY(360deg)', opacity: 0.15 },
+    ], { duration: dur, delay, easing: 'cubic-bezier(.4,.1,.5,1)', fill: 'both' });
+  }
+  setTimeout(land, 620);
+  setTimeout(() => layer.remove(), last + 80);
+}
+const _v11SubPerf = submitPerformance;
+submitPerformance = async function(playerId) {
+  const p = players.find(x => x.id === playerId);
+  const before = v11CashOf(p);
+  const btn = [...document.querySelectorAll('#dataModalContent .add-form-actions .btn-primary')].find(b => /submitPerformance/.test(b.getAttribute('onclick') || ''));
+  const rect = btn ? btn.getBoundingClientRect() : null;
+  const r = await _v11SubPerf.apply(this, arguments);
+  const p2 = players.find(x => x.id === playerId);
+  const after = v11CashOf(p2);
+  if (after > before) {
+    const fire = () => {
+      const nb = [...document.querySelectorAll('#dataModalContent .add-form-actions .btn-primary')].find(x => /submitPerformance/.test(x.getAttribute('onclick') || ''));
+      try { v11Coins(nb ? nb.getBoundingClientRect() : rect, after - before, before, after); } catch (e) { console.error(e); }
+    };
+    // Si l'écran « Victoire » s'affiche (1re place), les pièces tombent juste après
+    let n = 0;
+    const wait = () => { if (document.querySelector('.v4-vic') && n++ < 40) setTimeout(wait, 200); else fire(); };
+    setTimeout(wait, 60);
+  }
+  return r;
+};
+const _v11Dash = renderDashboard;
+renderDashboard = function() {
+  const r = _v11Dash.apply(this, arguments);
+  if (v11GainFlash) {
+    const view = document.getElementById('view-dashboard');
+    if (view && view.classList.contains('active')) {
+      v11GainFlash = false;
+      const card = [...document.querySelectorAll('.dash-stat')].find(c => /Gains/i.test((c.querySelector('.stat-lbl') || {}).textContent || ''));
+      if (card) { card.classList.remove('v11-gain-card'); void card.offsetWidth; card.classList.add('v11-gain-card'); setTimeout(() => card.classList.remove('v11-gain-card'), 2400); }
+    }
+  }
+  return r;
+};
+
+/* ---------------------------------------------------------------------
+   110 — Halo d'urgence sur les contrats
+   --------------------------------------------------------------------- */
+function v11Urg(p) {
+  const cd = computeContractStatus(p);
+  if (!cd || (cd.status !== 'warning' && cd.status !== 'ok') || cd.days == null) return null;
+  if (cd.days <= 7) return { lvl: 'u', days: cd.days, sp: (0.7 + cd.days * 0.15).toFixed(2) + 's' };
+  if (cd.days <= 30) return { lvl: 'w', days: cd.days };
+  return null;
+}
+function v11Halo() {
+  const byId = id => players.find(x => x.id === id);
+  document.querySelectorAll('#view-players .card[onclick*="openDetail"]').forEach(card => {
+    const m = /openDetail\('([^']+)'\)/.exec(card.getAttribute('onclick') || '');
+    const u = m && v11Urg(byId(m[1]));
+    card.classList.toggle('v11-hw', !!u && u.lvl === 'w');
+    card.classList.toggle('v11-hu', !!u && u.lvl === 'u');
+    let h = card.querySelector(':scope > .v11-halo');
+    if (u) {
+      if (!h) { h = document.createElement('span'); h.className = 'v11-halo'; h.setAttribute('aria-hidden', 'true'); card.appendChild(h); }
+      if (u.sp) card.style.setProperty('--v11sp', u.sp); else card.style.removeProperty('--v11sp');
+    } else if (h) h.remove();
+  });
+  document.querySelectorAll('#view-players .v4-row[data-id]').forEach(row => {
+    const u = v11Urg(byId(row.dataset.id));
+    row.classList.toggle('v11-hw', !!u && u.lvl === 'w');
+    row.classList.toggle('v11-hu', !!u && u.lvl === 'u');
+    if (u && u.sp) row.style.setProperty('--v11sp', u.sp); else row.style.removeProperty('--v11sp');
+  });
+}
+let v11HaloRaf = 0;
+const v11HaloObs = new MutationObserver((list) => {
+  if (list.every(r => [...r.addedNodes].every(n => n.nodeType === 1 && n.classList.contains('v11-halo')))) return;
+  cancelAnimationFrame(v11HaloRaf); v11HaloRaf = requestAnimationFrame(v11Halo);
+});
+{ const vp = document.getElementById('view-players'); if (vp) v11HaloObs.observe(vp, { childList: true, subtree: true }); }
+
+/* ---------------------------------------------------------------------
+   111 — Lire le PR depuis une capture d'écran
+   --------------------------------------------------------------------- */
+const V11_TESS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const v11Ocr = { lib: null, worker: null, log: null, idle: 0, busy: false };
+function v11LoadTess() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (v11Ocr.lib) return v11Ocr.lib;
+  v11Ocr.lib = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = V11_TESS; s.async = true; s.crossOrigin = 'anonymous';
+    s.onload = () => window.Tesseract ? res(window.Tesseract) : rej(new Error('Lecteur de texte indisponible'));
+    s.onerror = () => { v11Ocr.lib = null; s.remove(); rej(new Error('Impossible de charger le lecteur de texte. Vérifie ta connexion.')); };
+    document.head.appendChild(s);
+  });
+  return v11Ocr.lib;
+}
+async function v11GetWorker() {
+  const T = await v11LoadTess();
+  if (!v11Ocr.worker) {
+    v11Ocr.worker = T.createWorker('eng', 1, { logger: (m) => { if (v11Ocr.log) v11Ocr.log(m); } });
+    v11Ocr.worker.catch(() => { v11Ocr.worker = null; });
+  }
+  return v11Ocr.worker;
+}
+function v11OcrIdle() {
+  clearTimeout(v11Ocr.idle);
+  v11Ocr.idle = setTimeout(async () => {
+    if (v11Ocr.busy || !v11Ocr.worker) return;
+    const w = v11Ocr.worker; v11Ocr.worker = null;
+    try { (await w).terminate(); } catch (e) {}
+  }, 120000);
+}
+function v11LoadImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); res(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Image illisible')); };
+    img.src = url;
+  });
+}
+/* Prépare la capture : niveaux de gris, texte clair sur fond sombre inversé, agrandie si petite */
+async function v11Prep(file) {
+  const img = await v11LoadImage(file);
+  const w0 = img.naturalWidth, h0 = img.naturalHeight;
+  const k = Math.max(1, Math.min(3, 1600 / Math.max(w0, 1)));
+  const big = Math.max(w0, h0) * k > 4000 ? 4000 / Math.max(w0, h0) : k;
+  const c = document.createElement('canvas');
+  c.width = Math.round(w0 * big); c.height = Math.round(h0 * big);
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(img, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+  let sum = 0;
+  for (let i = 0; i < a.length; i += 4) { const g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; a[i] = a[i + 1] = a[i + 2] = g; sum += g; }
+  const inv = sum / (a.length / 4) < 128;
+  if (inv) for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = 255 - a[i];
+  x.putImageData(d, 0, 0);
+  return c;
+}
+const v11Norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+function v11ParseOcr(text) {
+  const lines = String(text || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const cands = [];
+  const re = /([#$€£]\s?)?(\d{1,3}(?:[ ,.  ']\d{3})+|\d+(?:[.,]\d+)?)(\s?(?:€|\$|%|k\b))?/g;
+  lines.forEach((ln, i) => {
+    const ctx = (lines[i - 1] || '') + ' ' + ln;
+    let m;
+    re.lastIndex = 0;
+    while ((m = re.exec(ln))) {
+      if (m[1] || m[3]) continue;
+      const tok = m[2];
+      let v;
+      if (/^\d{1,3}(?:[ ,.  ']\d{3})+$/.test(tok)) v = +tok.replace(/\D/g, '');
+      else if (/^\d+$/.test(tok)) v = +tok;
+      else continue;
+      if (v < 100 || v > 500000) continue;
+      const before = ln.slice(Math.max(0, m.index - 14), m.index);
+      if (/#\s*$|top\s*$|n[°o]\s*$/i.test(before)) continue;
+      let sc = Math.log10(v);
+      if (/power\s*rank|\bpr\b|points?\b|\bpts\b/i.test(ctx)) sc += 10;
+      if (/earn|gain|cash|prize|\$|€|winnings/i.test(ln)) sc -= 8;
+      if (/\brang\b|\brank\b(?!ing)|place|position|classement|region|région/i.test(ln) && !/power/i.test(ln)) sc -= 5;
+      if (/^(19|20)\d\d$/.test(tok)) sc -= 6;
+      cands.push({ v, sc });
+    }
+  });
+  cands.sort((a, b) => b.sc - a.sc || b.v - a.v);
+  const seen = new Set(), uniq = cands.filter(c => !seen.has(c.v) && seen.add(c.v));
+  const tn = v11Norm(text);
+  const who = players.filter(p => v11Norm(p.pseudo).length >= 3 && tn.includes(v11Norm(p.pseudo)))
+    .sort((a, b) => v11Norm(b.pseudo).length - v11Norm(a.pseudo).length)[0] || null;
+  return { best: uniq[0] ? uniq[0].v : null, cands: uniq.slice(0, 4).map(c => c.v), who };
+}
+async function v11ReadShot(file, onStatus) {
+  if (!file || !/^image\//.test(file.type)) throw new Error('Choisis une image (capture d\'écran)');
+  if (v11Ocr.busy) throw new Error('Une lecture est déjà en cours');
+  v11Ocr.busy = true;
+  clearTimeout(v11Ocr.idle);
+  try {
+    onStatus('Préparation de l\'image…');
+    const canvas = await v11Prep(file);
+    onStatus('Chargement du lecteur de texte…');
+    v11Ocr.log = (m) => {
+      if (m.status === 'recognizing text') onStatus('Lecture de la capture… ' + Math.round((m.progress || 0) * 100) + ' %');
+      else if (/load|initializ/i.test(m.status || '')) onStatus('Préparation du lecteur (la première fois, environ 3 Mo)…');
+    };
+    const w = await v11GetWorker();
+    const { data } = await w.recognize(canvas);
+    return v11ParseOcr(data && data.text);
+  } finally {
+    v11Ocr.busy = false; v11Ocr.log = null; v11OcrIdle();
+  }
+}
+const V11_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+function v11OcrFill(value, cands) {
+  const inp = document.getElementById('newRankValue');
+  if (!inp) return;
+  inp.value = value;
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+  inp.classList.remove('v11-filled'); void inp.offsetWidth; inp.classList.add('v11-filled');
+  const note = document.getElementById('newRankNote');
+  if (note && !note.value) note.value = 'Lu depuis une capture';
+  const ch = document.getElementById('v11OcrCands');
+  if (ch) ch.innerHTML = cands.length > 1 ? '<span>Autres nombres lus :</span>' + cands.filter(v => v !== value).map(v => '<button type="button" class="v11-ocr-c" data-v="' + v + '">' + new Intl.NumberFormat('fr-FR').format(v) + '</button>').join('') : '';
+}
+async function v11OcrInModal(file) {
+  const st = document.getElementById('v11OcrSt');
+  const btn = document.getElementById('v11OcrBtn');
+  const say = (t, cls) => { if (st) { st.textContent = t; st.className = 'v11-ocr-st' + (cls ? ' ' + cls : ''); } };
+  if (btn) btn.disabled = true;
+  const pid = editingId;
+  try {
+    const r = await v11ReadShot(file, say);
+    if (!document.getElementById('dataModal').classList.contains('active') || editingId !== pid) return;
+    if (!r.best) { say('Aucun PR trouvé dans cette capture. Essaie une image plus nette, recadrée sur le chiffre.', 'bad'); return; }
+    v11OcrFill(r.best, r.cands);
+    const cur = players.find(x => x.id === pid);
+    if (r.who && cur && r.who.id !== cur.id) {
+      if (st) {
+        st.className = 'v11-ocr-st warn';
+        st.innerHTML = 'PR lu : <b>' + new Intl.NumberFormat('fr-FR').format(r.best) + '</b>. Cette capture semble être celle de <b>' + escapeHtml(r.who.pseudo) + '</b>. <button type="button" class="v11-ocr-sw" data-id="' + escapeAttr(r.who.id) + '" data-v="' + r.best + '">Saisir pour ' + escapeHtml(r.who.pseudo) + '</button>';
+      }
+    } else {
+      say('PR lu : ' + new Intl.NumberFormat('fr-FR').format(r.best) + (r.who ? ' · ' + r.who.pseudo + ' reconnu' : '') + '. Vérifie puis enregistre.', 'ok');
+    }
+  } catch (e) {
+    say(e.message || 'Lecture impossible', 'bad');
+  } finally { if (btn && btn.isConnected) btn.disabled = false; }
+}
+function v11OcrOpenFor(id, value, cands) {
+  openDataModal(id);
+  setTimeout(() => {
+    v11OcrFill(value, cands || [value]);
+    const st = document.getElementById('v11OcrSt');
+    if (st) { st.className = 'v11-ocr-st ok'; st.textContent = 'PR lu sur la capture : ' + new Intl.NumberFormat('fr-FR').format(value) + '. Vérifie puis enregistre.'; }
+    const inp = document.getElementById('newRankValue');
+    if (inp) inp.focus({ preventScroll: false });
+  }, 60);
+}
+function v11OcrMountModal() {
+  const box = document.getElementById('dataModalContent');
+  const form = box && box.querySelector('.add-form');
+  if (!form || form.querySelector('.v11-ocr')) return;
+  const el = document.createElement('div');
+  el.className = 'v11-ocr';
+  el.innerHTML = '<button type="button" class="btn btn-ghost btn-sm v11-ocr-btn" id="v11OcrBtn">' + V11_CAM + 'Lire une capture</button>' +
+    '<input type="file" accept="image/*" id="v11OcrFile" hidden>' +
+    '<span class="v11-ocr-st" id="v11OcrSt" role="status">ou colle / dépose une capture d\'écran ici</span>' +
+    '<div class="v11-ocr-cands" id="v11OcrCands"></div>';
+  const acts = form.querySelector('.add-form-actions');
+  form.insertBefore(el, acts ? acts.nextSibling : null);
+  form.classList.add('v11-drop');
+}
+const _v11RenderData = renderDataModal;
+renderDataModal = function() {
+  const r = _v11RenderData.apply(this, arguments);
+  try { v11OcrMountModal(); } catch (e) { console.error(e); }
+  return r;
+};
+
+function v11OcrZoneMount() {
+  const view = document.getElementById('view-data');
+  if (!view || document.getElementById('v11OcrZone')) return;
+  const z = document.createElement('div');
+  z.id = 'v11OcrZone';
+  z.className = 'v11-ocr-zone';
+  z.innerHTML = '<button type="button" class="v11-oz-main" id="v11OzBtn"><span class="v11-oz-ic">' + V11_CAM + '</span><span><b>Lire un PR depuis une capture d\'écran</b><small id="v11OzSt" role="status">Dépose, colle ou choisis une capture : le joueur et son PR sont reconnus</small></span></button>' +
+    '<input type="file" accept="image/*" id="v11OzFile" hidden><div class="v11-oz-pick" id="v11OzPick"></div>';
+  const grid = document.getElementById('dataGrid');
+  view.insertBefore(z, grid || null);
+}
+async function v11OcrInZone(file) {
+  const st = document.getElementById('v11OzSt'), pick = document.getElementById('v11OzPick'), z = document.getElementById('v11OcrZone');
+  const say = (t) => { if (st) st.textContent = t; };
+  if (pick) pick.innerHTML = '';
+  z && z.classList.add('busy');
+  try {
+    const r = await v11ReadShot(file, say);
+    if (!r.best) { say('Aucun PR trouvé. Essaie une capture plus nette, recadrée sur le chiffre.'); return; }
+    const n = new Intl.NumberFormat('fr-FR').format(r.best);
+    if (r.who) { say('PR ' + n + ' · ' + r.who.pseudo + ' reconnu'); v11OcrOpenFor(r.who.id, r.best, r.cands); return; }
+    say('PR lu : ' + n + '. Joueur non reconnu : choisis-le.');
+    if (pick) pick.innerHTML = players.map(p => '<button type="button" data-id="' + escapeAttr(p.id) + '">' + escapeHtml(p.pseudo) + '</button>').join('');
+    if (pick) pick.dataset.v = r.best, pick.dataset.c = r.cands.join(',');
+  } catch (e) { say(e.message || 'Lecture impossible'); }
+  finally { z && z.classList.remove('busy'); }
+}
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (!t.closest) return;
+  if (t.closest('#v11OcrBtn')) { document.getElementById('v11OcrFile').click(); return; }
+  if (t.closest('#v11OzBtn')) { document.getElementById('v11OzFile').click(); return; }
+  const c = t.closest('.v11-ocr-c');
+  if (c) { v11OcrFill(+c.dataset.v, [...document.querySelectorAll('.v11-ocr-c')].map(b => +b.dataset.v).concat(+document.getElementById('newRankValue').value)); return; }
+  const sw = t.closest('.v11-ocr-sw');
+  if (sw) { v11OcrOpenFor(sw.dataset.id, +sw.dataset.v, [+sw.dataset.v]); return; }
+  const pk = t.closest('#v11OzPick button');
+  if (pk) { const box = pk.parentElement; const v = +box.dataset.v; const cs = (box.dataset.c || '').split(',').map(Number).filter(Boolean); box.innerHTML = ''; v11OcrOpenFor(pk.dataset.id, v, cs); }
+});
+document.addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (e.target.id === 'v11OcrFile' && f) { v11OcrInModal(f); e.target.value = ''; }
+  if (e.target.id === 'v11OzFile' && f) { v11OcrInZone(f); e.target.value = ''; }
+});
+function v11ImgFrom(dt) {
+  if (!dt) return null;
+  const it = [...(dt.items || [])].find(i => i.kind === 'file' && /^image\//.test(i.type));
+  return it ? it.getAsFile() : ([...(dt.files || [])].find(f => /^image\//.test(f.type)) || null);
+}
+document.addEventListener('paste', (e) => {
+  const img = v11ImgFrom(e.clipboardData);
+  if (!img) return;
+  if (document.getElementById('dataModal').classList.contains('active') && document.getElementById('v11OcrBtn')) { e.preventDefault(); v11OcrInModal(img); return; }
+  const view = document.getElementById('view-data');
+  if (view && view.classList.contains('active') && !document.querySelector('.modal-overlay.active')) { e.preventDefault(); v11OcrInZone(img); }
+});
+['dragover', 'dragleave', 'drop'].forEach(type => document.addEventListener(type, (e) => {
+  const zone = e.target.closest && e.target.closest('.v11-drop, #v11OcrZone');
+  const isFile = e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+  if (!zone || !isFile) return;
+  e.preventDefault();
+  if (type === 'dragover') { zone.classList.add('v11-over'); return; }
+  zone.classList.remove('v11-over');
+  if (type === 'drop') {
+    const img = v11ImgFrom(e.dataTransfer);
+    if (!img) return;
+    if (zone.id === 'v11OcrZone') v11OcrInZone(img); else v11OcrInModal(img);
+  }
+}));
+v11OcrZoneMount();
 
 /* ============================================================
    INIT
