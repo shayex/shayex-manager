@@ -5161,6 +5161,101 @@
     body.v8-glass #dashboardContent .dash-stat, body.v8-glass #dashboardContent .dash-panel, body.v8-glass #dashboardContent .chart-panel { background: linear-gradient(180deg, var(--bg-2), var(--bg-1)); }
   }
   @media (prefers-reduced-motion: reduce) { .v13-glint > .v13-fx .v13-gl::before { animation: none; } }
+  /* ============ V14 · nom qui se décode, logos d'orga, notifications ============ */
+  /* 148 */
+  .v14-dec { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+  .v14-gl {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0,229,255,0.55);
+    font-variant-numeric: tabular-nums;
+  }
+  :root[data-theme="light"] .v14-gl { color: #0a8fa3; text-shadow: none; }
+
+  /* 146 · monogramme */
+  .v14-mono {
+    width: 100%; height: 100%;
+    display: grid; place-items: center;
+    container-type: size;
+    background:
+      radial-gradient(120% 90% at 20% 10%, rgba(255,255,255,0.28), transparent 55%),
+      linear-gradient(135deg, var(--v14a), var(--v14b));
+    color: #fff;
+  }
+  .v14-mono b {
+    font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+    font-size: 42cqmin;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.35);
+  }
+  .v14-has-mono { border-color: transparent !important; }
+  .v14-site { display: flex; gap: 8px; align-items: stretch; }
+  .v14-site > input { flex: 1; min-width: 0; }
+  .v14-site > .btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  #v14LogoBtn.busy svg { animation: v14Bob 0.8s ease-in-out infinite; }
+  @keyframes v14Bob { 50% { transform: translateY(2px); } }
+  .v14-pop { animation: v14Pop 0.45s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes v14Pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @media (max-width: 700px) {
+    .v14-site { flex-direction: column; }
+    .v14-site > .btn { justify-content: center; }
+  }
+
+  /* 143 · réglages des notifications */
+  #v14NotifSec .switch.v14-off { opacity: 0.4; cursor: not-allowed; }
+  .v14-hint {
+    font-size: 12px; line-height: 1.45; color: var(--text-dim);
+    padding: 10px 12px; margin: -2px 0 8px;
+    border-radius: 10px; border: 1px dashed var(--border-strong);
+  }
+  .v14-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .v14-cat {
+    display: flex; gap: 10px; align-items: flex-start; cursor: pointer;
+    padding: 9px 10px; border-radius: 10px;
+    background: rgba(0,0,0,0.25); border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  :root[data-theme="light"] .v14-cat { background: rgba(0,0,0,0.03); }
+  .v14-cat input { position: absolute; opacity: 0; pointer-events: none; }
+  .v14-box {
+    width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; border-radius: 5px;
+    border: 1.5px solid var(--border-strong); background: var(--bg-3);
+    display: grid; place-items: center; transition: all 0.2s;
+  }
+  .v14-cat input:checked + .v14-box {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); border-color: transparent;
+  }
+  .v14-cat input:checked + .v14-box::after {
+    content: ''; width: 7px; height: 4px; margin-top: -2px;
+    border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg);
+  }
+  .v14-cat input:focus-visible + .v14-box { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
+  .v14-cat:has(input:checked) { border-color: rgba(162,89,255,0.35); }
+  .v14-cat-t { display: flex; flex-direction: column; min-width: 0; }
+  .v14-cat-t b { font-size: 12.5px; font-weight: 600; }
+  .v14-cat-t small { font-size: 11px; color: var(--text-mute); margin-top: 1px; line-height: 1.3; }
+  .v14-row2 { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+  .v14-hour { font-size: 12px; color: var(--text-dim); display: flex; gap: 8px; align-items: center; }
+  .v14-hour select {
+    background: var(--bg-3); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 8px; font: inherit; font-size: 12px;
+  }
+  .v14-next { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.2); }
+  :root[data-theme="light"] .v14-next { background: rgba(0,0,0,0.03); }
+  .v14-next-h { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mute); margin-bottom: 6px; }
+  .v14-next-r { display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
+  .v14-next-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v14-next-d { color: var(--text-mute); font-size: 11.5px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .v14-next-more { font-size: 11.5px; color: var(--text-mute); margin-top: 4px; }
+  .v14-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--neon-purple); }
+  .v14-c-contrat { background: var(--neon-orange); }
+  .v14-c-salaire { background: var(--neon-red); }
+  .v14-c-nego { background: var(--neon-yellow); }
+  .v14-c-rappel { background: var(--neon-cyan); }
+  .v14-c-cup { background: var(--neon-green); }
+  .v14-c-anniv { background: var(--neon-pink); }
+  @media (max-width: 700px) { .v14-cats { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .v14-pop, #v14LogoBtn.busy svg { animation: none; }
+  }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19501,6 +19596,707 @@ renderSettingsModalContent = function() {
   } catch (e) {}
   return r;
 };
+
+/* ============================================================
+   V14 — nom qui se décode (148), logos d'orga automatiques (146),
+   notifications sur le téléphone (143)
+   ============================================================ */
+
+/* ---------- 148 · Nom qui se décode ---------- */
+const V14_GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ#$%&*@/<>=+?!';
+function v14Reduced() {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+}
+function v14Decode(el, text) {
+  if (!el || !text) return;
+  if (el._v14Raf) cancelAnimationFrame(el._v14Raf);
+  if (v14Reduced()) { el.textContent = text; return; }
+  const chars = Array.from(text);
+  const n = chars.length;
+  const dur = Math.min(950, 420 + n * 50);
+  const t0 = performance.now();
+  let lastSwap = 0, noise = [];
+  el.setAttribute('aria-label', text);
+  el.classList.add('v14-dec');
+  const frame = (now) => {
+    if (!el.isConnected) return;
+    const t = now - t0;
+    if (now - lastSwap > 45) {
+      noise = chars.map(c => /\s/.test(c) ? c : V14_GLYPHS[Math.floor(Math.random() * V14_GLYPHS.length)]);
+      lastSwap = now;
+    }
+    let done = 0;
+    for (let i = 0; i < n; i++) if (t >= dur * (0.22 + 0.78 * (i + 1) / n)) done = i + 1;
+    if (done >= n) {
+      el.textContent = text;
+      el.classList.remove('v14-dec');
+      el.removeAttribute('aria-label');
+      el._v14Raf = 0;
+      return;
+    }
+    el.innerHTML = '<span aria-hidden="true">' + escapeHtml(chars.slice(0, done).join('')) +
+      '<span class="v14-gl">' + escapeHtml(noise.slice(done).join('')) + '</span></span>';
+    el._v14Raf = requestAnimationFrame(frame);
+  };
+  el._v14Raf = requestAnimationFrame(frame);
+}
+
+/* ---------- 146 · Monogrammes et logos d'orga ---------- */
+const V14_MONO_PAL = [
+  ['#b14aff', '#ff3d9a'], ['#00e5ff', '#7c5cff'], ['#ff8a3d', '#ff3d6e'],
+  ['#39ff88', '#00b3ff'], ['#ffd23d', '#ff7a3d'], ['#ff4fd8', '#7c5cff'],
+];
+const V14_GENERIC = /^(team|esports?|gaming|club|the|gg|org|academy)$/i;
+function v14Hash(s) {
+  let h = 2166136261;
+  for (const c of String(s || '').toLowerCase()) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h >>> 0;
+}
+function v14Initials(name) {
+  let words = String(name || '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  const kept = words.filter(w => !V14_GENERIC.test(w));
+  if (kept.length) words = kept;
+  if (!words.length) return '?';
+  return (words.length > 1 ? words[0][0] + words[1][0] : Array.from(words[0])[0]).toUpperCase();
+}
+function v14MonoHtml(name) {
+  const pal = V14_MONO_PAL[v14Hash(name) % V14_MONO_PAL.length];
+  return '<span class="v14-mono" style="--v14a:' + pal[0] + ';--v14b:' + pal[1] + '" aria-hidden="true"><b>' +
+    escapeHtml(v14Initials(name)) + '</b></span>';
+}
+// Remplace l'icône « bâtiment » des cases logo vides par un monogramme
+function v14MonoIn(box, name) {
+  if (!box || !name || box.querySelector('img, .fa-logo, .v14-mono')) return;
+  if (!box.querySelector('svg')) return;
+  box.innerHTML = v14MonoHtml(name);
+  box.classList.add('v14-has-mono');
+}
+function v14MonoAll() {
+  try {
+    document.querySelectorAll('#orgsList .org-list-item').forEach(it => {
+      const nm = it.querySelector('.info > .name');
+      v14MonoIn(it.querySelector('.org-logo-big'), nm && nm.textContent);
+    });
+    document.querySelectorAll('#negList .neg-list-item').forEach(it => {
+      const nm = it.querySelector('.org-name');
+      v14MonoIn(it.querySelector('.org-logo-mini'), nm && nm.textContent);
+    });
+    document.querySelectorAll('#detailContent .detail-org').forEach(it => {
+      const nm = it.querySelector('.info > .name');
+      v14MonoIn(it.querySelector('.detail-org-logo'), nm && nm.textContent);
+    });
+  } catch (e) { console.error(e); }
+}
+
+// Lien saisi → site complet (https://…) ou profil X
+function v14NormSite(v) {
+  v = String(v || '').trim();
+  if (!v) return '';
+  const at = /^@([A-Za-z0-9_]{1,15})$/.exec(v);
+  if (at) return 'https://x.com/' + at[1];
+  if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return v;
+  if (/^[^\s/]+\.[^\s/]{2,}(\/\S*)?$/.test(v)) return 'https://' + v;
+  return v;
+}
+function v14LogoSources(site) {
+  const s = v14NormSite(site);
+  if (!s) return [];
+  const x = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/@?([A-Za-z0-9_]{1,15})(?:[/?#]|$)/i.exec(s);
+  if (x && !/^(home|i|intent|share|search)$/i.test(x[1])) {
+    return [{ u: 'https://unavatar.io/x/' + x[1] + '?fallback=false', cors: true }];
+  }
+  let host = '';
+  try { host = new URL(s).hostname.replace(/^www\./, ''); } catch (e) { return []; }
+  if (!host || host.indexOf('.') < 0) return [];
+  return [
+    { u: 'https://unavatar.io/' + host + '?fallback=false', cors: true },
+    { u: 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(host) + '&sz=128', cors: false },
+  ];
+}
+function v14LoadImg(src, cors) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    if (cors) im.crossOrigin = 'anonymous';
+    im.referrerPolicy = 'no-referrer';
+    const to = setTimeout(() => rej(new Error('timeout')), 9000);
+    im.onload = () => { clearTimeout(to); res(im); };
+    im.onerror = () => { clearTimeout(to); rej(new Error('img')); };
+    im.src = src;
+  });
+}
+// Renvoie une image (data URL de préférence) ou null
+async function v14FetchLogo(site) {
+  for (const s of v14LogoSources(site)) {
+    try {
+      const im = await v14LoadImg(s.u, s.cors);
+      if (im.naturalWidth < 32 || im.naturalHeight < 32) continue;
+      if (!s.cors) return s.u;
+      try {
+        const c = document.createElement('canvas');
+        c.width = c.height = 128;
+        const k = Math.min(128 / im.naturalWidth, 128 / im.naturalHeight);
+        const w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+        c.getContext('2d').drawImage(im, (128 - w) / 2, (128 - h) / 2, w, h);
+        return c.toDataURL('image/png');
+      } catch (e) { return s.u; }
+    } catch (e) {}
+  }
+  return null;
+}
+// Donne le logo de l'orga aux joueurs de cette orga qui n'en ont pas
+async function v14ShareLogo(org) {
+  if (!org || !org.logo || !org.name) return 0;
+  let n = 0;
+  for (const p of players) {
+    if (p.organization && !p.orgLogo && p.organization.trim().toLowerCase() === org.name.trim().toLowerCase()) {
+      p.orgLogo = org.logo; n++;
+      try { await savePlayerKey(p); } catch (e) {}
+    }
+  }
+  return n;
+}
+
+// Bouton « Récupérer le logo » dans le formulaire d'orga
+let v14FormBusy = false;
+async function v14FormFetch(auto) {
+  const inp = document.getElementById('orgWebsite');
+  const btn = document.getElementById('v14LogoBtn');
+  if (!inp || v14FormBusy) return;
+  if (auto && formOrgFormLogo) return;
+  const val = inp.value.trim();
+  if (!v14LogoSources(val).length) {
+    if (!auto) showToast('Colle d\'abord le site ou le profil X de l\'orga', 'error');
+    return;
+  }
+  v14FormBusy = true;
+  if (btn) { btn.classList.add('busy'); btn.disabled = true; btn.querySelector('span').textContent = 'Recherche…'; }
+  const logo = await v14FetchLogo(val);
+  v14FormBusy = false;
+  if (btn) { btn.classList.remove('busy'); btn.disabled = false; btn.querySelector('span').textContent = 'Récupérer le logo'; }
+  if (!document.getElementById('orgFormModal').classList.contains('active')) return;
+  if (logo) {
+    formOrgFormLogo = logo;
+    setPhotoPreview('orgFormLogoPreview', logo);
+    const pv = document.getElementById('orgFormLogoPreview');
+    if (pv) { pv.classList.remove('v14-pop'); void pv.offsetWidth; pv.classList.add('v14-pop'); }
+    showToast('Logo récupéré', 'success');
+  } else if (!auto) {
+    showToast('Aucun logo trouvé pour ce lien, tu peux en importer un', 'error');
+  }
+}
+function v14DecorateOrgForm() {
+  const inp = document.getElementById('orgWebsite');
+  if (!inp || document.getElementById('v14LogoBtn')) return;
+  inp.placeholder = 'Site ou profil X (ex : vortex.gg, @vortex)';
+  const lbl = inp.closest('.form-group') && inp.closest('.form-group').querySelector('label');
+  if (lbl && /site/i.test(lbl.textContent) && !/X/.test(lbl.textContent)) lbl.textContent = 'Site ou profil X';
+  const wrap = document.createElement('div');
+  wrap.className = 'v14-site';
+  inp.parentNode.insertBefore(wrap, inp);
+  wrap.appendChild(inp);
+  const b = document.createElement('button');
+  b.type = 'button'; b.id = 'v14LogoBtn'; b.className = 'btn btn-ghost btn-sm';
+  b.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Récupérer le logo</span>';
+  b.addEventListener('click', () => v14FormFetch(false));
+  wrap.appendChild(b);
+  inp.addEventListener('change', () => v14FormFetch(true));
+}
+
+const _v14OpenOrgForm = openOrgFormModal;
+openOrgFormModal = function() {
+  const r = _v14OpenOrgForm.apply(this, arguments);
+  try { v14DecorateOrgForm(); } catch (e) { console.error(e); }
+  return r;
+};
+const _v14SaveOrg = saveOrg;
+saveOrg = async function(e) {
+  try {
+    const inp = document.getElementById('orgWebsite');
+    if (inp) inp.value = v14NormSite(inp.value);
+  } catch (err) {}
+  const editing = editingOrgId;
+  const r = await _v14SaveOrg.apply(this, arguments);
+  try {
+    const org = editing ? orgs.find(o => o.id === editing) : orgs[0];
+    if (org && org.logo && await v14ShareLogo(org)) renderAll();
+    if (org && !org.logo && org.website) { delete org.logoTried; v14AutoSoon(); }
+  } catch (err) { console.error(err); }
+  return r;
+};
+
+// Récupération automatique, en arrière-plan, des logos manquants
+const V14_RETRY = 7 * 86400000;
+let v14AutoBusy = false, v14AutoT = 0;
+function v14AutoSoon() { clearTimeout(v14AutoT); v14AutoT = setTimeout(v14AutoRun, 1200); }
+async function v14AutoRun() {
+  if (v14AutoBusy || !navigator.onLine) return;
+  v14AutoBusy = true;
+  let changed = false;
+  try {
+    // 1. les joueurs reçoivent le logo de leur orga s'il existe déjà
+    for (const o of orgs) if (o.logo && await v14ShareLogo(o)) changed = true;
+    // 2. on cherche les logos manquants (3 par passage)
+    const todo = orgs.filter(o => !o.logo && o.website && v14LogoSources(o.website).length &&
+      !(o.logoTried && Date.now() - o.logoTried < V14_RETRY)).slice(0, 3);
+    for (const o of todo) {
+      const logo = await v14FetchLogo(o.website);
+      if (logo) { o.logo = logo; delete o.logoTried; await v14ShareLogo(o); changed = true; }
+      else o.logoTried = Date.now();
+      try { await saveOrgKey(o); } catch (e) {}
+    }
+  } catch (e) { console.error(e); }
+  v14AutoBusy = false;
+  if (changed) { try { renderAll(); } catch (e) {} }
+}
+
+const _v14RenderOrgs = renderOrgsList;
+renderOrgsList = function() {
+  const r = _v14RenderOrgs.apply(this, arguments);
+  v14MonoAll();
+  return r;
+};
+const _v14RenderNegs = renderNegList;
+renderNegList = function() {
+  const r = _v14RenderNegs.apply(this, arguments);
+  v14MonoAll();
+  return r;
+};
+
+/* openDetail : monogramme + décodage du pseudo à l'ouverture */
+let v14LastDetail = null;
+const _v14OpenDetail = openDetail;
+openDetail = function(id) {
+  const modal = document.getElementById('detailModal');
+  const wasOpen = !!(modal && modal.classList.contains('active')) && v14LastDetail === id;
+  const r = _v14OpenDetail.apply(this, arguments);
+  v14LastDetail = id;
+  try {
+    v14MonoAll();
+    if (!wasOpen) {
+      const h = document.querySelector('#detailContent .detail-header h2');
+      const p = players.find(x => x.id === id);
+      if (h && p && p.pseudo) setTimeout(() => {
+        if (modal.classList.contains('active') && v14LastDetail === id && h.isConnected) v14Decode(h, p.pseudo);
+      }, 140);
+    }
+  } catch (e) { console.error(e); }
+  return r;
+};
+const _v14CloseDetail = closeDetailModal;
+closeDetailModal = function() {
+  v14LastDetail = null;
+  return _v14CloseDetail.apply(this, arguments);
+};
+
+/* ---------- 143 · Notifications sur le téléphone ---------- */
+const V14_VAPID = 'BKvNZlVHk1darjyktstYME4gabTNi5nmjxPvT4vgGfU3kSE62KBi75pCJ5b2AeuyHia1EWCHNaH_yPNEWl7QNYM';
+const V14_NKEY = 'v14_notif';
+const V14_CATS = [
+  ['contrat', 'Fins de contrat', 'J-30, J-14, J-7, la veille et le jour J'],
+  ['salaire', 'Salaires en retard', 'Un mois non reçu après le délai de tolérance'],
+  ['nego', 'Négos à relancer', 'Sans réponse depuis 5 puis 10 jours'],
+  ['rappel', 'Rappels', 'Le jour prévu'],
+  ['cup', 'Cups du jour', 'Le matin de la cup'],
+  ['anniv', 'Anniversaires', 'Le jour J'],
+];
+function v14NLoad() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(V14_NKEY) || '{}') || {}; } catch (e) {}
+  const cats = Object.assign({ contrat: true, salaire: true, nego: true, rappel: true, cup: true, anniv: true }, s.cats || {});
+  return { on: !!s.on, hour: Number.isInteger(s.hour) ? s.hour : 9, cats };
+}
+let v14N = v14NLoad();
+function v14NSave() { try { localStorage.setItem(V14_NKEY, JSON.stringify(v14N)); } catch (e) {} }
+
+function v14Supported() {
+  return 'serviceWorker' in navigator && 'Notification' in window && window.isSecureContext;
+}
+function v14PushSupported() { return v14Supported() && 'PushManager' in window; }
+function v14IsIOS() {
+  return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function v14Standalone() {
+  return navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+function v14Cloud() { return !!(typeof currentUser !== 'undefined' && currentUser && supabaseClient); }
+
+let v14Reg = null;
+async function v14Register() {
+  if (!v14Supported()) return null;
+  if (v14Reg) return v14Reg;
+  try {
+    await navigator.serviceWorker.register('sw.js', { scope: './' });
+    v14Reg = await navigator.serviceWorker.ready;
+  } catch (e) { console.warn('service worker', e); v14Reg = null; }
+  return v14Reg;
+}
+
+// Ouvre l'app au bon endroit (clic sur une notification)
+function v14OpenTarget(target) {
+  if (!target) return;
+  const m = /^(player|data|tab):(.+)$/.exec(target);
+  if (!m) return;
+  try {
+    if (m[1] === 'player' && players.some(p => p.id === m[2])) { switchTab('players'); setTimeout(() => openDetail(m[2]), 120); }
+    else if (m[1] === 'data' && players.some(p => p.id === m[2])) { switchTab('data'); setTimeout(() => openDataModal(m[2]), 120); }
+    else if (m[1] === 'tab') {
+      if (m[2] === 'settings') openSettingsModal();
+      else switchTab(m[2]);
+    }
+  } catch (e) { console.error(e); }
+}
+function v14TargetFromUrl(url) {
+  try { const h = new URL(url, location.href).hash; const m = /[#&]v14=([^&]+)/.exec(h); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', ev => {
+    if (ev.data && ev.data.v14open) v14OpenTarget(v14TargetFromUrl(ev.data.v14open));
+  });
+}
+
+/* Le plan : toutes les notifications prévues dans les 45 prochains jours */
+function v14At(iso, hour, plusDays) {
+  const d = new Date(iso + 'T00:00:00');
+  if (isNaN(d)) return null;
+  d.setDate(d.getDate() + (plusDays || 0));
+  d.setHours(hour, 0, 0, 0);
+  return d;
+}
+function v14Ddmm(d) { return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); }
+const V14_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+function v14BuildPlan() {
+  const H = v14N.hour, C = v14N.cats;
+  const now = Date.now(), from = now - 36 * 3600000, to = now + 45 * 86400000;
+  const items = [];
+  const add = (id, cat, at, title, body, target) => {
+    if (!C[cat] || !at) return;
+    let t = at.getTime();
+    if (t > to) return;
+    if (t < from) return;
+    items.push({ id, cat, at: new Date(t).toISOString(), title, body, url: './#v14=' + encodeURIComponent(target) });
+  };
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const todayAt = new Date(today); todayAt.setHours(H, 0, 0, 0);
+
+  players.forEach(p => {
+    // contrats
+    if (p.organization && p.contractEnd && !p.contractIndefinite) {
+      [[30, 'J-30'], [14, 'J-14'], [7, 'J-7'], [1, 'demain'], [0, 'aujourd\'hui']].forEach(([n, lbl]) => {
+        const at = v14At(p.contractEnd, H, -n);
+        const end = v14At(p.contractEnd, 0, 0);
+        const title = n === 0 ? 'Le contrat de ' + p.pseudo + ' se termine aujourd\'hui'
+          : n === 1 ? 'Le contrat de ' + p.pseudo + ' se termine demain'
+          : 'Contrat de ' + p.pseudo + ' · ' + lbl;
+        add('c:' + p.id + ':' + p.contractEnd + ':' + n, 'contrat', at, title,
+          'Fin avec ' + p.organization + ' le ' + v14Ddmm(end) + '. Pense à la suite (prolongation ou nouvelle orga).', 'player:' + p.id);
+      });
+    }
+    // salaires en retard (suivi des salaires, idée 98)
+    try {
+      const info = typeof v11SalInfo === 'function' ? v11SalInfo(p) : null;
+      if (info) {
+        info.months.forEach(m => {
+          if (m.state === 'p' || m.state === 'o') return;
+          const lateDay = new Date(m.due); lateDay.setDate(lateDay.getDate() + V11_SAL_GRACE + 1); lateDay.setHours(H, 0, 0, 0);
+          const at = m.state === 'l' && lateDay.getTime() < from ? todayAt : lateDay;
+          add('s:' + p.id + ':' + m.key, 'salaire', at, 'Salaire de ' + p.pseudo + ' non reçu',
+            'Le salaire de ' + V14_MONTHS[m.m] + ' (' + Math.round(info.amount) + ' €) n\'est pas encore marqué comme reçu.', 'player:' + p.id);
+        });
+      }
+    } catch (e) {}
+    // cups du jour
+    (p.performances || []).forEach(perf => {
+      if (!perf.date) return;
+      add('k:' + p.id + ':' + perf.id + ':' + perf.date, 'cup', v14At(perf.date, H, 0), 'Cup aujourd\'hui : ' + (perf.cup || 'cup'),
+        p.pseudo + ' joue aujourd\'hui. Pense à noter le résultat ce soir.', 'data:' + p.id);
+    });
+    // anniversaires
+    if (p.birthdate) {
+      const bd = new Date(p.birthdate + 'T00:00:00');
+      if (!isNaN(bd)) {
+        [today.getFullYear(), today.getFullYear() + 1].forEach(y => {
+          const at = new Date(y, bd.getMonth(), bd.getDate(), H, 0, 0, 0);
+          add('b:' + p.id + ':' + y, 'anniv', at, 'Anniversaire de ' + p.pseudo, p.pseudo + ' a ' + (y - bd.getFullYear()) + ' ans aujourd\'hui.', 'player:' + p.id);
+        });
+      }
+    }
+  });
+  // négos sans réponse
+  negotiations.forEach(n => {
+    if (n.status !== 'pending' || !n.date) return;
+    const pl = players.find(p => p.id === n.playerId);
+    [5, 10].forEach(k => {
+      add('n:' + n.id + ':' + k, 'nego', v14At(n.date, H, k), 'Relancer ' + (n.orgName || 'l\'orga'),
+        (pl ? 'Négo pour ' + pl.pseudo + ', ' : 'Négo ') + 'sans réponse depuis ' + k + ' jours.', 'tab:orgs');
+    });
+  });
+  // rappels
+  (reminders || []).forEach(r => {
+    if (r.done || !r.date) return;
+    add('r:' + r.id + ':' + r.date, 'rappel', v14At(r.date, H, 0), 'Rappel', r.text || '', 'tab:settings');
+  });
+  items.sort((a, b) => a.at.localeCompare(b.at));
+  return items.slice(0, 200);
+}
+
+/* Envoi du plan et des abonnements dans le cloud (lu par le serveur d'envoi) */
+async function v14CloudGet(key) {
+  const { data, error } = await supabaseClient.from('app_data').select('value').eq('user_id', currentUser.id).eq('key', key).maybeSingle();
+  if (error) throw error;
+  return data ? data.value : null;
+}
+async function v14CloudSet(key, value) {
+  const { error } = await supabaseClient.from('app_data').upsert({ user_id: currentUser.id, key, value }, { onConflict: 'user_id,key' });
+  if (error) throw error;
+}
+let v14PlanSig = '', v14PlanT = 0;
+function v14PlanSoon() { clearTimeout(v14PlanT); v14PlanT = setTimeout(v14SyncPlan, 1500); }
+let v14SubChecked = false;
+async function v14SyncPlan() {
+  if (!v14N.on || !v14Cloud()) return;
+  // garde l'abonnement de cet appareil à jour (le navigateur peut le renouveler)
+  if (!v14SubChecked && v14Supported() && Notification.permission === 'granted') {
+    v14SubChecked = true;
+    try { await v14Subscribe(); } catch (e) { console.warn('push subscribe', e); }
+  }
+  const items = v14BuildPlan();
+  const plan = { v: 1, tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''), items };
+  const sig = JSON.stringify(plan);
+  if (sig === v14PlanSig) return;
+  try {
+    await v14CloudSet('push_plan', Object.assign({ updatedAt: new Date().toISOString() }, plan));
+    v14PlanSig = sig;
+  } catch (e) { console.warn('push_plan', e); }
+}
+
+function v14B64(s) {
+  const pad = '='.repeat((4 - s.length % 4) % 4);
+  const raw = atob((s + pad).replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+function v14DeviceName() {
+  const ua = navigator.userAgent;
+  if (/iPhone/.test(ua)) return 'iPhone';
+  if (/iPad/.test(ua) || v14IsIOS()) return 'iPad';
+  if (/Android/.test(ua)) return 'Android';
+  if (/Mac/.test(ua)) return 'Mac';
+  if (/Windows/.test(ua)) return 'PC';
+  return 'Appareil';
+}
+async function v14Subscribe() {
+  const reg = await v14Register();
+  if (!reg || !v14PushSupported() || !v14Cloud()) return false;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: v14B64(V14_VAPID) });
+  const j = sub.toJSON();
+  let subs = [];
+  try { subs = (await v14CloudGet('push_subs')) || []; } catch (e) {}
+  if (!Array.isArray(subs)) subs = [];
+  subs = subs.filter(s => s && s.endpoint !== j.endpoint);
+  subs.push({ endpoint: j.endpoint, keys: j.keys, device: v14DeviceName(), addedAt: new Date().toISOString() });
+  await v14CloudSet('push_subs', subs.slice(-8));
+  return true;
+}
+async function v14Unsubscribe() {
+  try {
+    const reg = await v14Register();
+    const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+    if (sub) {
+      const ep = sub.endpoint;
+      await sub.unsubscribe();
+      if (v14Cloud()) {
+        let subs = (await v14CloudGet('push_subs')) || [];
+        if (Array.isArray(subs)) await v14CloudSet('push_subs', subs.filter(s => s && s.endpoint !== ep));
+      }
+    }
+  } catch (e) { console.warn(e); }
+}
+async function v14HasPush() {
+  try {
+    if (!v14PushSupported() || !v14Cloud()) return false;
+    const reg = await v14Register();
+    return !!(reg && await reg.pushManager.getSubscription());
+  } catch (e) { return false; }
+}
+
+/* Sans abonnement push : notifications locales tant que l'app tourne */
+const V14_SHOWN = 'v14_shown';
+async function v14LocalTick() {
+  if (!v14N.on || !v14Supported() || Notification.permission !== 'granted') return;
+  if (await v14HasPush()) return; // le serveur s'en charge, pas de doublon
+  const reg = await v14Register();
+  if (!reg) return;
+  let shown = {};
+  try { shown = JSON.parse(localStorage.getItem(V14_SHOWN) || '{}') || {}; } catch (e) {}
+  const now = Date.now();
+  const due = v14BuildPlan().filter(it => Date.parse(it.at) <= now && !shown[it.id]);
+  for (const it of due.slice(0, 4)) {
+    try {
+      await reg.showNotification(it.title, { body: it.body, tag: it.id, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: it.url } });
+      shown[it.id] = now;
+    } catch (e) { console.warn(e); }
+  }
+  Object.keys(shown).forEach(k => { if (now - shown[k] > 60 * 86400000) delete shown[k]; });
+  try { localStorage.setItem(V14_SHOWN, JSON.stringify(shown)); } catch (e) {}
+}
+
+async function v14Enable() {
+  if (!v14Supported()) {
+    if (v14IsIOS() && !v14Standalone()) showToast('Sur iPhone, ajoute d\'abord Shayex à l\'écran d\'accueil', 'error');
+    else showToast('Ce navigateur ne gère pas les notifications', 'error');
+    return;
+  }
+  if (v14IsIOS() && !v14Standalone()) { showToast('Ouvre Shayex depuis l\'icône de l\'écran d\'accueil pour activer les notifications', 'error'); return; }
+  let perm = Notification.permission;
+  if (perm === 'default') perm = await Notification.requestPermission();
+  if (perm !== 'granted') { showToast('Notifications refusées. Autorise-les dans les réglages du téléphone.', 'error'); v14RenderNotifSection(); return; }
+  v14N.on = true; v14NSave();
+  await v14Register();
+  let pushed = false;
+  try { pushed = await v14Subscribe(); v14SubChecked = true; } catch (e) { console.warn('push subscribe', e); }
+  v14PlanSig = '';
+  await v14SyncPlan();
+  showToast(pushed ? 'Notifications activées sur ce téléphone' : 'Notifications activées (quand l\'app est ouverte)', 'success');
+  v14RenderNotifSection();
+  v14LocalTick();
+}
+async function v14Disable() {
+  v14N.on = false; v14NSave();
+  await v14Unsubscribe();
+  showToast('Notifications désactivées sur cet appareil', 'success');
+  v14RenderNotifSection();
+}
+async function v14Test() {
+  const reg = await v14Register();
+  if (!reg || Notification.permission !== 'granted') { showToast('Active d\'abord les notifications', 'error'); return; }
+  const next = v14BuildPlan().find(it => Date.parse(it.at) > Date.now());
+  await reg.showNotification('Shayex · test', {
+    body: next ? 'Prochaine alerte : ' + next.title + ' (' + v14Ddmm(new Date(next.at)) + ')' : 'Les notifications fonctionnent sur cet appareil.',
+    tag: 'v14-test', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: './' },
+  });
+}
+
+/* Section « Notifications » dans les réglages */
+async function v14RenderNotifSection() {
+  const sec = document.getElementById('v14NotifSec');
+  if (!sec) return;
+  const sup = v14Supported();
+  const perm = sup ? Notification.permission : 'unsupported';
+  const ios = v14IsIOS(), home = v14Standalone();
+  const push = v14N.on && await v14HasPush();
+  const cloud = v14Cloud();
+  const upcoming = v14BuildPlan().filter(it => Date.parse(it.at) > Date.now());
+  let state, hint = '';
+  if (ios && !home) {
+    state = 'À activer depuis l\'écran d\'accueil';
+    hint = 'Sur iPhone, les notifications ne marchent que dans l\'app ajoutée à l\'écran d\'accueil : bouton Partager, puis « Sur l\'écran d\'accueil ». Ouvre ensuite Shayex depuis l\'icône et reviens ici.';
+  } else if (!sup) {
+    state = 'Non disponible sur ce navigateur';
+    hint = 'Les notifications demandent une connexion sécurisée (https) et un navigateur récent.';
+  } else if (perm === 'denied') {
+    state = 'Bloquées';
+    hint = 'Les notifications sont bloquées pour Shayex. Autorise-les dans les réglages du téléphone ou du navigateur, puis reviens ici.';
+  } else if (!v14N.on) {
+    state = 'Désactivées';
+  } else if (push) {
+    state = 'Actives sur ce téléphone, même app fermée';
+  } else {
+    state = 'Actives quand l\'app est ouverte';
+    hint = cloud ? 'L\'envoi app fermée n\'a pas pu être activé sur ce navigateur.'
+      : 'Connecte-toi à ton compte pour les recevoir aussi quand l\'app est fermée.';
+  }
+  const canToggle = sup && perm !== 'denied' && !(ios && !home);
+  const nextHtml = v14N.on && upcoming.length
+    ? '<div class="v14-next"><div class="v14-next-h">Prochaines alertes</div>' + upcoming.slice(0, 3).map(it => {
+        const d = new Date(it.at);
+        return '<div class="v14-next-r"><span class="v14-dot v14-c-' + it.cat + '"></span><span class="v14-next-t">' + escapeHtml(it.title) + '</span><span class="v14-next-d">' + v14Ddmm(d) + ' · ' + String(d.getHours()).padStart(2, '0') + 'h</span></div>';
+      }).join('') + (upcoming.length > 3 ? '<div class="v14-next-more">+ ' + (upcoming.length - 3) + ' autre' + (upcoming.length - 3 > 1 ? 's' : '') + ' dans les 45 jours</div>' : '') + '</div>'
+    : '';
+  sec.innerHTML =
+    '<h3>Notifications</h3>' +
+    '<div class="setting-row">' +
+      '<div class="info"><div class="lbl">Notifications sur le téléphone</div><div class="desc">' + escapeHtml(state) + '</div></div>' +
+      '<div class="control"><div class="switch' + (v14N.on && canToggle ? ' on' : '') + (canToggle ? '' : ' v14-off') + '" id="v14NotifSw" role="switch" tabindex="0" aria-label="Notifications sur le téléphone" aria-checked="' + (v14N.on && canToggle) + '"></div></div>' +
+    '</div>' +
+    (hint ? '<div class="v14-hint">' + escapeHtml(hint) + '</div>' : '') +
+    (v14N.on && canToggle ?
+      '<div class="v14-cats">' + V14_CATS.map(([k, l, d]) =>
+        '<label class="v14-cat"><input type="checkbox" data-cat="' + k + '"' + (v14N.cats[k] ? ' checked' : '') + ' /><span class="v14-box"></span><span class="v14-cat-t"><b>' + l + '</b><small>' + d + '</small></span></label>'
+      ).join('') + '</div>' +
+      '<div class="v14-row2">' +
+        '<label class="v14-hour">Heure d\'envoi <select id="v14Hour">' + [...new Set([7, 8, 9, 10, 12, 14, 18, 20, v14N.hour])].sort((x, y) => x - y).map(h => '<option value="' + h + '"' + (h === v14N.hour ? ' selected' : '') + '>' + h + 'h</option>').join('') + '</select></label>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="v14TestBtn">Envoyer un test</button>' +
+      '</div>' + nextHtml
+      : '');
+  const sw = sec.querySelector('#v14NotifSw');
+  if (sw && canToggle) {
+    const go = () => (v14N.on ? v14Disable() : v14Enable());
+    sw.addEventListener('click', go);
+    sw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }
+  sec.querySelectorAll('.v14-cat input').forEach(cb => cb.addEventListener('change', () => {
+    v14N.cats[cb.dataset.cat] = cb.checked; v14NSave(); v14PlanSoon(); v14RenderNotifSection();
+  }));
+  const hs = sec.querySelector('#v14Hour');
+  if (hs) hs.addEventListener('change', () => { v14N.hour = Number(hs.value); v14NSave(); v14PlanSoon(); v14RenderNotifSection(); });
+  const tb = sec.querySelector('#v14TestBtn');
+  if (tb) tb.addEventListener('click', v14Test);
+}
+const _v14RenderSettings = renderSettingsModalContent;
+renderSettingsModalContent = function() {
+  const r = _v14RenderSettings.apply(this, arguments);
+  try {
+    const sc = document.getElementById('settingsContent');
+    if (sc && !sc.querySelector('#v14NotifSec')) {
+      const sec = document.createElement('div');
+      sec.className = 'settings-section';
+      sec.id = 'v14NotifSec';
+      const secs = Array.from(sc.querySelectorAll('.settings-section'));
+      const rem = secs.find(s => { const h = s.querySelector('h3'); return h && /Rappels/i.test(h.textContent); });
+      sc.insertBefore(sec, rem || secs[1] || null);
+      v14RenderNotifSection();
+    }
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+/* Mise à jour du plan quand les données changent */
+const _v14RenderAll = renderAll;
+renderAll = function() {
+  const r = _v14RenderAll.apply(this, arguments);
+  v14PlanSoon(); v14AutoSoon();
+  try { v14MonoAll(); } catch (e) {}
+  return r;
+};
+const _v14RenderDash = renderDashboard;
+renderDashboard = function() {
+  const r = _v14RenderDash.apply(this, arguments);
+  v14PlanSoon();
+  return r;
+};
+
+const _v14Boot = bootApp;
+bootApp = async function() {
+  const r = await _v14Boot.apply(this, arguments);
+  try {
+    const target = v14TargetFromUrl(location.href);
+    if (target) {
+      history.replaceState(null, '', location.pathname + location.search);
+      setTimeout(() => v14OpenTarget(target), 900);
+    }
+    if (v14N.on && v14Supported()) {
+      await v14Register();
+      v14PlanSoon();
+      setTimeout(v14LocalTick, 4000);
+    }
+  } catch (e) { console.error(e); }
+  v14AutoSoon();
+  return r;
+};
+setInterval(() => { if (v14N.on) v14LocalTick(); }, 5 * 60000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && v14N.on) { v14PlanSoon(); v14LocalTick(); }
+});
 
 /* ============================================================
    INIT
