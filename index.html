@@ -5007,6 +5007,87 @@
     svg[data-v11].v11-go, svg[data-v11].v11-go *, .card.v11-hu .v11-halo, .v4-row.v11-hu, .v11-gain-hit, .dash-stat.v11-gain-card, .v11-ocr-zone.busy .v11-oz-ic { animation: none !important; }
     .card.v11-hu .v11-halo { opacity: 1; }
   }
+/* ===== V12 · Données ===== */
+.v12-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.v12-seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--bg-2);border:1px solid var(--border)}
+.v12-seg button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;min-height:32px;border:0;border-radius:8px;background:none;color:var(--text-dim);cursor:pointer;transition:color .2s,background .2s}
+.v12-seg button.on{color:var(--text);background:var(--bg-3);box-shadow:0 0 0 1px var(--border-strong),0 0 14px rgba(162,89,255,.18)}
+.v12-bar-hint{font-size:12px;color:var(--text-mute)}
+#view-data.v12-tbl-on #dataGrid{display:none!important}
+#view-data:not(.v12-tbl-on) #v12Table{display:none}
+.v12-table{border:1px solid var(--border);border-radius:14px;background:rgba(0,0,0,.25);overflow:hidden}
+.v12-thead,.v12-row{display:grid;grid-template-columns:minmax(120px,1.4fr) minmax(90px,1fr) minmax(110px,1fr) 80px;gap:12px;align-items:center;padding:8px 14px}
+.v12-thead{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-mute);border-bottom:1px solid var(--border);padding-top:10px}
+.v12-thead span:last-child,.v12-dl{text-align:right}
+.v12-rows{display:grid}
+.v12-row{border-bottom:1px solid var(--border);transition:background .25s}
+.v12-row:last-child{border-bottom:0}
+.v12-row:focus-within{background:rgba(162,89,255,.06)}
+.v12-row.v12-ok{animation:v12Ok 1.2s ease-out}
+@keyframes v12Ok{0%,30%{background:rgba(57,255,132,.16)}100%{background:transparent}}
+.v12-who{display:flex;align-items:center;gap:10px;min-width:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--text);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left}
+.v12-who:hover .v12-nm{color:var(--neon-purple)}
+.v12-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;overflow:hidden;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase}
+.v12-av img{width:100%;height:100%;object-fit:cover}
+.v12-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.v12-last{display:grid;line-height:1.25}
+.v12-last b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.v12-last small{font-size:11px;color:var(--text-mute)}
+.v12-in{font:inherit;font-size:14px;font-weight:600;width:100%;height:36px;padding:6px 10px;border-radius:9px;border:1px solid var(--border-strong);background:var(--bg-1);color:var(--text);font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s}
+.v12-in::placeholder{color:var(--text-mute);font-weight:500}
+.v12-in:focus{outline:none;border-color:var(--neon-purple);box-shadow:0 0 0 3px rgba(162,89,255,.18)}
+.v12-row.bad .v12-in{border-color:var(--neon-red)}
+.v12-dl{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-mute)}
+.v12-dl.up{color:var(--neon-green)}.v12-dl.dn{color:var(--neon-red)}.v12-dl.err{color:var(--neon-red);font-weight:500;font-size:12px}
+.v12-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--border);background:rgba(0,0,0,.18)}
+.v12-date{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-dim)}
+.v12-date input{font:inherit;font-size:13px;height:34px;padding:4px 8px;border-radius:9px;border:1px solid var(--border-strong);background:var(--bg-1);color:var(--text);color-scheme:dark}
+:root[data-theme="light"] .v12-date input{color-scheme:light}
+.v12-sp{flex:1}
+#v12Save:disabled{opacity:.45;cursor:default;box-shadow:none}
+/* 113 navigation */
+#dataModalContent .detail-header{flex-wrap:wrap}
+.v12-nav{display:flex;align-items:center;gap:8px;margin-right:34px}
+.v12-ar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border-strong);background:var(--bg-2);color:var(--text);cursor:pointer;transition:border-color .2s,transform .15s,box-shadow .2s}
+.v12-ar:hover{border-color:var(--neon-purple);box-shadow:0 0 12px rgba(162,89,255,.3)}
+.v12-ar:active{transform:scale(.92)}
+.v12-pos{display:grid;justify-items:center;gap:4px;font-size:11px;color:var(--text-mute);font-variant-numeric:tabular-nums;min-width:44px}
+.v12-dots{display:flex;gap:4px;max-width:90px;flex-wrap:wrap;justify-content:center}
+.v12-dots i{width:5px;height:5px;border-radius:50%;background:var(--border-strong);transition:width .3s}
+.v12-dots i.ok{background:var(--neon-green)}
+.v12-dots i.on{width:14px;border-radius:9px;background:var(--neon-pink);box-shadow:0 0 8px var(--neon-pink)}
+.v12-next kbd{font:inherit;font-size:11px;padding:0 5px;margin-left:4px;border-radius:5px;border:1px solid var(--border-strong);color:var(--text-mute)}
+#dataModalContent.v12-in-r{animation:v12InR .36s cubic-bezier(.3,1.1,.5,1)}
+#dataModalContent.v12-in-l{animation:v12InL .36s cubic-bezier(.3,1.1,.5,1)}
+@keyframes v12InR{from{transform:translateX(40px);opacity:0}}
+@keyframes v12InL{from{transform:translateX(-40px);opacity:0}}
+/* 114 modification en place */
+.v12-hl .h-value[role=button]{cursor:text;display:inline-block;padding:1px 6px;margin:-1px -6px;border-radius:7px;border:1px dashed transparent;transition:border-color .2s,background .2s}
+.v12-hl .h-value[role=button]:hover,.v12-hl .h-value[role=button]:focus-visible{border-color:rgba(162,89,255,.5);background:rgba(162,89,255,.08);outline:none}
+.v12-ie{font:inherit;font-size:17px;font-weight:600;color:var(--neon-purple);width:140px;max-width:100%;height:32px;padding:2px 8px;margin:-2px -8px 0;border-radius:8px;border:1px solid var(--neon-purple);background:var(--bg-1);box-shadow:0 0 0 3px rgba(162,89,255,.18);font-variant-numeric:tabular-nums}
+.v12-ie:focus{outline:none}
+.v12-ie-hint{display:block;margin-top:5px;font-size:11px;color:var(--text-mute)}
+.history-item.v12-editing{border-color:rgba(162,89,255,.45)}
+.history-item.v12-ok{animation:v12OkItem 1.3s ease-out}
+@keyframes v12OkItem{0%,25%{background:rgba(57,255,132,.15);border-color:rgba(57,255,132,.55);box-shadow:0 0 18px rgba(57,255,132,.2)}100%{}}
+@media (max-width:700px){
+  .v12-bar-hint{display:none}
+  .v12-thead{display:none}
+  .v12-row{grid-template-columns:1fr auto;grid-template-areas:"who last" "in dl";row-gap:6px;padding:10px 12px}
+  .v12-who{grid-area:who}.v12-last{grid-area:last;text-align:right}.v12-in{grid-area:in}.v12-dl{grid-area:dl;min-width:64px}
+  .v12-foot .v12-date{width:100%}
+  .v12-foot .btn{flex:1}
+  .v12-sp{display:none}
+  .v12-nav{width:100%;justify-content:space-between;margin:6px 0 0}
+  .v12-pos{flex:1}
+  .v12-dots{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.v12-row.v12-ok,.history-item.v12-ok,#dataModalContent.v12-in-r,#dataModalContent.v12-in-l{animation:none}}
+:root[data-theme="light"] .v12-table{background:rgba(255,255,255,.72);box-shadow:0 8px 24px rgba(20,20,40,.06)}
+:root[data-theme="light"] .v12-foot{background:rgba(20,20,40,.03)}
+:root[data-theme="light"] .v12-in,:root[data-theme="light"] .v12-date input{background:#fff}
+:root[data-theme="light"] .v12-row:focus-within{background:rgba(124,58,237,.05)}
+.v12-seg button.on{color:var(--neon-purple)}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -18840,6 +18921,392 @@ document.addEventListener('paste', (e) => {
   }
 }));
 v11OcrZoneMount();
+
+/* ============================================================
+   V12 · Données : tableau du roster (112), joueur suivant (113),
+   modification directe dans l'historique (114)
+   ============================================================ */
+const V12_MODE_KEY = 'v12_data_mode';
+let v12Mode = (() => { try { return localStorage.getItem(V12_MODE_KEY) === 'table' ? 'table' : 'cards'; } catch (e) { return 'cards'; } })();
+const v12Draft = {};
+let v12Date = null;
+
+function v12Num(s) {
+  if (s == null) return null;
+  let t = String(s).toLowerCase().replace(/[\s  ]/g, '').replace(/pts?$/, '');
+  if (!t) return null;
+  const k = t.match(/^(\d+)(?:[.,](\d+))?k(\d*)$/);
+  if (k) return Math.round(parseFloat(k[1] + '.' + (k[2] || k[3] || '0')) * 1000);
+  t = t.replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(t)) return null;
+  return Number(t);
+}
+function v12Latest(p) {
+  const r = (p.rankings || []).slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  return r[r.length - 1] || null;
+}
+function v12Fmt(n) { return new Intl.NumberFormat('fr-FR').format(n); }
+function v12Ago(d) {
+  if (!d) return '';
+  const t = new Date(todayISO() + 'T12:00:00'), x = new Date(d + 'T12:00:00');
+  const n = Math.round((t - x) / 864e5);
+  if (n <= 0) return "aujourd'hui";
+  if (n === 1) return 'hier';
+  if (n < 30) return 'il y a ' + n + ' j';
+  const m = Math.round(n / 30);
+  return 'il y a ' + m + ' mois';
+}
+
+/* ---------- 112 : tableau de saisie ---------- */
+function v12ToolbarMount() {
+  const view = document.getElementById('view-data');
+  if (!view || document.getElementById('v12Bar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'v12Bar';
+  bar.className = 'v12-bar';
+  bar.innerHTML = '<div class="v12-seg" role="group" aria-label="Affichage">' +
+    '<button type="button" data-m="cards">Cartes</button><button type="button" data-m="table">Tableau de saisie</button></div>' +
+    '<span class="v12-bar-hint" id="v12Hint"></span>';
+  const tbl = document.createElement('div');
+  tbl.id = 'v12Table';
+  tbl.className = 'v12-table';
+  const grid = document.getElementById('dataGrid');
+  view.insertBefore(bar, grid || null);
+  view.insertBefore(tbl, grid || null);
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]'); if (!b) return;
+    v12SetMode(b.dataset.m);
+  });
+  tbl.addEventListener('input', v12TableInput);
+  tbl.addEventListener('keydown', v12TableKey);
+  tbl.addEventListener('click', e => {
+    if (e.target.closest('#v12Save')) v12TableSave();
+    else if (e.target.closest('#v12Clear')) { Object.keys(v12Draft).forEach(k => delete v12Draft[k]); v12RenderTable(); }
+    else { const n = e.target.closest('[data-open]'); if (n) openDataModal(n.dataset.open); }
+  });
+  tbl.addEventListener('change', e => { if (e.target.id === 'v12Date') v12Date = e.target.value || todayISO(); });
+  v12ApplyMode();
+}
+function v12SetMode(m) {
+  v12Mode = m === 'table' ? 'table' : 'cards';
+  try { localStorage.setItem(V12_MODE_KEY, v12Mode); } catch (e) {}
+  v12ApplyMode();
+  if (v12Mode === 'table') setTimeout(() => { const i = document.querySelector('#v12Table .v12-in'); if (i && matchMedia('(pointer:fine)').matches) i.focus(); }, 60);
+}
+function v12ApplyMode() {
+  const view = document.getElementById('view-data');
+  if (!view) return;
+  const t = v12Mode === 'table';
+  view.classList.toggle('v12-tbl-on', t);
+  document.querySelectorAll('#v12Bar button[data-m]').forEach(b => { const on = b.dataset.m === v12Mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const h = document.getElementById('v12Hint');
+  if (h) h.textContent = t ? 'Tab ou Entrée pour passer au joueur suivant' : '';
+  if (t) v12RenderTable();
+}
+function v12RenderTable() {
+  const box = document.getElementById('v12Table');
+  if (!box || v12Mode !== 'table') return;
+  if (!players.length) { box.innerHTML = '<div class="empty"><h3>Aucun joueur</h3><p>Ajoute des joueurs dans l\'onglet Joueurs.</p></div>'; return; }
+  const keep = document.activeElement && document.activeElement.closest && document.activeElement.closest('#v12Table') ? (document.activeElement.dataset.pid || document.activeElement.id) : null;
+  if (!v12Date) v12Date = todayISO();
+  const rows = players.map(p => {
+    const color = COLORS.find(c => c.name === p.color) || COLORS[0];
+    const av = p.photo ? '<img src="' + escapeAttr(p.photo) + '" alt="" />' : escapeHtml((p.pseudo || '?').slice(0, 2));
+    const l = v12Latest(p);
+    return '<div class="v12-row" data-pid="' + escapeAttr(p.id) + '" style="--accent:' + color.val + '">' +
+      '<button type="button" class="v12-who" data-open="' + escapeAttr(p.id) + '" title="Ouvrir les données de ' + escapeAttr(p.pseudo) + '"><span class="v12-av" style="background:linear-gradient(135deg,' + color.val + ',var(--bg-3))">' + av + '</span><span class="v12-nm">' + escapeHtml(p.pseudo) + '</span></button>' +
+      '<span class="v12-last">' + (l ? '<b>' + v12Fmt(Number(l.value) || 0) + '</b><small>' + escapeHtml(v12Ago(l.date)) + '</small>' : '<small>aucun PR</small>') + '</span>' +
+      '<input class="v12-in" data-pid="' + escapeAttr(p.id) + '" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="' + (l ? v12Fmt(Number(l.value) || 0) : 'Nouveau PR') + '" aria-label="Nouveau PR de ' + escapeAttr(p.pseudo) + '" value="' + escapeAttr(v12Draft[p.id] || '') + '">' +
+      '<span class="v12-dl" aria-live="polite"></span>' +
+    '</div>';
+  }).join('');
+  box.innerHTML =
+    '<div class="v12-thead"><span>Joueur</span><span>Dernier PR</span><span>Nouveau PR</span><span>Écart</span></div>' +
+    '<div class="v12-rows">' + rows + '</div>' +
+    '<div class="v12-foot"><label class="v12-date">Date des saisies <input type="date" id="v12Date" value="' + escapeAttr(v12Date) + '"></label>' +
+    '<span class="v12-sp"></span><button type="button" class="btn btn-ghost btn-sm" id="v12Clear">Vider</button>' +
+    '<button type="button" class="btn btn-primary btn-sm" id="v12Save">Tout enregistrer</button></div>';
+  box.querySelectorAll('.v12-row').forEach(v12RowDelta);
+  v12Count();
+  if (keep) { const el = box.querySelector('[data-pid="' + CSS.escape(keep) + '"].v12-in') || document.getElementById(keep); if (el) el.focus({ preventScroll: true }); }
+}
+function v12RowDelta(row) {
+  const p = players.find(x => x.id === row.dataset.pid);
+  const inp = row.querySelector('.v12-in'), d = row.querySelector('.v12-dl');
+  if (!p || !inp || !d) return;
+  const raw = inp.value.trim();
+  const v = v12Num(raw), l = v12Latest(p);
+  row.classList.toggle('bad', !!raw && v == null);
+  row.classList.toggle('has', v != null);
+  if (!raw) { d.textContent = ''; d.className = 'v12-dl'; return; }
+  if (v == null) { d.textContent = 'invalide'; d.className = 'v12-dl err'; return; }
+  if (!l) { d.textContent = 'nouveau'; d.className = 'v12-dl'; return; }
+  const x = v - (Number(l.value) || 0);
+  d.textContent = (x > 0 ? '+' : x < 0 ? '−' : '±') + v12Fmt(Math.abs(x));
+  d.className = 'v12-dl ' + (x > 0 ? 'up' : x < 0 ? 'dn' : '');
+}
+function v12Count() {
+  const ok = [...document.querySelectorAll('#v12Table .v12-row.has')].length;
+  const bad = [...document.querySelectorAll('#v12Table .v12-row.bad')].length;
+  const b = document.getElementById('v12Save');
+  if (b) { b.disabled = !ok || !!bad; b.textContent = ok ? 'Tout enregistrer (' + ok + ')' : 'Tout enregistrer'; }
+}
+function v12TableInput(e) {
+  const inp = e.target.closest('.v12-in'); if (!inp) return;
+  v12Draft[inp.dataset.pid] = inp.value;
+  if (!inp.value) delete v12Draft[inp.dataset.pid];
+  v12RowDelta(inp.closest('.v12-row'));
+  v12Count();
+}
+function v12TableKey(e) {
+  const inp = e.target.closest('.v12-in'); if (!inp) return;
+  const all = [...document.querySelectorAll('#v12Table .v12-in')], i = all.indexOf(inp);
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (e.metaKey || e.ctrlKey) { v12TableSave(); return; }
+    const nx = all[i + 1];
+    if (nx) nx.focus(); else { const b = document.getElementById('v12Save'); if (b && !b.disabled) b.focus(); }
+  } else if (e.key === 'ArrowDown' && all[i + 1]) { e.preventDefault(); all[i + 1].focus(); }
+  else if (e.key === 'ArrowUp' && all[i - 1]) { e.preventDefault(); all[i - 1].focus(); }
+}
+let v12Saving = false;
+async function v12TableSave() {
+  if (v12Saving) return;
+  const rows = [...document.querySelectorAll('#v12Table .v12-row.has')];
+  if (!rows.length || document.querySelector('#v12Table .v12-row.bad')) return;
+  v12Saving = true;
+  const date = (document.getElementById('v12Date') || {}).value || todayISO();
+  const added = [], records = [];
+  try {
+    for (const row of rows) {
+      const p = players.find(x => x.id === row.dataset.pid); if (!p) continue;
+      const v = v12Num(row.querySelector('.v12-in').value); if (v == null) continue;
+      if (!p.rankings) p.rankings = [];
+      const prevMax = p.rankings.length ? Math.max.apply(null, p.rankings.map(r => Number(r.value) || 0)) : null;
+      const r = { id: genId('r'), value: v, date, note: '' };
+      p.rankings.push(r);
+      await savePlayerKey(p);
+      added.push({ p, id: r.id });
+      if (prevMax != null && v > prevMax) records.push(p.pseudo);
+      delete v12Draft[p.id];
+      try { await logActivity('add', 'ranking', { name: p.pseudo }); } catch (e) {}
+    }
+  } catch (err) { showToast(err.message, 'error'); }
+  v12Saving = false;
+  if (!added.length) return;
+  pushUndo(added.length + ' PR saisis au tableau', async () => {
+    for (const a of added) { a.p.rankings = (a.p.rankings || []).filter(r => r.id !== a.id); await savePlayerKey(a.p); }
+    renderDashboard(); updateNotifications(); renderDataGrid();
+  });
+  renderDashboard(); updateNotifications(); renderDataGrid();
+  added.forEach(a => {
+    const row = document.querySelector('#v12Table .v12-row[data-pid="' + CSS.escape(a.p.id) + '"]');
+    if (row) { row.classList.remove('v12-ok'); void row.offsetWidth; row.classList.add('v12-ok'); }
+  });
+  const n = added.length;
+  showToast((records.length ? 'Dont ' + (records.length > 1 ? records.length + ' records' : 'un record pour ' + records[0]) + '.' : 'Date : ' + formatDateShort(date) + '.'), 'success', {
+    title: n + ' PR enregistré' + (n > 1 ? 's' : ''),
+    action: { label: 'Annuler', onClick: () => undoLast() }
+  });
+}
+const _v12RenderDataGrid = renderDataGrid;
+renderDataGrid = function() {
+  const r = _v12RenderDataGrid.apply(this, arguments);
+  try { v12ToolbarMount(); if (v12Mode === 'table') v12RenderTable(); } catch (e) { console.error(e); }
+  return r;
+};
+
+/* ---------- 113 : joueur suivant sans fermer ---------- */
+function v12Order() { return players.map(p => p.id); }
+function v12NavMount(p) {
+  const head = document.querySelector('#dataModalContent .detail-header');
+  if (!head || !p || head.querySelector('.v12-nav')) return;
+  const ids = v12Order(), i = ids.indexOf(p.id), n = ids.length;
+  const today = todayISO();
+  const nav = document.createElement('div');
+  nav.className = 'v12-nav';
+  if (n > 1) {
+    nav.innerHTML = '<button type="button" class="v12-ar" data-d="-1" aria-label="Joueur précédent" title="Joueur précédent (←)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>' +
+      '<div class="v12-pos"><span>' + (i + 1) + ' / ' + n + '</span><div class="v12-dots">' + ids.map((id, k) => {
+        const q = players.find(x => x.id === id), l = q && v12Latest(q);
+        return '<i class="' + (k === i ? 'on' : '') + (l && l.date === today ? ' ok' : '') + '"></i>';
+      }).join('') + '</div></div>' +
+      '<button type="button" class="v12-ar" data-d="1" aria-label="Joueur suivant" title="Joueur suivant (→)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>';
+  }
+  head.appendChild(nav);
+  nav.addEventListener('click', e => { const b = e.target.closest('.v12-ar'); if (b) v12Go(+b.dataset.d); });
+
+  // Bouton « Enregistrer et suivant » sur le formulaire PR
+  const val = document.getElementById('newRankValue');
+  const form = val && val.closest('.add-form');
+  const acts = form && form.querySelector('.add-form-actions');
+  if (acts && n > 1 && !editingRankingId && !acts.querySelector('.v12-next')) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-ghost btn-sm v12-next';
+    b.innerHTML = 'Enregistrer et suivant <kbd>↵</kbd>';
+    b.title = 'Entrée dans le champ Points';
+    acts.appendChild(b);
+    b.addEventListener('click', () => v12SaveNext(p.id));
+  }
+  if (val && !val.dataset.v12) {
+    val.dataset.v12 = '1';
+    if (val.type === 'number') val.setAttribute('enterkeyhint', n > 1 && !editingRankingId ? 'next' : 'done');
+    val.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault();
+      if (editingRankingId || n < 2) submitRanking(p.id);
+      else v12SaveNext(p.id);
+    });
+  }
+}
+async function v12SaveNext(pid) {
+  const p = players.find(x => x.id === pid); if (!p) return;
+  const inp = document.getElementById('newRankValue');
+  if (!inp || !inp.value.trim()) { v12Go(1, true); return; }
+  const before = (p.rankings || []).length;
+  await submitRanking(pid);
+  if ((p.rankings || []).length > before && editingId === pid && document.getElementById('dataModal').classList.contains('active')) v12Go(1, true);
+}
+function v12Go(d, focus) {
+  const ids = v12Order();
+  if (ids.length < 2 || !editingId) return;
+  const i = ids.indexOf(editingId);
+  const id = ids[(i + d + ids.length) % ids.length];
+  const p = players.find(x => x.id === id); if (!p) return;
+  editingId = id; editingRankingId = null; editingPerfId = null;
+  const box = document.getElementById('dataModalContent');
+  const modal = box && box.closest('.modal');
+  renderDataModal(p);
+  if (modal) modal.scrollTop = 0;
+  if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    box.classList.remove('v12-in-r', 'v12-in-l'); void box.offsetWidth;
+    box.classList.add(d > 0 ? 'v12-in-r' : 'v12-in-l');
+  }
+  if (focus) setTimeout(() => { const v = document.getElementById('newRankValue'); if (v) v.focus({ preventScroll: true }); }, 30);
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const m = document.getElementById('dataModal');
+  if (!m || !m.classList.contains('active')) return;
+  const t = e.target;
+  if (t && (t.closest('input,textarea,select,[contenteditable="true"]'))) return;
+  if (document.querySelector('.modal-overlay.active:not(#dataModal)')) return;
+  e.preventDefault();
+  v12Go(e.key === 'ArrowRight' ? 1 : -1);
+});
+// Glisser horizontalement sur l'en-tête (téléphone)
+(() => {
+  let sx = null, sy = 0;
+  document.addEventListener('touchstart', e => {
+    const h = e.target.closest && e.target.closest('#dataModalContent .detail-header');
+    if (!h || e.touches.length !== 1 || e.target.closest('.v12-ar')) { sx = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (sx == null) return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) v12Go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+
+/* ---------- 114 : modifier directement dans l'historique ---------- */
+let v12Ie = null;
+function v12InlineMount(p) {
+  const val = document.getElementById('newRankValue');
+  const sec = val && val.closest('.detail-section');
+  const list = sec && sec.querySelector('.history-list');
+  if (!list) return;
+  list.classList.add('v12-hl');
+  list.querySelectorAll('.history-item').forEach(it => {
+    const ed = it.querySelector('.h-edit');
+    const m = ed && (ed.getAttribute('onclick') || '').match(/startEditRanking\('([^']*)','([^']*)'\)/);
+    const hv = it.querySelector('.h-value');
+    if (!m || !hv) return;
+    it.dataset.rid = m[2];
+    hv.setAttribute('role', 'button');
+    hv.tabIndex = 0;
+    hv.title = 'Cliquer pour modifier';
+    hv.setAttribute('aria-label', 'Modifier ' + hv.textContent);
+  });
+  if (!list.dataset.v12) {
+    list.dataset.v12 = '1';
+    list.addEventListener('click', e => { const hv = e.target.closest('.h-value[role=button]'); if (hv) v12IeStart(hv); });
+    list.addEventListener('keydown', e => {
+      const hv = e.target.closest('.h-value[role=button]');
+      if (hv && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); v12IeStart(hv); }
+    });
+  }
+}
+function v12IeStart(hv) {
+  if (v12Ie) v12IeEnd(true);
+  const it = hv.closest('.history-item'), rid = it && it.dataset.rid;
+  const p = players.find(x => x.id === editingId);
+  const r = p && (p.rankings || []).find(x => x.id === rid);
+  if (!r) return;
+  const inp = document.createElement('input');
+  inp.className = 'v12-ie';
+  inp.inputMode = 'decimal';
+  inp.autocomplete = 'off';
+  inp.value = v12Fmt(Number(r.value) || 0);
+  inp.setAttribute('aria-label', 'Nouvelle valeur du PR du ' + formatDateShort(r.date));
+  hv.replaceWith(inp);
+  it.classList.add('v12-editing');
+  inp.focus(); inp.select();
+  v12Ie = { inp, pid: p.id, rid };
+  const hint = document.createElement('span');
+  hint.className = 'v12-ie-hint';
+  hint.textContent = 'Entrée pour enregistrer · Échap pour annuler';
+  inp.after(hint);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); v12IeEnd(true); } });
+  inp.addEventListener('blur', () => setTimeout(() => { if (v12Ie && v12Ie.inp === inp) v12IeEnd(true); }, 0));
+}
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && v12Ie && document.activeElement === v12Ie.inp) {
+    e.stopImmediatePropagation(); e.preventDefault(); v12IeEnd(false);
+  }
+}, true);
+async function v12IeEnd(save) {
+  const st = v12Ie; if (!st) return;
+  v12Ie = null;
+  const p = players.find(x => x.id === st.pid);
+  const r = p && (p.rankings || []).find(x => x.id === st.rid);
+  if (!p || !r) return;
+  const v = v12Num(st.inp.value);
+  const old = Number(r.value) || 0;
+  const changed = save && v != null && v !== old;
+  if (save && v == null) showToast('Valeur non reconnue, rien n\'a changé', 'error');
+  if (changed) {
+    r.value = v;
+    try { await savePlayerKey(p); } catch (err) { r.value = old; showToast(err.message, 'error'); }
+  }
+  if (editingId === p.id && document.getElementById('dataModal').classList.contains('active')) renderDataModal(p);
+  const it = document.querySelector('#dataModalContent .history-item[data-rid="' + CSS.escape(st.rid) + '"]');
+  const hv = it && it.querySelector('.h-value');
+  if (hv) hv.focus({ preventScroll: true });
+  if (!changed) return;
+  if (it) { it.classList.remove('v12-ok'); void it.offsetWidth; it.classList.add('v12-ok'); }
+  renderDashboard(); updateNotifications(); renderDataGrid();
+  try { await logActivity('edit', 'ranking', { name: p.pseudo }); } catch (e) {}
+  pushUndo('Modification du PR de ' + p.pseudo, async () => {
+    const rr = (p.rankings || []).find(x => x.id === st.rid); if (!rr) return;
+    rr.value = old; await savePlayerKey(p);
+    if (editingId === p.id && document.getElementById('dataModal').classList.contains('active')) renderDataModal(p);
+    renderDashboard(); updateNotifications(); renderDataGrid();
+  });
+  showToast(v12Fmt(old) + ' → ' + v12Fmt(v) + ' pts', 'success', { title: 'PR modifié', action: { label: 'Annuler', onClick: () => undoLast() } });
+}
+
+const _v12RenderDataModal = renderDataModal;
+renderDataModal = function(p) {
+  const r = _v12RenderDataModal.apply(this, arguments);
+  const pl = p || players.find(x => x.id === editingId);
+  try { v12NavMount(pl); v12InlineMount(pl); } catch (e) { console.error(e); }
+  return r;
+};
+v12ToolbarMount();
 
 /* ============================================================
    INIT
