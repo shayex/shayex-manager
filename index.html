@@ -5088,6 +5088,79 @@
 :root[data-theme="light"] .v12-in,:root[data-theme="light"] .v12-date input{background:#fff}
 :root[data-theme="light"] .v12-row:focus-within{background:rgba(124,58,237,.05)}
 .v12-seg button.on{color:var(--neon-purple)}
+  /* ===== V13 · dashboard en verre (126, 132, 133, 134) ===== */
+  /* 126 — verre givré sur les cartes du dashboard (suit l'option « Cartes en verre ») */
+  body.v8-glass #dashboardContent .dash-stat,
+  body.v8-glass #dashboardContent .dash-panel,
+  body.v8-glass #dashboardContent .chart-panel {
+    background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.035) 60%, rgba(255,255,255,.025));
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    border-color: rgba(255,255,255,.13);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.24);
+  }
+  body.v8-glass #dashboardContent .dash-stat::after { opacity: .28; }
+  :root[data-theme="light"] body.v8-glass #dashboardContent .dash-stat,
+  :root[data-theme="light"] body.v8-glass #dashboardContent .dash-panel,
+  :root[data-theme="light"] body.v8-glass #dashboardContent .chart-panel {
+    background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.5));
+    border-color: rgba(255,255,255,.9);
+    box-shadow: inset 0 1px 0 #fff, 0 8px 24px rgba(40,30,90,.08);
+  }
+  /* les blocs à l'intérieur d'un panneau ne refont pas un verre dans le verre */
+  body.v8-glass #dashboardContent .dash-panel .dash-panel,
+  body.v8-glass #dashboardContent .dash-panel .chart-panel {
+    -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  }
+
+  /* 133 — en-tête collant et barre du bas en verre */
+  body.v8-glass .header.v6-sticky::before {
+    background: color-mix(in srgb, var(--bg-0) 42%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    backdrop-filter: blur(24px) saturate(1.8);
+    border-bottom-color: rgba(255,255,255,.1);
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.2);
+  }
+  :root[data-theme="light"] body.v8-glass .header.v6-sticky::before {
+    background: rgba(255,255,255,.5); border-bottom-color: rgba(20,20,40,.06);
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,.9), 0 10px 30px rgba(20,20,40,.06);
+  }
+  body.v8-glass .v2-bottomnav {
+    background: color-mix(in srgb, var(--bg-2) 36%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    backdrop-filter: blur(24px) saturate(1.8);
+    border-color: rgba(255,255,255,.14);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 10px 40px rgba(0,0,0,.45);
+  }
+  :root[data-theme="light"] body.v8-glass .v2-bottomnav {
+    background: rgba(255,255,255,.5); border-color: rgba(255,255,255,.9);
+    box-shadow: inset 0 1px 0 #fff, 0 10px 34px rgba(40,30,90,.14);
+  }
+
+  /* 132 / 134 — calque de lumière dans chaque carte */
+  .v13-fx { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 1; }
+  .v13-fx .v13-sh {
+    position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease;
+    background: radial-gradient(160px circle at var(--sx, 50%) var(--sy, 0%), rgba(255,255,255,.17), rgba(255,255,255,.05) 45%, transparent 70%);
+  }
+  .v13-lit > .v13-fx .v13-sh { opacity: 1; transition-duration: .2s; }
+  :root[data-theme="light"] .v13-fx .v13-sh { background: radial-gradient(160px circle at var(--sx, 50%) var(--sy, 0%), rgba(255,255,255,.85), rgba(255,255,255,.3) 45%, transparent 70%); }
+  .v13-fx .v13-gl { position: absolute; inset: 0; }
+  .v13-fx .v13-gl::before {
+    content: ""; position: absolute; top: -40%; bottom: -40%; width: 42%; left: -75%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent);
+    transform: skewX(-16deg);
+  }
+  :root[data-theme="light"] .v13-fx .v13-gl::before { background: linear-gradient(100deg, transparent, rgba(255,255,255,.95), transparent); }
+  .v13-glint > .v13-fx .v13-gl::before { animation: v13Glint 1.05s cubic-bezier(.3,.6,.4,1) var(--v13d, 0s) both; }
+  @keyframes v13Glint { to { left: 140%; } }
+
+  @media (prefers-reduced-transparency: reduce) {
+    body.v8-glass #dashboardContent .dash-stat, body.v8-glass #dashboardContent .dash-panel, body.v8-glass #dashboardContent .chart-panel,
+    body.v8-glass .v2-bottomnav, body.v8-glass .header.v6-sticky::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    body.v8-glass #dashboardContent .dash-stat, body.v8-glass #dashboardContent .dash-panel, body.v8-glass #dashboardContent .chart-panel { background: linear-gradient(180deg, var(--bg-2), var(--bg-1)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .v13-glint > .v13-fx .v13-gl::before { animation: none; } }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19307,6 +19380,152 @@ renderDataModal = function(p) {
   return r;
 };
 v12ToolbarMount();
+
+/* ============================================================
+   V13 · Dashboard en verre : reflet qui suit le doigt (132), éclat (134)
+   Le verre (126) et les barres (133) sont en CSS, sous body.v8-glass.
+   ============================================================ */
+const V13_HOSTS = '.dash-stat, .dash-panel, .chart-panel';
+const V13_RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function v13Decorate() {
+  const root = document.getElementById('dashboardContent');
+  if (!root) return;
+  root.querySelectorAll(V13_HOSTS).forEach(h => {
+    if (h.querySelector(':scope > .v13-fx')) return;
+    if (getComputedStyle(h).position === 'static') h.style.position = 'relative';
+    const fx = document.createElement('span');
+    fx.className = 'v13-fx';
+    fx.setAttribute('aria-hidden', 'true');
+    fx.innerHTML = '<i class="v13-sh"></i><i class="v13-gl"></i>';
+    h.insertBefore(fx, h.firstChild);
+  });
+}
+
+/* 132 — reflet qui suit le doigt ou la souris */
+let v13LitEl = null, v13LitTimer = 0;
+function v13Light(x, y, target) {
+  if (!document.body.classList.contains('v8-glass')) return;
+  const host = target && target.closest && target.closest('#dashboardContent ' + V13_HOSTS.split(', ').join(', #dashboardContent '));
+  if (v13LitEl && v13LitEl !== host) v13LitEl.classList.remove('v13-lit');
+  v13LitEl = host || null;
+  if (!host) return;
+  const fx = host.querySelector(':scope > .v13-fx');
+  if (!fx) return;
+  const r = host.getBoundingClientRect();
+  fx.style.setProperty('--sx', (x - r.left) + 'px');
+  fx.style.setProperty('--sy', (y - r.top) + 'px');
+  host.classList.add('v13-lit');
+}
+function v13Dim(delay) {
+  clearTimeout(v13LitTimer);
+  v13LitTimer = setTimeout(() => { if (v13LitEl) v13LitEl.classList.remove('v13-lit'); v13LitEl = null; }, delay || 0);
+}
+let v13Raf = 0, v13Last = null;
+document.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  v13Last = e;
+  if (!v13Raf) v13Raf = requestAnimationFrame(() => { v13Raf = 0; if (v13Last) v13Light(v13Last.clientX, v13Last.clientY, v13Last.target); });
+}, { passive: true });
+document.addEventListener('pointerleave', () => v13Dim(0));
+document.addEventListener('mouseout', e => { if (!e.relatedTarget) v13Dim(0); });
+document.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) { clearTimeout(v13LitTimer); v13Light(t.clientX, t.clientY, e.target); } }, { passive: true });
+document.addEventListener('touchmove', e => {
+  const t = e.touches[0]; if (!t || !v13LitEl) return;
+  const fx = v13LitEl.querySelector(':scope > .v13-fx'); if (!fx) return;
+  const r = v13LitEl.getBoundingClientRect();
+  fx.style.setProperty('--sx', (t.clientX - r.left) + 'px');
+  fx.style.setProperty('--sy', (t.clientY - r.top) + 'px');
+}, { passive: true });
+document.addEventListener('touchend', () => v13Dim(500), { passive: true });
+document.addEventListener('touchcancel', () => v13Dim(300), { passive: true });
+
+/* 134 — éclat qui traverse les cartes */
+function v13Glint(els) {
+  if (V13_RM || !els.length || !document.body.classList.contains('v8-glass')) return;
+  v13Decorate();
+  els.forEach((el, i) => {
+    el.classList.remove('v13-glint');
+    el.style.setProperty('--v13d', (i * 0.07).toFixed(2) + 's');
+  });
+  void document.body.offsetWidth;
+  els.forEach(el => el.classList.add('v13-glint'));
+  clearTimeout(v13Glint.t);
+  v13Glint.t = setTimeout(() => els.forEach(el => el.classList.remove('v13-glint')), 1300 + els.length * 70);
+}
+function v13GlintAll() {
+  const root = document.getElementById('dashboardContent');
+  if (!root || currentTab !== 'dashboard') return;
+  const stats = [...root.querySelectorAll('.dash-stat-grid > .dash-stat')];
+  const vh = innerHeight;
+  const panels = [...root.querySelectorAll('.dash-panel, .chart-panel')].filter(p => { const r = p.getBoundingClientRect(); return r.top < vh && r.bottom > 0; }).slice(0, 4);
+  v13Glint(stats.concat(panels));
+}
+let v13LastGlint = 0;
+function v13GlintSoon() {
+  const now = Date.now();
+  if (now - v13LastGlint < 1500) return;
+  v13LastGlint = now;
+  setTimeout(() => {
+    // pas d'éclat caché derrière un écran de verrouillage ou l'intro
+    if (document.querySelector('.v4-intro, .auth-screen.active, .lock-screen.active, #lockScreen.active')) { v13LastGlint = 0; setTimeout(v13GlintSoon, 900); return; }
+    v13GlintAll();
+  }, 260);
+}
+function v13StatSig() {
+  const m = new Map();
+  document.querySelectorAll('#dashboardContent .dash-stat-grid > .dash-stat').forEach(s => {
+    const l = s.querySelector('.stat-lbl'), v = s.querySelector('.stat-val');
+    if (l && v) m.set(l.textContent.trim(), (v.dataset.v5Final || v.dataset.v11txt || v.textContent).trim());
+  });
+  return m;
+}
+let v13Sig = null, v13Booted = false;
+const _v13RenderDashboard = renderDashboard;
+renderDashboard = function() {
+  const before = v13Sig;
+  const r = _v13RenderDashboard.apply(this, arguments);
+  try {
+    v13Decorate();
+    const after = v13StatSig();
+    v13Sig = after;
+    if (!v13Booted && currentTab === 'dashboard' && after.size) { v13Booted = true; v13GlintSoon(); }
+    else if (before && before.size && currentTab === 'dashboard' && Date.now() - v13LastGlint > 1500) {
+      const changed = [];
+      document.querySelectorAll('#dashboardContent .dash-stat-grid > .dash-stat').forEach(s => {
+        const l = s.querySelector('.stat-lbl'); const k = l && l.textContent.trim();
+        if (k && before.has(k) && before.get(k) !== after.get(k)) changed.push(s);
+      });
+      if (changed.length) setTimeout(() => v13Glint(changed), 350);
+    }
+  } catch (e) { console.error(e); }
+  return r;
+};
+const _v13SwitchTab = switchTab;
+switchTab = function(name) {
+  const was = currentTab;
+  const r = _v13SwitchTab.apply(this, arguments);
+  if (name === 'dashboard' && was !== 'dashboard') { v13Booted = true; v13GlintSoon(); }
+  return r;
+};
+(() => {
+  const root = document.getElementById('dashboardContent');
+  if (!root) return;
+  let q = 0;
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; v13Decorate(); }); }).observe(root, { childList: true, subtree: true });
+})();
+// Le réglage « Cartes en verre » couvre maintenant aussi le dashboard et les barres
+const _v13RenderSettings = renderSettingsModalContent;
+renderSettingsModalContent = function() {
+  const r = _v13RenderSettings.apply(this, arguments);
+  try {
+    const lbl = document.getElementById('v8GlassLbl');
+    const d = lbl && lbl.parentElement && lbl.parentElement.querySelector('.desc');
+    if (lbl) lbl.textContent = 'Effet verre';
+    if (d) d.textContent = 'Cartes joueurs, chiffres du dashboard, en-tête et barre du bas deviennent translucides';
+  } catch (e) {}
+  return r;
+};
 
 /* ============================================================
    INIT
