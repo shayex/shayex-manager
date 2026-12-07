@@ -5345,6 +5345,148 @@
     .v15-mini-in, .v15-mini-av { transition: none; }
   }
 
+/* ===================== V16 : hors ligne, contacts d'orga, offre à plusieurs orgas, onde néon, tirer pour fermer ===================== */
+  /* 165 · Hors ligne */
+  .v9-save { position: relative; }
+  .v9-save[data-n]::after {
+    content: attr(data-n); position: absolute; top: -5px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px;
+    background: var(--neon-orange); color: #0b0b10; font-size: 10px; font-weight: 800; line-height: 17px; text-align: center;
+    box-shadow: 0 0 0 2px var(--bg-0), 0 0 10px rgba(255,138,61,.6);
+  }
+  .v9-save[data-n] { cursor: pointer; }
+  .v16-queue {
+    position: fixed; z-index: 1200; padding: 14px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--border-strong);
+    box-shadow: 0 0 0 1px rgba(255,138,61,.12), 0 18px 50px rgba(0,0,0,.5); color: var(--text);
+    opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top right; pointer-events: none; visibility: hidden;
+    transition: opacity .2s, transform .25s cubic-bezier(.2,1,.3,1), visibility 0s .25s;
+  }
+  .v16-queue.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .2s, transform .25s cubic-bezier(.2,1,.3,1); }
+  .v16-queue .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .v16-queue .hd b { font-size: 14px; color: var(--neon-orange); }
+  .v16-queue .hd span { font-size: 12px; color: var(--text-mute); font-weight: 600; }
+  .v16-queue p { font-size: 12.5px; color: var(--text-dim); margin: 6px 0 10px; line-height: 1.45; }
+  .v16-queue p.more { margin: 6px 0 0; font-size: 12px; color: var(--text-mute); }
+  .v16-queue ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 240px; overflow: auto; }
+  .v16-queue li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 10px; background: var(--bg-3); border: 1px dashed rgba(255,138,61,.35); font-size: 13px; }
+  .v16-queue li .what { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v16-queue li em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--neon-red, #ff5252); margin-left: 4px; }
+  .v16-queue li small { flex: none; font-size: 11px; color: var(--text-mute); }
+  .v16-queue .ac { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .v16-off {
+    position: fixed; z-index: 1100; left: 50%; bottom: 18px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px 8px 11px; border-radius: 99px; border: 1px solid rgba(255,138,61,.45); background: color-mix(in srgb, var(--bg-2) 88%, #ff8a3d);
+    color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4), 0 0 18px rgba(255,138,61,.18);
+    opacity: 0; transform: translate(-50%, 14px); pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.2,1.3,.4,1);
+  }
+  .v16-off.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .v16-off i { width: 8px; height: 8px; border-radius: 50%; background: var(--neon-orange); box-shadow: 0 0 0 0 rgba(255,138,61,.6); animation: v16Pulse 1.8s infinite; flex: none; }
+  @keyframes v16Pulse { 70% { box-shadow: 0 0 0 7px rgba(255,138,61,0); } 100% { box-shadow: 0 0 0 0 rgba(255,138,61,0); } }
+  :root[data-theme="light"] .v16-off { background: #fff7f0; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  :root[data-theme="light"] .v16-queue .hd b { color: #c2410c; }
+  @media (max-width: 700px) {
+    .v16-off { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 32px); }
+    .v16-off span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    body.v16-offline .v2-toasts { bottom: 140px; }
+  }
+
+  /* 170 · Contacts d'orga */
+  .v16-legacy { display: none !important; }
+  .v16-ct .list { display: grid; gap: 8px; }
+  .v16-ct-row {
+    display: grid; grid-template-columns: 34px minmax(0, 1.2fr) minmax(0, 1fr) 34px; grid-template-areas: "st nm rl rm" "st in ls rm";
+    gap: 6px 8px; align-items: center; padding: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2);
+    transition: border-color .25s, background .25s;
+  }
+  .v16-ct-row.main { border-color: rgba(255,210,61,.45); background: color-mix(in srgb, var(--bg-2) 94%, #ffd23d); }
+  .v16-ct-row .star { grid-area: st; }
+  .v16-ct-row .nm { grid-area: nm; } .v16-ct-row .rl { grid-area: rl; } .v16-ct-row .in { grid-area: in; }
+  .v16-ct-row .ls { grid-area: ls; display: grid; gap: 2px; margin: 0; }
+  .v16-ct-row .ls span { font-size: 10.5px; color: var(--text-mute); font-weight: 600; line-height: 1; }
+  .v16-ct-row .rm { grid-area: rm; }
+  .v16-ct-row input { min-width: 0; width: 100%; }
+  .v16-ct-row .star, .v16-ct-row .rm, .v16-cts .ic {
+    width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg-3); color: var(--text-mute); cursor: pointer; transition: color .2s, border-color .2s, background .2s, transform .2s;
+  }
+  .v16-ct-row .star svg, .v16-cts .star svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .v16-ct-row .rm svg, .v16-cts .ic svg { width: 15px; height: 15px; }
+  .v16-ct-row .star[aria-pressed="true"], .v16-cts .star[aria-pressed="true"] { color: #ffd23d; border-color: rgba(255,210,61,.5); background: rgba(255,210,61,.1); }
+  .v16-ct-row .star[aria-pressed="true"] svg, .v16-cts .star[aria-pressed="true"] svg { fill: currentColor; animation: v16Pop .35s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes v16Pop { from { transform: scale(.4); } }
+  .v16-ct-row .rm:hover { color: var(--neon-red, #ff5252); border-color: rgba(255,82,82,.4); }
+  .v16-ct .add { margin-top: 8px; }
+  :root[data-theme="light"] .v16-ct-row .star[aria-pressed="true"], :root[data-theme="light"] .v16-cts .star[aria-pressed="true"] { color: #ca8a04; }
+  @media (max-width: 520px) {
+    .v16-ct-row { grid-template-columns: 34px minmax(0, 1fr) 34px; grid-template-areas: "st nm rm" "st rl rm" "in in in" "ls ls ls"; }
+  }
+  .org-list-item .desc .v16-main { display: inline-flex; align-items: center; gap: 4px; }
+  .org-list-item .desc .v16-main svg { width: 12px; height: 12px; fill: #ffd23d; flex: none; }
+  .org-list-item .desc .v16-main b { font-weight: 600; color: var(--text); }
+  .org-list-item .desc .v16-main em { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--bg-3); border: 1px solid var(--border); color: var(--text-dim); margin-left: 2px; }
+  .org-list-item .desc .v16-dot { margin: 0 5px; color: var(--text-mute); }
+  .org-list-item .desc .v16-more { margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--neon-cyan); }
+  :root[data-theme="light"] .org-list-item .desc .v16-main svg { fill: #ca8a04; }
+  .v16-cts h4 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .v16-cts .v16-edit { font: inherit; font-size: 12px; font-weight: 600; color: var(--neon-cyan); background: none; border: 0; cursor: pointer; padding: 4px 2px; min-height: 32px; text-transform: none; letter-spacing: 0; }
+  .v16-cts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .v16-cts li { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2); }
+  .v16-cts li.main { border-color: rgba(255,210,61,.4); }
+  .v16-cts li > i { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; color: var(--text-dim); background: var(--bg-3); }
+  .v16-cts li.main > i { color: #fff; background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); }
+  .v16-cts .tx { flex: 1; min-width: 0; display: grid; }
+  .v16-cts .tx b { font-size: 14px; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .v16-cts .tx b em { font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; background: var(--bg-3); border: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; }
+  .v16-cts .tx small { font-size: 12px; color: var(--text-mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v16-cts .ic { flex: none; }
+  .v16-cts .ic:hover { color: var(--text); border-color: var(--border-strong); }
+  .v16-cts .ic.ok { color: var(--neon-green); border-color: rgba(57,255,132,.4); }
+  .v16-cts .none { font-size: 13px; color: var(--text-mute); margin: 0; }
+
+  /* 179 · Une offre, plusieurs orgas */
+  .v16-multi .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v16-chip {
+    font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 13px; border-radius: 99px;
+    border: 1px solid var(--border-strong); background: var(--bg-2); color: var(--text-dim); cursor: pointer; transition: color .2s, border-color .2s, background .2s;
+  }
+  .v16-chip svg { width: 13px; height: 13px; }
+  .v16-chip.on { color: var(--text); border-color: rgba(255,62,165,.6); background: rgba(255,62,165,.12); box-shadow: 0 0 14px rgba(255,62,165,.18); }
+  .v16-chip.on svg { color: var(--neon-pink); animation: v16Pop .3s cubic-bezier(.2,1.6,.4,1); }
+  .v16-chip:focus-visible { outline: 2px solid var(--neon-purple); outline-offset: 2px; }
+  .v16-multi .add { display: flex; gap: 6px; margin-top: 8px; }
+  .v16-multi .add input { flex: 1; min-width: 0; }
+  .v16-multi .hint { font-size: 12px; color: var(--text-mute); margin: 6px 0 0; }
+  .v16-multi.has .hint { color: var(--neon-pink); font-weight: 600; }
+  .v16-multi .none { font-size: 12.5px; color: var(--text-mute); }
+  :root[data-theme="light"] .v16-chip.on { color: #9d174d; background: rgba(219,39,119,.08); }
+  :root[data-theme="light"] .v16-multi.has .hint { color: #be185d; }
+
+  /* 190 · Onde néon au toucher */
+  .v2-ripple-box { display: none !important; }
+  .v16-rip { position: fixed; pointer-events: none; overflow: hidden; z-index: 99999; }
+  .v16-rip i, .v16-rip b { position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scale(0); }
+  .v16-rip i {
+    background: radial-gradient(circle, color-mix(in srgb, var(--c) 55%, white) 0%, color-mix(in srgb, var(--c) 38%, transparent) 30%, color-mix(in srgb, var(--c) 12%, transparent) 58%, transparent 72%);
+    mix-blend-mode: screen; animation: v16Wave .62s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .v16-rip b { border: 2px solid var(--c); box-shadow: 0 0 12px var(--c), inset 0 0 8px var(--c); opacity: .7; animation: v16Ring .55s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes v16Wave { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 70% { opacity: .75; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+  @keyframes v16Ring { 0% { transform: translate(-50%, -50%) scale(.05); opacity: .8; } 100% { transform: translate(-50%, -50%) scale(.9); opacity: 0; } }
+  .v16-rip.gone i, .v16-rip.gone b { animation-duration: .18s; opacity: 0; transition: opacity .15s; }
+  :root[data-theme="light"] .v16-rip i { mix-blend-mode: multiply; background: radial-gradient(circle, color-mix(in srgb, var(--c) 42%, transparent) 0%, color-mix(in srgb, var(--c) 20%, transparent) 45%, transparent 72%); }
+  :root[data-theme="light"] .v16-rip b { box-shadow: 0 0 8px color-mix(in srgb, var(--c) 50%, transparent); opacity: .6; }
+  @media (prefers-reduced-motion: reduce) { .v16-rip { display: none; } }
+
+  /* 191 · Tirer vers le bas : poignée qui s'allume au seuil, et le panneau d'actions */
+  @media (max-width: 700px) {
+    .modal::before { transition: width .2s cubic-bezier(.2,1.4,.4,1), margin .2s cubic-bezier(.2,1.4,.4,1), background .2s, box-shadow .2s; }
+    .modal.v16-arm::before, #detailModal .modal.v16-arm::before { width: 64px; margin-left: -32px; background: var(--neon-pink); box-shadow: 0 0 12px var(--neon-pink); }
+    .v2-sheet.v16-drag { transition: none; }
+    .v2-sheet.v16-drag ~ .v2-sheet-dim, .v2-sheet-wrap .v2-sheet-dim { transition: opacity .3s; }
+    .v2-sheet .grab { transition: width .2s cubic-bezier(.2,1.4,.4,1), background .2s, box-shadow .2s; }
+    .v2-sheet.v16-arm .grab { width: 64px; background: var(--neon-pink); box-shadow: 0 0 12px var(--neon-pink); }
+  }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -20671,6 +20813,629 @@ openDetail = function(id) {
   } catch (e) { console.error(e); }
   return r;
 };
+
+/* ===================== V16 : hors ligne, contacts d'orga, offre à plusieurs orgas, onde néon, tirer pour fermer ===================== */
+
+/* ---------- 165 · Mode hors ligne ---------- */
+// 1. L'app elle-même reste disponible sans réseau (cache du service worker)
+function v16RegisterSW() {
+  try {
+    if (!('serviceWorker' in navigator) || !window.isSecureContext || !/^https?:$/.test(location.protocol)) return;
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+  } catch (e) {}
+}
+if (document.readyState === 'complete') v16RegisterSW(); else window.addEventListener('load', v16RegisterSW);
+
+// 2. Lecture : hors ligne (ou modif pas encore envoyée), on lit la copie de l'appareil ;
+//    en ligne, chaque lecture du cloud rafraîchit cette copie
+const _v16Store = appStorage;
+appStorage = Object.assign({}, _v16Store, {
+  hasNative() { return _v16Store.hasNative(); },
+  async get(key) {
+    if (v9Cloud() && (!navigator.onLine || Object.prototype.hasOwnProperty.call(v9Sv.queue, key))) {
+      try { const v = localStorage.getItem(key); return v == null ? null : { key, value: v }; } catch (e) { return null; }
+    }
+    const r = await _v16Store.get(key);
+    if (v9Cloud() && navigator.onLine && r && typeof r.value === 'string') {
+      try { if (localStorage.getItem(key) !== r.value) localStorage.setItem(key, r.value); } catch (e) {}
+    }
+    return r;
+  },
+  set(key, value) { return _v16Store.set(key, value); },
+  delete(key) { return _v16Store.delete(key); },
+});
+
+// 3. File d'attente lisible : quand a été faite chaque modif
+let v16QT = {};
+try { v16QT = JSON.parse(localStorage.getItem('v16_qt') || '{}') || {}; } catch (e) { v16QT = {}; }
+function v16QTSave() { try { localStorage.setItem('v16_qt', JSON.stringify(v16QT)); } catch (e) {} }
+const _v16Queue = v9Queue;
+v9Queue = function(key, op) {
+  if (!v16QT[key]) { v16QT[key] = Date.now(); v16QTSave(); }
+  return _v16Queue.apply(this, arguments);
+};
+const _v16Unqueue = v9Unqueue;
+v9Unqueue = function(key) {
+  if (v16QT[key]) { delete v16QT[key]; v16QTSave(); }
+  return _v16Unqueue.apply(this, arguments);
+};
+
+function v16KeyLabel(key, op) {
+  const id = key.indexOf(':') > 0 ? key.slice(key.indexOf(':') + 1) : '';
+  let what = '', icon = 'doc';
+  if (key.startsWith('player:')) { const p = players.find(x => x.id === id); what = 'Joueur ' + (p ? p.pseudo : ''); icon = 'player'; }
+  else if (key.startsWith('org:')) { const o = orgs.find(x => x.id === id); what = 'Orga ' + (o ? o.name : ''); icon = 'org'; }
+  else if (key.startsWith('negotiation:')) {
+    const n = negotiations.find(x => x.id === id); const p = n && players.find(x => x.id === n.playerId);
+    what = 'Négo ' + (n ? n.orgName + (p ? ' · ' + p.pseudo : '') : ''); icon = 'deal';
+  }
+  else if (key.startsWith('reminder:')) { what = 'Rappel'; icon = 'bell'; }
+  else what = ({ player_index: 'Liste des joueurs', org_index: 'Liste des orgas', negotiation_index: 'Liste des négos',
+    reminders_index: 'Liste des rappels', activity_log: 'Journal d\'activité', app_settings: 'Réglages', competitions: 'Liste des compétitions',
+    dismissed_notifs: 'Notifications lues' })[key] || key;
+  return { what: what.trim(), del: op === 'del', icon };
+}
+
+function v16QueuePanel() {
+  let pop = document.getElementById('v16Queue');
+  if (!pop) {
+    pop = document.createElement('div');
+    pop.id = 'v16Queue';
+    pop.className = 'v16-queue';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Modifications en attente');
+    document.body.appendChild(pop);
+    pop.addEventListener('click', e => {
+      const b = e.target.closest('button[data-a]');
+      if (!b) return;
+      if (b.dataset.a === 'retry') { v16CloseQueue(); v9Flush(true); }
+      else v16CloseQueue();
+    });
+  }
+  return pop;
+}
+function v16RenderQueue() {
+  const pop = v16QueuePanel();
+  const keys = Object.keys(v9Sv.queue).sort((a, b) => (v16QT[b] || 0) - (v16QT[a] || 0));
+  const rows = keys.slice(0, 8).map(k => {
+    const l = v16KeyLabel(k, v9Sv.queue[k]);
+    return '<li><span class="what">' + escapeHtml(l.what) + (l.del ? ' <em>supprimé</em>' : '') + '</span><small>' + (v16QT[k] ? v9Ago(v16QT[k]) : '') + '</small></li>';
+  }).join('');
+  const off = !navigator.onLine;
+  pop.innerHTML = '<div class="hd"><b>' + (off ? 'Hors ligne' : 'En attente d\'envoi') + '</b><span>' + keys.length + ' modif' + (keys.length > 1 ? 's' : '') + '</span></div>' +
+    '<p>' + (off ? 'Tes modifications sont gardées sur cet appareil. Elles partiront toutes seules dès que le réseau revient.' : 'Le cloud n\'a pas encore tout reçu. Un nouvel essai est fait toutes les 30 secondes.') + '</p>' +
+    '<ul>' + rows + '</ul>' + (keys.length > 8 ? '<p class="more">et ' + (keys.length - 8) + ' autre' + (keys.length - 8 > 1 ? 's' : '') + '</p>' : '') +
+    '<div class="ac"><button type="button" class="btn btn-ghost btn-sm" data-a="close">Fermer</button>' +
+    (off ? '' : '<button type="button" class="btn btn-primary btn-sm" data-a="retry">Envoyer maintenant</button>') + '</div>';
+}
+function v16OpenQueue() {
+  const el = document.getElementById('v9Save');
+  const pop = v16QueuePanel();
+  v16RenderQueue();
+  const r = el ? el.getBoundingClientRect() : { left: 12, bottom: 60, right: 300 };
+  pop.style.top = Math.round(r.bottom + 8) + 'px';
+  const w = Math.min(320, window.innerWidth - 24);
+  pop.style.left = Math.round(Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w))) + 'px';
+  pop.style.width = w + 'px';
+  pop.classList.add('on');
+  if (el) el.setAttribute('aria-expanded', 'true');
+}
+function v16CloseQueue() {
+  const pop = document.getElementById('v16Queue');
+  if (pop) pop.classList.remove('on');
+  const el = document.getElementById('v9Save');
+  if (el) el.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest && e.target.closest('#v9Save');
+  const pop = document.getElementById('v16Queue');
+  if (el) {
+    if (!v9QCount()) return;
+    e.stopImmediatePropagation();
+    if (pop && pop.classList.contains('on')) v16CloseQueue(); else v16OpenQueue();
+    return;
+  }
+  if (pop && pop.classList.contains('on') && !pop.contains(e.target)) v16CloseQueue();
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') v16CloseQueue(); });
+
+// 4. Bandeau « Hors ligne » et compteur sur la pastille (visible même quand elle est réduite à l'icône)
+function v16OffBar() {
+  let bar = document.getElementById('v16Off');
+  if (!bar) {
+    bar = document.createElement('button');
+    bar.type = 'button';
+    bar.id = 'v16Off';
+    bar.className = 'v16-off';
+    bar.setAttribute('aria-live', 'polite');
+    bar.addEventListener('click', () => { if (v9QCount()) v16OpenQueue(); });
+    document.body.appendChild(bar);
+  }
+  return bar;
+}
+const _v16SaveRender = v9SaveRender;
+v9SaveRender = function() {
+  const r = _v16SaveRender.apply(this, arguments);
+  try {
+    const q = v9QCount();
+    const el = document.getElementById('v9Save');
+    if (el) { if (q) el.dataset.n = q > 99 ? '99+' : q; else delete el.dataset.n; el.setAttribute('aria-haspopup', q ? 'dialog' : 'false'); }
+    const off = v9Cloud() && !navigator.onLine;
+    const bar = v16OffBar();
+    bar.classList.toggle('on', off);
+    bar.innerHTML = '<i></i><span>Hors ligne' + (q ? ' · ' + q + ' modif' + (q > 1 ? 's' : '') + ' en attente' : ' · tout est gardé sur cet appareil') + '</span>';
+    document.body.classList.toggle('v16-offline', off);
+    const pop = document.getElementById('v16Queue');
+    if (pop && pop.classList.contains('on')) { if (q) v16RenderQueue(); else v16CloseQueue(); }
+  } catch (e) {}
+  return r;
+};
+window.addEventListener('online', () => v9SaveRender());
+window.addEventListener('offline', () => { v9SaveRender(); if (v9Cloud()) showToast('Hors ligne : tu peux continuer, tout sera envoyé au retour du réseau', 'warning'); });
+setTimeout(v9SaveRender, 50);
+
+/* ---------- 170 · Plusieurs contacts par orga ---------- */
+const V16_ROLES = ['Fondateur', 'Manager', 'Coach', 'Recruteur', 'Community manager', 'Directeur sportif'];
+function v16Contacts(o) {
+  if (!o) return [];
+  if (Array.isArray(o.contacts)) return o.contacts;
+  if (o.contactName || o.contactInfo) return [{ id: 'c0', name: o.contactName || '', role: '', info: o.contactInfo || '', last: '', main: true }];
+  return [];
+}
+function v16Main(o) {
+  const cs = v16Contacts(o);
+  return cs.find(c => c.main) || cs[0] || null;
+}
+function v16OrgByName(name) {
+  const n = (name || '').trim().toLowerCase();
+  return n ? orgs.find(o => (o.name || '').trim().toLowerCase() === n) : null;
+}
+function v16Ini(s) { return ((s || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase(); }
+function v16DaysAgo(iso) {
+  if (!iso) return '';
+  const d = Math.round((Date.now() - new Date(iso + 'T12:00:00').getTime()) / 864e5);
+  if (isNaN(d)) return '';
+  if (d <= 0) return 'aujourd\'hui';
+  if (d === 1) return 'hier';
+  if (d < 30) return 'il y a ' + d + ' j';
+  if (d < 365) return 'il y a ' + Math.round(d / 30) + ' mois';
+  return 'il y a ' + Math.round(d / 365) + ' an' + (d >= 730 ? 's' : '');
+}
+const V16_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/></svg>';
+const V16_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+// Éditeur dans le formulaire d'orga
+function v16CtRow(c) {
+  const id = c.id || genId('c');
+  return '<div class="v16-ct-row' + (c.main ? ' main' : '') + '" data-id="' + escapeAttr(id) + '">' +
+    '<button type="button" class="star" aria-pressed="' + (!!c.main) + '" aria-label="Contact principal" title="Contact principal">' + V16_STAR + '</button>' +
+    '<input type="text" class="nm" placeholder="Nom ou pseudo" aria-label="Nom du contact" value="' + escapeAttr(c.name || '') + '" />' +
+    '<input type="text" class="rl" list="v16Roles" placeholder="Rôle" aria-label="Rôle" value="' + escapeAttr(c.role || '') + '" />' +
+    '<input type="text" class="in" placeholder="Discord ou email" aria-label="Discord ou email" value="' + escapeAttr(c.info || '') + '" />' +
+    '<label class="ls"><span>Dernier échange</span><input type="date" class="dt" value="' + escapeAttr(c.last || '') + '" /></label>' +
+    '<button type="button" class="rm" aria-label="Retirer ce contact" title="Retirer">' + V16_X + '</button>' +
+  '</div>';
+}
+function v16SetupOrgForm() {
+  const nameIn = document.getElementById('orgContactName');
+  if (!nameIn) return null;
+  let box = document.getElementById('v16Ct');
+  if (box) return box;
+  const row = nameIn.closest('.form-row');
+  if (row) row.classList.add('v16-legacy');
+  box = document.createElement('div');
+  box.id = 'v16Ct';
+  box.className = 'form-group v16-ct';
+  box.innerHTML = '<label>Contacts</label><div class="list"></div>' +
+    '<button type="button" class="btn btn-ghost btn-sm add">+ Ajouter un contact</button>' +
+    '<datalist id="v16Roles">' + V16_ROLES.map(r => '<option value="' + r + '">').join('') + '</datalist>';
+  (row || nameIn.closest('.form-group')).insertAdjacentElement('afterend', box);
+  const list = box.querySelector('.list');
+  box.querySelector('.add').addEventListener('click', () => {
+    const first = !list.querySelector('.v16-ct-row');
+    list.insertAdjacentHTML('beforeend', v16CtRow({ main: first }));
+    const rows = list.querySelectorAll('.v16-ct-row');
+    rows[rows.length - 1].querySelector('.nm').focus();
+  });
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const r = b.closest('.v16-ct-row');
+    if (b.classList.contains('star')) {
+      list.querySelectorAll('.v16-ct-row').forEach(x => { const on = x === r; x.classList.toggle('main', on); x.querySelector('.star').setAttribute('aria-pressed', on); });
+    } else if (b.classList.contains('rm')) {
+      const wasMain = r.classList.contains('main');
+      r.remove();
+      const f = list.querySelector('.v16-ct-row');
+      if (wasMain && f) { f.classList.add('main'); f.querySelector('.star').setAttribute('aria-pressed', 'true'); }
+    }
+  });
+  return box;
+}
+function v16FillOrgForm(o) {
+  const box = v16SetupOrgForm();
+  if (!box) return;
+  const cs = o ? v16Contacts(o) : [];
+  box.querySelector('.list').innerHTML = (cs.length ? cs : [{ main: true }]).map(v16CtRow).join('');
+}
+function v16ReadOrgForm() {
+  const box = document.getElementById('v16Ct');
+  if (!box) return null;
+  const out = [];
+  box.querySelectorAll('.v16-ct-row').forEach(r => {
+    const c = { id: r.dataset.id, name: r.querySelector('.nm').value.trim(), role: r.querySelector('.rl').value.trim(),
+      info: r.querySelector('.in').value.trim(), last: r.querySelector('.dt').value, main: r.classList.contains('main') };
+    if (c.name || c.info) out.push(c);
+  });
+  if (out.length && !out.some(c => c.main)) out[0].main = true;
+  let seen = false;
+  out.forEach(c => { if (c.main) { if (seen) c.main = false; seen = true; } });
+  return out;
+}
+
+const _v16OpenOrgForm = openOrgFormModal;
+openOrgFormModal = function(id) {
+  const r = _v16OpenOrgForm.apply(this, arguments);
+  try { v16FillOrgForm(id ? orgs.find(x => x.id === id) : null); } catch (e) { console.error(e); }
+  return r;
+};
+const _v16SaveOrg = saveOrg;
+saveOrg = async function(e) {
+  const contacts = v16ReadOrgForm();
+  const editing = editingOrgId;
+  const known = new Set(orgs.map(o => o.id));
+  if (contacts) {
+    const m = contacts.find(c => c.main);
+    const n = document.getElementById('orgContactName'), i = document.getElementById('orgContactInfo');
+    if (n) n.value = m ? m.name : '';
+    if (i) i.value = m ? m.info : '';
+  }
+  const r = await _v16SaveOrg.apply(this, arguments);
+  if (contacts) {
+    const org = editing ? orgs.find(o => o.id === editing) : orgs.find(o => !known.has(o.id));
+    if (org) {
+      org.contacts = contacts;
+      try { await saveOrgKey(org); } catch (err) { console.error(err); }
+      renderOrgsList();
+    }
+  }
+  return r;
+};
+
+// Carte d'orga : contact principal, son rôle, et le nombre d'autres contacts
+const _v16RenderOrgs = renderOrgsList;
+renderOrgsList = function() {
+  const r = _v16RenderOrgs.apply(this, arguments);
+  try {
+    document.querySelectorAll('#orgsList .org-list-item').forEach(item => {
+      const m = (item.getAttribute('onclick') || '').match(/openOrgInteractionsModal\('([^']+)'\)/);
+      const o = m && orgs.find(x => x.id === m[1]);
+      const desc = item.querySelector('.desc');
+      if (!o || !desc) return;
+      const cs = v16Contacts(o), main = v16Main(o);
+      if (!cs.length) return;
+      const site = desc.querySelector('a');
+      desc.innerHTML = '<span class="v16-main">' + V16_STAR + '<b>' + escapeHtml(main.name || main.info) + '</b>' + (main.role ? '<em>' + escapeHtml(main.role) + '</em>' : '') + '</span>' +
+        (main.name && main.info ? '<span class="v16-dot">·</span>' + escapeHtml(main.info) : '') +
+        (cs.length > 1 ? '<span class="v16-more">+' + (cs.length - 1) + ' contact' + (cs.length > 2 ? 's' : '') + '</span>' : '');
+      if (site) { desc.insertAdjacentHTML('beforeend', '<span class="v16-dot">·</span>'); desc.appendChild(site); }
+    });
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+// Fiche de l'orga : la liste des contacts
+async function v16SetMain(orgId, cid) {
+  const o = orgs.find(x => x.id === orgId);
+  if (!o) return;
+  const cs = v16Contacts(o).map(c => Object.assign({}, c, { main: c.id === cid }));
+  o.contacts = cs;
+  const m = cs.find(c => c.main);
+  o.contactName = m ? m.name : ''; o.contactInfo = m ? m.info : '';
+  try { await saveOrgKey(o); } catch (e) { showToast(e.message || 'Erreur', 'error'); }
+  renderOrgInteractionsModal(); renderOrgsList();
+}
+async function v16Touch(orgId, cid) {
+  const o = orgs.find(x => x.id === orgId);
+  if (!o) return;
+  o.contacts = v16Contacts(o).map(c => c.id === cid ? Object.assign({}, c, { last: todayISO() }) : c);
+  try { await saveOrgKey(o); } catch (e) { showToast(e.message || 'Erreur', 'error'); return; }
+  renderOrgInteractionsModal();
+  showToast('Échange noté pour aujourd\'hui', 'success');
+}
+function v16Copy(text, btn) {
+  const done = () => { if (btn) { btn.classList.add('ok'); setTimeout(() => btn.classList.remove('ok'), 1200); } showToast('Copié : ' + text, 'success'); };
+  try {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, done); return; }
+  } catch (e) {}
+  const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done();
+}
+const _v16RenderOrgInter = renderOrgInteractionsModal;
+renderOrgInteractionsModal = function() {
+  const r = _v16RenderOrgInter.apply(this, arguments);
+  try {
+    const o = orgs.find(x => x.id === viewingOrgId);
+    const host = document.getElementById('orgInteractionsContent');
+    const head = host && host.querySelector('.detail-header');
+    if (!o || !head) return r;
+    const cs = v16Contacts(o).slice().sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0));
+    const sec = document.createElement('div');
+    sec.className = 'detail-section v16-cts';
+    sec.innerHTML = '<h4><span>Contacts</span><button type="button" class="v16-edit" data-a="edit">' + (cs.length ? 'Modifier' : '+ Ajouter') + '</button></h4>' +
+      (cs.length ? '<ul>' + cs.map(c =>
+        '<li class="' + (c.main ? 'main' : '') + '" data-id="' + escapeAttr(c.id) + '">' +
+          '<i>' + escapeHtml(v16Ini(c.name || c.info)) + '</i>' +
+          '<span class="tx"><b>' + escapeHtml(c.name || c.info) + (c.role ? '<em>' + escapeHtml(c.role) + '</em>' : '') + '</b>' +
+            '<small>' + [c.name && c.info ? escapeHtml(c.info) : '', c.last ? 'Dernier échange ' + v16DaysAgo(c.last) : 'Pas encore d\'échange noté'].filter(Boolean).join(' · ') + '</small></span>' +
+          (c.info ? '<button type="button" class="ic" data-a="copy" aria-label="Copier ' + escapeAttr(c.info) + '" title="Copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>' : '') +
+          '<button type="button" class="ic" data-a="touch" aria-label="Noter un échange aujourd\'hui avec ' + escapeAttr(c.name || c.info) + '" title="Échange aujourd\'hui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5A8.4 8.4 0 1 1 21 11.5z"/></svg></button>' +
+          '<button type="button" class="ic star" data-a="main" aria-pressed="' + (!!c.main) + '" aria-label="Contact principal" title="' + (c.main ? 'Contact principal' : 'En faire le contact principal') + '">' + V16_STAR + '</button>' +
+        '</li>').join('') + '</ul>'
+      : '<p class="none">Aucun contact. Ajoute le fondateur, le manager ou le coach pour savoir à qui écrire.</p>');
+    head.insertAdjacentElement('afterend', sec);
+    sec.addEventListener('click', e => {
+      const b = e.target.closest('button[data-a]');
+      if (!b) return;
+      const li = b.closest('li'), cid = li && li.dataset.id;
+      if (b.dataset.a === 'edit') { const id = o.id; closeOrgInteractionsModal(); openOrgFormModal(id); }
+      else if (b.dataset.a === 'main') v16SetMain(o.id, cid);
+      else if (b.dataset.a === 'touch') v16Touch(o.id, cid);
+      else if (b.dataset.a === 'copy') { const c = v16Contacts(o).find(x => x.id === cid); if (c) v16Copy(c.info, b); }
+    });
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+/* ---------- 179 · Une offre, plusieurs orgas (+ contact proposé selon l'orga) ---------- */
+let v16Extra = new Set();
+const V16_CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function v16SetupMulti() {
+  const orgIn = document.getElementById('negOrgName');
+  if (!orgIn) return null;
+  let box = document.getElementById('v16Multi');
+  if (box) return box;
+  box = document.createElement('div');
+  box.id = 'v16Multi';
+  box.className = 'form-group v16-multi';
+  box.innerHTML = '<label id="v16MultiL">Proposer aussi à</label>' +
+    '<div class="chips" role="group" aria-labelledby="v16MultiL"></div>' +
+    '<div class="add"><input type="text" id="v16MultiIn" list="orgsList-datalist" placeholder="Autre orga, puis Entrée" aria-label="Ajouter une autre orga" /><button type="button" class="btn btn-ghost btn-sm">Ajouter</button></div>' +
+    '<p class="hint" id="v16MultiH"></p>';
+  orgIn.closest('.form-row').insertAdjacentElement('afterend', box);
+  const chips = box.querySelector('.chips'), input = box.querySelector('#v16MultiIn');
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const n = b.dataset.org;
+    if (v16Extra.has(n)) v16Extra.delete(n); else v16Extra.add(n);
+    v16RenderMulti();
+  });
+  const add = () => {
+    const v = input.value.trim();
+    if (!v) return;
+    const main = (document.getElementById('negOrgName').value || '').trim().toLowerCase();
+    if (v.toLowerCase() !== main) { const o = v16OrgByName(v); v16Extra.add(o ? o.name : v); }
+    input.value = '';
+    v16RenderMulti();
+  };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  box.querySelector('.add button').addEventListener('click', add);
+  orgIn.addEventListener('input', () => { v16RenderMulti(); v16SuggestContact(); });
+  orgIn.addEventListener('change', () => { v16RenderMulti(); v16SuggestContact(); });
+  return box;
+}
+function v16RenderMulti() {
+  const box = document.getElementById('v16Multi');
+  if (!box || box.hidden) return;
+  const main = (document.getElementById('negOrgName').value || '').trim().toLowerCase();
+  v16Extra.forEach(n => { if (n.toLowerCase() === main) v16Extra.delete(n); });
+  const names = orgs.map(o => o.name).filter(Boolean);
+  v16Extra.forEach(n => { if (!names.some(x => x.toLowerCase() === n.toLowerCase())) names.push(n); });
+  const list = names.filter(n => n.trim().toLowerCase() !== main).sort((a, b) => a.localeCompare(b, 'fr'));
+  const chips = box.querySelector('.chips');
+  // Même liste : on met juste à jour l'état (reconstruire au moment du clic ferait perdre le clic)
+  if (chips.dataset.sig === list.join('|') && list.length) {
+    chips.querySelectorAll('.v16-chip').forEach(c => {
+      const on = v16Extra.has(c.dataset.org);
+      if (c.classList.contains('on') !== on) {
+        c.classList.toggle('on', on); c.setAttribute('aria-pressed', on);
+        const ic = c.querySelector('svg');
+        if (on && !ic) c.insertAdjacentHTML('afterbegin', V16_CK); else if (!on && ic) ic.remove();
+      }
+    });
+  } else {
+    chips.dataset.sig = list.join('|');
+    chips.innerHTML = list.map(n => {
+    const on = v16Extra.has(n);
+      return '<button type="button" class="v16-chip' + (on ? ' on' : '') + '" data-org="' + escapeAttr(n) + '" aria-pressed="' + on + '">' + (on ? V16_CK : '') + escapeHtml(n) + '</button>';
+    }).join('') || '<span class="none">Ajoute d\'autres orgas dans l\'onglet Orgas, ou tape un nom ci-dessous.</span>';
+  }
+  const k = v16Extra.size;
+  box.querySelector('.hint').textContent = k
+    ? (k + 1) + ' négos seront créées, une par orga, avec le même joueur et les mêmes conditions.'
+    : 'Coche d\'autres orgas pour leur envoyer la même offre d\'un coup.';
+  box.classList.toggle('has', k > 0);
+}
+function v16SuggestContact(fill) {
+  const o = v16OrgByName(document.getElementById('negOrgName').value);
+  const cs = v16Contacts(o);
+  let dl = document.getElementById('v16CtList');
+  if (!dl) { dl = document.createElement('datalist'); dl.id = 'v16CtList'; document.body.appendChild(dl); }
+  dl.innerHTML = cs.filter(c => c.name).map(c => '<option value="' + escapeAttr(c.name) + '">' + escapeHtml(c.role || '') + '</option>').join('');
+  const inp = document.getElementById('negContactPerson');
+  if (!inp) return;
+  inp.setAttribute('list', 'v16CtList');
+  if (fill === false) return;
+  const m = v16Main(o);
+  if (m && m.name && (!inp.value || inp.dataset.v16auto === inp.value)) { inp.value = m.name; inp.dataset.v16auto = m.name; }
+  else if (!m && inp.dataset.v16auto && inp.value === inp.dataset.v16auto) { inp.value = ''; delete inp.dataset.v16auto; }
+}
+const _v16OpenNeg = openNegFormModal;
+openNegFormModal = function(id) {
+  const r = _v16OpenNeg.apply(this, arguments);
+  try {
+    v16Extra = new Set();
+    const box = v16SetupMulti();
+    if (box) { box.hidden = !!id; v16RenderMulti(); }
+    const inp = document.getElementById('negContactPerson');
+    if (inp) delete inp.dataset.v16auto;
+    v16SuggestContact(!id);
+  } catch (e) { console.error(e); }
+  return r;
+};
+function v16Val(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+const _v16SaveNeg = saveNegotiation;
+saveNegotiation = function(e) {
+  const box = document.getElementById('v16Multi');
+  const extra = !editingNegId && box && !box.hidden ? [...v16Extra] : [];
+  if (!extra.length) return _v16SaveNeg.apply(this, arguments);
+  const snap = {
+    orgName: v16Val('negOrgName').trim(), playerId: v16Val('negPlayerId'), date: v16Val('negDate'), status: v16Val('negStatus') || 'pending',
+    offer: v16Val('negOffer').trim(), notes: v16Val('negNotes').trim(), stage: v16Val('negStage') || 'contact', followUp: v16Val('negFollowUp'),
+    amount: v16Val('negAmount'), probability: v16Val('negProbability'),
+  };
+  const known = new Set(negotiations.map(n => n.id));
+  const r = _v16SaveNeg.apply(this, arguments);
+  if (snap.orgName && snap.playerId) {
+    const t0 = Date.now();
+    const wait = () => {
+      const main = negotiations.find(n => !known.has(n.id) && (n.orgName || '').toLowerCase() === snap.orgName.toLowerCase());
+      if (main) { v16CreateCopies(snap, extra, known); return; }
+      if (Date.now() - t0 < 6000) setTimeout(wait, 120);
+    };
+    setTimeout(wait, 120);
+  }
+  return r;
+};
+async function v16CreateCopies(snap, extra, known) {
+  const made = [];
+  for (const name of extra) {
+    if (name.toLowerCase() === snap.orgName.toLowerCase()) continue;
+    if (negotiations.some(n => !known.has(n.id) && n.v16Group === snap.orgName && n.orgName === name)) continue;
+    const o = v16OrgByName(name), m = v16Main(o);
+    const neg = Object.assign({ id: genId('neg'), createdAt: Date.now() }, snap, { orgName: o ? o.name : name, contactPerson: m ? m.name : '', v16Group: snap.orgName });
+    negotiations.unshift(neg);
+    try { await saveNegKey(neg); made.push(neg.orgName); }
+    catch (err) { negotiations = negotiations.filter(n => n.id !== neg.id); showToast(err.message || 'Erreur', 'error'); }
+  }
+  if (!made.length) return;
+  try { await saveNegIndex(); } catch (err) { console.error(err); }
+  for (const n of made) { try { await logActivity('add', 'negotiation', { name: n }); } catch (err) {} }
+  try { renderNegList(); renderDashboard(); updateNotifications(); } catch (err) { console.error(err); }
+  showToast('Même offre envoyée aussi à ' + made.join(', '), 'success');
+}
+
+/* ---------- 190 · Onde néon au toucher ---------- */
+const V16_RIPPLE = '.btn, .tab, .btn-compare, .icon-btn, .v2-race-play, .v2-bn, .v2-fab, .v2-qa button, .v2-seg button, .card, .org-list-item, .neg-list-item, .v2-deal, .player-mini, .dash-stat, .v16-chip, .v15-r button, .v2-swipe-tray button, .notif-btn, .v9-save, .v16-cts .ic';
+const V16_TAB_C = { dashboard: '--neon-purple', players: '--neon-pink', data: '--neon-cyan', notes: '--neon-green', orgs: '--neon-yellow', calendar: '--neon-pink' };
+let v16Rip = null, v16RipLast = null;
+// Si l'élément touché bouge ou disparaît (liste qui se redessine), l'onde s'efface au lieu de rester à l'ancienne place
+document.addEventListener('click', () => {
+  const L = v16RipLast; v16RipLast = null;
+  if (!L) return;
+  requestAnimationFrame(() => {
+    const r = L.el.isConnected ? L.el.getBoundingClientRect() : null;
+    if (!r || Math.abs(r.left - L.l) > 3 || Math.abs(r.top - L.t) > 3) L.box.classList.add('gone');
+  });
+});
+function v16RipColor(el) {
+  const cs = getComputedStyle(el);
+  const acc = cs.getPropertyValue('--accent').trim();
+  if (acc && el.matches('.card, .player-mini, .v2-deal')) return acc;
+  const v = V16_TAB_C[typeof currentTab === 'string' ? currentTab : ''] || '--neon-purple';
+  return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#a259ff';
+}
+document.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || V2_REDUCED) return;
+  const el = e.target instanceof Element && e.target.closest(V16_RIPPLE);
+  if (!el || el.disabled || el.closest('.v4-slide, [data-no-ripple]')) return;
+  const r = el.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const cs = getComputedStyle(el);
+  const box = document.createElement('span');
+  box.className = 'v16-rip';
+  box.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + cs.borderRadius + ';--c:' + v16RipColor(el) + ';';
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+  const wave = document.createElement('i');
+  wave.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + (far * 2) + 'px;height:' + (far * 2) + 'px;';
+  const ring = document.createElement('b');
+  ring.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + (far * 2) + 'px;height:' + (far * 2) + 'px;';
+  box.appendChild(wave); box.appendChild(ring);
+  document.body.appendChild(box);
+  v16Rip = { box, x: e.clientX, y: e.clientY, id: e.pointerId };
+  v16RipLast = { box, el, l: r.left, t: r.top };
+  setTimeout(() => box.remove(), 800);
+}, { passive: true, capture: true });
+document.addEventListener('pointermove', e => {
+  if (!v16Rip || e.pointerId !== v16Rip.id) return;
+  if (Math.hypot(e.clientX - v16Rip.x, e.clientY - v16Rip.y) > 12) { v16Rip.box.classList.add('gone'); v16Rip = null; }
+}, { passive: true });
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { v16Rip = null; }, { passive: true }));
+
+/* ---------- 191 · Tirer vers le bas pour fermer : retour au seuil, et le panneau d'actions ---------- */
+// Fenêtres : la poignée s'allonge et s'allume quand le geste fermera la fenêtre
+let v16Armed = null;
+document.addEventListener('touchmove', () => {
+  const d = typeof v10Drag !== 'undefined' ? v10Drag : null;
+  if (!d || !d.on) return;
+  const arm = d.dy > 130;
+  if (arm !== d.modal.classList.contains('v16-arm')) {
+    d.modal.classList.toggle('v16-arm', arm);
+    if (arm) { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} }
+  }
+  v16Armed = d.modal;
+}, { passive: true });
+['touchend', 'touchcancel'].forEach(t => document.addEventListener(t, () => {
+  if (v16Armed) { const m = v16Armed; v16Armed = null; setTimeout(() => m.classList.remove('v16-arm'), 30); }
+}, { passive: true }));
+
+// Panneau « Action rapide » / « Plus » du téléphone
+let v16Sh = null, v16ShBlock = 0;
+document.addEventListener('touchstart', e => {
+  v16Sh = null;
+  if (!V10_MQ.matches || e.touches.length !== 1) return;
+  const sheet = e.target.closest && e.target.closest('#v2Sheet.open .v2-sheet');
+  if (!sheet) return;
+  const t = e.touches[0];
+  v16Sh = { sheet, y0: t.clientY, x0: t.clientX, t0: Date.now(), dy: 0, on: false };
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  const d = v16Sh;
+  if (!d) return;
+  const t = e.touches[0], dy = t.clientY - d.y0, dx = t.clientX - d.x0;
+  if (!d.on) {
+    if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
+    if (dy <= 0 || Math.abs(dx) > Math.abs(dy)) { v16Sh = null; return; }
+    d.on = true; d.sheet.classList.add('v16-drag');
+    if (v16Rip) { v16Rip.box.classList.add('gone'); v16Rip = null; }
+  }
+  e.preventDefault();
+  d.dy = Math.max(0, dy);
+  d.sheet.style.transform = 'translateY(' + d.dy + 'px)';
+  const dim = d.sheet.parentNode.querySelector('.v2-sheet-dim');
+  if (dim) dim.style.opacity = String(Math.max(0.15, 1 - d.dy / 400));
+  const arm = d.dy > 90;
+  if (arm !== d.sheet.classList.contains('v16-arm')) { d.sheet.classList.toggle('v16-arm', arm); if (arm) { try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} } }
+}, { passive: false });
+function v16ShEnd() {
+  const d = v16Sh; v16Sh = null;
+  if (!d || !d.on) return;
+  v16ShBlock = Date.now();
+  const s = d.sheet, dim = s.parentNode.querySelector('.v2-sheet-dim');
+  const v = d.dy / Math.max(1, Date.now() - d.t0);
+  s.classList.remove('v16-drag', 'v16-arm');
+  s.style.transform = '';
+  if (dim) dim.style.opacity = '';
+  if (d.dy > 90 || (d.dy > 30 && v > 0.6)) v2CloseSheet();
+}
+document.addEventListener('touchend', v16ShEnd, { passive: true });
+document.addEventListener('touchcancel', v16ShEnd, { passive: true });
+// Pas de clic sur un bouton du panneau à la fin d'un glisser
+document.addEventListener('click', e => {
+  if (Date.now() - v16ShBlock < 400 && e.target.closest && e.target.closest('#v2Sheet')) { e.stopPropagation(); e.preventDefault(); }
+}, true);
 
 /* ============================================================
    INIT
