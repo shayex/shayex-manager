@@ -5486,6 +5486,135 @@
     .v2-sheet .grab { transition: width .2s cubic-bezier(.2,1.4,.4,1), background .2s, box-shadow .2s; }
     .v2-sheet.v16-arm .grab { width: 64px; background: var(--neon-pink); box-shadow: 0 0 12px var(--neon-pink); }
   }
+  /* ===================== V17 ===================== */
+  /* 195 · raisons des négos perdues */
+  .v17-why-field[hidden] { display: none; }
+  .v17-why-field.v17-in { animation: v17In .3s cubic-bezier(.2,.9,.3,1); }
+  .v17-why-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v17-why-chips button, .v17-ask .g button {
+    font: inherit; font-size: 12.5px; font-weight: 500; padding: 7px 12px; min-height: 36px; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--border-strong); background: var(--bg-2); color: var(--text-dim); transition: background .2s, color .2s, border-color .2s, transform .15s;
+  }
+  .v17-why-chips button:hover, .v17-ask .g button:hover { color: var(--text); border-color: color-mix(in srgb, var(--neon-red) 45%, var(--border-strong)); }
+  .v17-why-chips button:active, .v17-ask .g button:active { transform: scale(.96); }
+  .v17-why-chips button[aria-checked="true"], .v17-ask .g button.on {
+    color: #fff; border-color: transparent; background: linear-gradient(135deg, #ff5252, var(--neon-pink)); box-shadow: 0 0 14px rgba(255,82,82,.3);
+  }
+  .v17-why {
+    font: inherit; font-size: 10.5px; font-weight: 600; padding: 2px 8px; min-height: 22px; border-radius: 99px; cursor: pointer; max-width: 100%;
+    border: 1px solid color-mix(in srgb, var(--neon-red) 45%, transparent); background: color-mix(in srgb, var(--neon-red) 12%, transparent); color: var(--neon-red);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative;
+  }
+  .v17-why.none { border-style: dashed; background: none; color: var(--text-dim); }
+  .v17-why:hover { filter: brightness(1.15); }
+  .v17-why.pop { animation: v17Pop .45s cubic-bezier(.2,1.4,.4,1); }
+  .v2-deal.lost:hover, .v2-deal.lost:focus-within { opacity: .9; }
+  .v2-deal .meta > span:first-child { min-width: 0; }
+  .v17-ask {
+    position: fixed; z-index: 1300; padding: 14px; border-radius: 16px; border: 1px solid var(--border-strong);
+    background: var(--bg-1); box-shadow: 0 0 0 1px rgba(255,82,82,.15), 0 18px 50px rgba(0,0,0,.5), 0 0 40px rgba(255,82,82,.08);
+    opacity: 0; transform: translateY(8px) scale(.97); transition: opacity .2s, transform .25s cubic-bezier(.2,1,.3,1);
+  }
+  .v17-ask.up { transform: translateY(-8px) scale(.97); }
+  .v17-ask.on { opacity: 1; transform: none; }
+  .v17-ask[hidden] { display: none; }
+  .v17-ask .t { font-weight: 600; font-size: 14px; margin: 0; }
+  .v17-ask .s { font-size: 12px; color: var(--text-mute); margin: 2px 0 10px; }
+  .v17-ask .g { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .v17-ask .g button { font-size: 12px; padding: 6px 8px; border-radius: 10px; text-align: left; line-height: 1.25; }
+  .v17-ask .later { font: inherit; font-size: 12px; margin-top: 8px; padding: 6px 4px; min-height: 32px; border: 0; background: none; color: var(--text-mute); cursor: pointer; }
+  .v17-ask .later:hover { color: var(--text); }
+  .v17-lost { margin: -6px 0 18px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--border); background: linear-gradient(180deg, var(--bg-2), var(--bg-1)); }
+  .v17-lost[hidden] { display: none; }
+  .v17-lost .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; font-weight: 600; margin-bottom: 12px; flex-wrap: wrap; }
+  .v17-lost .hd > span { font-weight: 400; color: var(--text-mute); font-size: 13px; }
+  .v17-lost-more { font: inherit; padding: 0; border: 0; background: none; color: var(--neon-pink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .v17-lost .rows { display: grid; gap: 7px; }
+  .v17-lost .r { display: grid; grid-template-columns: minmax(120px, 170px) 1fr 24px 40px; gap: 10px; align-items: center; font-size: 12.5px; color: var(--text-dim); }
+  .v17-lost .r i { height: 8px; border-radius: 9px; background: var(--bg-3); overflow: hidden; }
+  .v17-lost .r s { display: block; height: 100%; width: var(--w); border-radius: 9px; background: color-mix(in srgb, var(--neon-purple) 70%, transparent); animation: v17Grow .7s cubic-bezier(.2,.8,.2,1); }
+  .v17-lost .r.top { color: var(--text); }
+  .v17-lost .r.top s { background: linear-gradient(90deg, #ff5252, var(--neon-pink)); box-shadow: 0 0 10px rgba(255,62,165,.45); }
+  .v17-lost .r b { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  .v17-lost .r em { white-space: nowrap; font-style: normal; font-size: 11.5px; color: var(--text-mute); text-align: right; font-variant-numeric: tabular-nums; }
+  .v17-lost .v17-empty { font-size: 13px; color: var(--text-mute); margin: 0; }
+  @keyframes v17Grow { from { width: 0; } }
+  @keyframes v17Pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: none; } }
+  @keyframes v17In { from { opacity: 0; transform: translateY(-6px); } }
+  @media (max-width: 700px) {
+    .v17-lost .r { grid-template-columns: 104px 1fr 18px 42px; gap: 8px; font-size: 12px; }
+  }
+
+  /* 212 · saisie qui se souvient */
+  .v17-ac {
+    position: fixed; z-index: 1400; margin: 0; padding: 5px; list-style: none; border-radius: 12px; max-height: 260px; overflow-y: auto;
+    border: 1px solid var(--border-strong); background: var(--bg-1);
+    box-shadow: 0 0 0 1px rgba(162,89,255,.15), 0 16px 40px rgba(0,0,0,.45); animation: v17In .16s ease-out;
+  }
+  .v17-ac.up { animation-name: v17InUp; }
+  @keyframes v17InUp { from { opacity: 0; transform: translateY(6px); } }
+  .v17-ac[hidden] { display: none; }
+  .v17-ac li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; min-height: 38px; border-radius: 8px; cursor: pointer; font-size: 13.5px; color: var(--text-dim); }
+  .v17-ac li .tx { min-width: 0; display: grid; }
+  .v17-ac li .v, .v17-ac li small { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .v17-ac li b { color: var(--text); font-weight: 700; }
+  .v17-ac li small { font-size: 11px; color: var(--text-mute); }
+  .v17-ac li em { font-style: normal; font-size: 11px; color: var(--text-mute); flex: none; font-variant-numeric: tabular-nums; }
+  .v17-ac li:hover { background: var(--bg-2); color: var(--text); }
+  .v17-ac li[aria-selected="true"] { background: color-mix(in srgb, var(--neon-purple) 18%, transparent); color: var(--text); box-shadow: inset 2px 0 0 var(--neon-purple); }
+  .v17-ac li.hd { min-height: 0; padding: 4px 10px 3px; cursor: default; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mute); background: none; }
+  input.v17-filled { animation: v17Fill .7s ease-out; }
+  @keyframes v17Fill { from { box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon-purple) 45%, transparent); } }
+
+  /* 218 · logo de l'orga en filigrane */
+  #detailModal .modal { isolation: isolate; }
+  .v17-wm {
+    position: absolute; z-index: -1; top: 150px; right: -26px; pointer-events: none; user-select: none;
+    font-size: 92px; font-weight: 900; letter-spacing: -.04em; line-height: .9; text-transform: uppercase; white-space: nowrap;
+    max-width: 92%; overflow: hidden; text-align: right;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); -webkit-background-clip: text; background-clip: text; color: transparent;
+    opacity: .11; transform: rotate(-9deg); transform-origin: 100% 50%;
+    animation: v17Wm .8s cubic-bezier(.2,.8,.2,1) .15s backwards;
+  }
+  .v17-wm.long { font-size: 64px; }
+  .v17-wm.img { top: 96px; right: 6px; width: 230px; height: 230px; max-width: none; background: none; opacity: .1; }
+  .v17-wm.img img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(.25) blur(.3px); }
+  :root[data-theme="light"] .v17-wm { opacity: .13; }
+  :root[data-theme="light"] .v17-wm.img { opacity: .09; }
+  @keyframes v17Wm { from { opacity: 0; transform: rotate(-9deg) translateX(30px) scale(1.06); } }
+  @media (max-width: 700px) {
+    .v17-wm { font-size: 64px; top: 136px; right: -16px; }
+    .v17-wm.long { font-size: 46px; }
+    .v17-wm.img { width: 170px; height: 170px; top: 90px; }
+  }
+
+  /* 219 · fenêtres empilées */
+  .modal-overlay.v17-anim > .modal { transition: transform .42s cubic-bezier(.2,.9,.3,1), filter .42s, opacity .42s; }
+  .modal-overlay.v17-under > .modal {
+    transform-origin: 50% 0;
+    transform: translateY(calc(var(--v17d, 1) * -22px)) scale(calc(1 - var(--v17d, 1) * .06)) !important;
+    filter: brightness(.7) saturate(.8);
+  }
+  .modal-overlay.v17-under { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .modal-overlay.v17-over { padding-top: 44px; background: rgba(7,7,11,.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  :root[data-theme="light"] .modal-overlay.v17-under > .modal { filter: brightness(.82) saturate(.85); }
+  :root[data-theme="light"] .modal-overlay.v17-over { background: rgba(20,20,40,.18); }
+  @media (max-width: 700px) {
+    .modal-overlay.v17-under > .modal { transform: translateY(calc(var(--v17d, 1) * -12px)) scale(calc(1 - var(--v17d, 1) * .06)) !important; }
+  }
+
+  /* 220 · la négo file vers sa nouvelle étape */
+  .v2-deal.v17-fly { position: relative; z-index: 5; box-shadow: 0 16px 36px rgba(0,0,0,.45), 0 0 22px color-mix(in srgb, var(--neon-pink) 35%, transparent); }
+  .v2-deal.v17-land { animation: v17Land .7s ease-out; }
+  @keyframes v17Land {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--neon-pink) 60%, transparent), 0 0 18px color-mix(in srgb, var(--neon-pink) 40%, transparent); }
+    100% { box-shadow: 0 0 0 12px transparent, 0 0 0 transparent; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v17-why-field.v17-in, .v17-why.pop, .v17-lost .r s, .v17-ac, .v17-wm, input.v17-filled, .v2-deal.v17-land { animation: none !important; }
+    .modal-overlay.v17-anim > .modal, .v17-ask { transition: none; }
+  }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -21436,6 +21565,558 @@ document.addEventListener('touchcancel', v16ShEnd, { passive: true });
 document.addEventListener('click', e => {
   if (Date.now() - v16ShBlock < 400 && e.target.closest && e.target.closest('#v2Sheet')) { e.stopPropagation(); e.preventDefault(); }
 }, true);
+
+/* ===================== V17 : raisons des négos perdues, saisie qui se souvient, filigrane d'orga, fenêtres empilées, négo qui file ===================== */
+
+/* ---------- 195 · Raisons des négos perdues ---------- */
+const V17_WHY = [
+  ['salary', 'Salaire trop bas'],
+  ['other', 'Autre joueur choisi'],
+  ['budget', 'Orga sans budget'],
+  ['player', 'Joueur pas intéressé'],
+  ['ghost', 'Plus de nouvelles'],
+  ['misc', 'Autre raison'],
+];
+const v17WhyLabel = k => { const w = V17_WHY.find(x => x[0] === k); return w ? w[1] : ''; };
+const v17Seen = new Map();   // id → dernier statut connu
+let v17Form = null;          // négo en cours d'enregistrement depuis le formulaire
+
+function v17RememberStatuses() { negotiations.forEach(n => v17Seen.set(n.id, n.status)); }
+
+// Choix de la raison dans le formulaire
+function v17SetupWhyField() {
+  const status = document.getElementById('negStatus');
+  if (!status || document.getElementById('v17Why')) return;
+  const box = document.createElement('div');
+  box.id = 'v17Why';
+  box.className = 'form-group v17-why-field';
+  box.hidden = true;
+  box.innerHTML = '<label>Pourquoi ça n\'a pas marché ?</label><div class="v17-why-chips" role="radiogroup" aria-label="Raison de l\'échec">' +
+    V17_WHY.map(w => '<button type="button" role="radio" aria-checked="false" data-k="' + w[0] + '">' + v2Esc(w[1]) + '</button>').join('') + '</div>';
+  status.closest('.form-group').after(box);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    const on = b.getAttribute('aria-checked') !== 'true';
+    box.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(on && x === b)));
+  });
+  status.addEventListener('change', v17SyncWhyField);
+}
+function v17SyncWhyField() {
+  const box = document.getElementById('v17Why'), st = document.getElementById('negStatus');
+  if (!box || !st) return;
+  const show = st.value === 'refused';
+  if (show && box.hidden) { box.classList.remove('v17-in'); void box.offsetWidth; box.classList.add('v17-in'); }
+  box.hidden = !show;
+}
+function v17FormReason() {
+  const b = document.querySelector('#v17Why button[aria-checked="true"]');
+  return b ? b.dataset.k : '';
+}
+
+const _v17OpenNegForm = openNegFormModal;
+openNegFormModal = function(id) {
+  const r = _v17OpenNegForm.apply(this, arguments);
+  try {
+    v17SetupWhyField();
+    const n = id ? negotiations.find(x => x.id === id) : null;
+    const k = n && n.lostReason || '';
+    document.querySelectorAll('#v17Why button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === k)));
+    v17SyncWhyField();
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+const _v17SaveNeg = saveNegotiation;
+saveNegotiation = function(e) {
+  try {
+    v17Form = {
+      editId: editingNegId || null,
+      org: ((document.getElementById('negOrgName') || {}).value || '').trim().toLowerCase(),
+      pid: (document.getElementById('negPlayerId') || {}).value || '',
+      reason: v17FormReason(),
+      t: Date.now(),
+    };
+  } catch (err) { v17Form = null; }
+  return _v17SaveNeg.apply(this, arguments);
+};
+function v17FromForm(n) {
+  const f = v17Form;
+  if (!f || Date.now() - f.t > 7000) return false;
+  if (f.editId) return n.id === f.editId;
+  return !v17Seen.has(n.id) && (n.orgName || '').trim().toLowerCase() === f.org && n.playerId === f.pid;
+}
+
+// Chaque enregistrement passe par ici : on y range la raison, et on la demande
+// quand une négo vient de passer en « Refusé » ailleurs que dans le formulaire.
+const _v17SaveNegKey = saveNegKey;
+saveNegKey = function(n) {
+  let ask = false;
+  try {
+    if (n && n.id) {
+      const prev = v17Seen.get(n.id);
+      if (n.status !== 'refused') { if (n.lostReason) delete n.lostReason; }
+      else if (v17FromForm(n)) { if (v17Form.reason) n.lostReason = v17Form.reason; else delete n.lostReason; }
+      else if (prev && prev !== 'refused' && !n.lostReason) ask = true;
+      v17Seen.set(n.id, n.status);
+    }
+  } catch (e) { console.error(e); }
+  const r = _v17SaveNegKey.apply(this, arguments);
+  if (ask) Promise.resolve(r).then(() => setTimeout(() => {
+    const cur = negotiations.find(x => x.id === n.id);
+    if (cur && cur.status === 'refused' && !cur.lostReason) v17Ask(cur.id);
+  }, 420), () => {});
+  return r;
+};
+
+// Petite fenêtre « Pourquoi ? »
+function v17AskClose() {
+  const a = document.getElementById('v17Ask');
+  if (!a || !a.classList.contains('on')) return;
+  a.classList.remove('on');
+  setTimeout(() => { if (!a.classList.contains('on')) a.hidden = true; }, 220);
+}
+function v17Ask(id, anchor) {
+  const n = negotiations.find(x => x.id === id);
+  if (!n) return;
+  let a = document.getElementById('v17Ask');
+  if (!a) {
+    a = document.createElement('div');
+    a.id = 'v17Ask';
+    a.className = 'v17-ask';
+    a.setAttribute('role', 'dialog');
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.k) v17SetReason(a.dataset.id, b.dataset.k);
+      else v17AskClose();
+    });
+    document.addEventListener('pointerdown', e => {
+      if (a.classList.contains('on') && !a.contains(e.target) && !(e.target.closest && e.target.closest('.v17-why, .v17-lost-more'))) v17AskClose();
+    }, true);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && a.classList.contains('on')) { e.stopPropagation(); v17AskClose(); }
+    }, true);
+  }
+  const p = players.find(x => x.id === n.playerId);
+  a.dataset.id = id;
+  a.setAttribute('aria-label', 'Raison de l\'échec');
+  a.innerHTML = '<p class="t">Pourquoi ça n\'a pas marché ?</p><p class="s">' + v2Esc((p ? p.pseudo : 'Joueur') + ' × ' + (n.orgName || '?')) + '</p>' +
+    '<div class="g">' + V17_WHY.map(w => '<button type="button" data-k="' + w[0] + '" class="' + (n.lostReason === w[0] ? 'on' : '') + '">' + v2Esc(w[1]) + '</button>').join('') + '</div>' +
+    '<button type="button" class="later">Plus tard</button>';
+  a.hidden = false;
+  if (!anchor || !anchor.isConnected) anchor = document.querySelector('#v2Kanban .v2-deal[data-id="' + id + '"] .v17-why');
+  const r = anchor && anchor.getBoundingClientRect();
+  const W = Math.min(300, innerWidth - 24);
+  a.style.width = W + 'px';
+  const H = a.offsetHeight || 200;
+  if (r && r.width && r.bottom > 0 && r.top < innerHeight) {
+    const below = r.bottom + 8 + H < innerHeight - 8;
+    a.style.left = Math.max(12, Math.min(innerWidth - W - 12, r.left + r.width / 2 - W / 2)) + 'px';
+    a.style.top = (below ? r.bottom + 8 : Math.max(12, r.top - 8 - H)) + 'px';
+    a.style.bottom = '';
+    a.classList.toggle('up', !below);
+  } else {
+    a.style.left = (innerWidth - W) / 2 + 'px';
+    a.style.top = '';
+    a.style.bottom = (matchMedia('(max-width:700px)').matches ? 150 : 90) + 'px';
+    a.classList.remove('up');
+  }
+  requestAnimationFrame(() => a.classList.add('on'));
+  const first = a.querySelector('.g button.on') || a.querySelector('.g button');
+  if (first && matchMedia('(hover:hover)').matches) first.focus({ preventScroll: true });
+}
+async function v17SetReason(id, k) {
+  const n = negotiations.find(x => x.id === id);
+  v17AskClose();
+  if (!n) return;
+  const prev = n.lostReason;
+  v17Form = null;
+  n.lostReason = k;
+  try { await saveNegKey(n); }
+  catch (err) { if (prev) n.lostReason = prev; else delete n.lostReason; showToast(err.message || 'Erreur', 'error'); return; }
+  v17JustSet = id;
+  try { renderNegList(); } catch (e) { console.error(e); }
+  showToast('Raison notée : ' + v17WhyLabel(k).toLowerCase(), 'success');
+}
+let v17JustSet = null;
+
+// Raison affichée sur la carte « Refusé » du tableau
+const _v17DealHtml = v2DealHtml;
+v2DealHtml = function(n) {
+  const html = _v17DealHtml.apply(this, arguments);
+  if (v2NegCol(n) !== 'refused') return html;
+  const lbl = v17WhyLabel(n.lostReason);
+  const chip = '<span><button type="button" class="v17-why' + (lbl ? '' : ' none') + (v17JustSet === n.id ? ' pop' : '') + '" data-id="' + n.id + '" ' +
+    'aria-label="' + escapeAttr(lbl ? 'Raison : ' + lbl + '. Modifier' : 'Indiquer pourquoi la négo a échoué') + '">' + v2Esc(lbl || 'Pourquoi ?') + '</button></span>';
+  return html.replace('<span>Refusé</span>', chip);
+};
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.v17-why')) e.stopPropagation();
+}, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.v17-why');
+  if (!b) return;
+  e.stopPropagation();
+  const a = document.getElementById('v17Ask');
+  if (a && a.classList.contains('on') && a.dataset.id === b.dataset.id) { v17AskClose(); return; }
+  v17Ask(b.dataset.id, b);
+}, true);
+
+// Graphique : ce qui revient le plus
+function v17RenderLost() {
+  const pipe = document.getElementById('v2Pipe');
+  if (!pipe) return;
+  let box = document.getElementById('v17Lost');
+  const lost = negotiations.filter(n => n.status === 'refused');
+  if (!lost.length) { if (box) box.hidden = true; return; }
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'v17Lost';
+    box.className = 'v17-lost';
+    const f = document.getElementById('v4Funnel');
+    if (f) f.after(box); else pipe.insertBefore(box, document.getElementById('v2Kanban'));
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.v17-lost-more');
+      if (b) { const n = negotiations.find(x => x.status === 'refused' && !x.lostReason); if (n) v17Ask(n.id, b); }
+    });
+  }
+  box.hidden = false;
+  const cnt = {}; V17_WHY.forEach(w => cnt[w[0]] = 0);
+  let none = 0;
+  lost.forEach(n => { if (cnt[n.lostReason] != null) cnt[n.lostReason]++; else none++; });
+  const rows = V17_WHY.filter(w => cnt[w[0]]).sort((a, b) => cnt[b[0]] - cnt[a[0]]);
+  const max = rows.length ? cnt[rows[0][0]] : 1;
+  const known = lost.length - none;
+  box.innerHTML = '<div class="hd">Pourquoi les négos échouent <span>' + lost.length + ' refusée' + (lost.length > 1 ? 's' : '') +
+      (none ? ' · <button type="button" class="v17-lost-more">' + none + ' sans raison, préciser</button>' : '') + '</span></div>' +
+    (rows.length
+      ? '<div class="rows">' + rows.map((w, i) => '<div class="r' + (i === 0 ? ' top' : '') + '"><span>' + v2Esc(w[1]) + '</span><i><s style="--w:' + Math.round(cnt[w[0]] / max * 100) + '%"></s></i><b>' + cnt[w[0]] + '</b><em>' + Math.round(cnt[w[0]] / known * 100) + ' %</em></div>').join('') + '</div>'
+      : '<p class="v17-empty">Indique pourquoi une négo a échoué : le motif qui revient le plus s\'affichera ici.</p>');
+}
+
+const _v17RenderNegList = renderNegList;
+renderNegList = function() {
+  const r = _v17RenderNegList.apply(this, arguments);
+  try { v17RememberStatuses(); v17RenderLost(); } catch (e) { console.error(e); }
+  v17JustSet = null;
+  return r;
+};
+try { v17RememberStatuses(); } catch (e) {}
+
+/* ---------- 212 · Saisie qui se souvient ---------- */
+const V17_MEM_KEY = 'v17_mem';
+let v17Mem = (() => { try { return JSON.parse(localStorage.getItem(V17_MEM_KEY)) || {}; } catch (e) { return {}; } })();
+function v17MemAdd(kind, v) {
+  v = String(v || '').trim();
+  if (!v || v.length > 80) return;
+  const m = v17Mem[kind] = v17Mem[kind] || {};
+  const k = Object.keys(m).find(x => x.toLowerCase() === v.toLowerCase()) || v;
+  m[k] = (m[k] || 0) + 1;
+  const keys = Object.keys(m);
+  if (keys.length > 150) keys.sort((a, b) => m[a] - m[b]).slice(0, keys.length - 150).forEach(x => delete m[x]);
+  try { localStorage.setItem(V17_MEM_KEY, JSON.stringify(v17Mem)); } catch (e) {}
+}
+// [valeur, nombre d'utilisations, précision, bonus de tri]
+function v17Tally(list) {
+  const out = new Map();
+  list.forEach(([v, n, hint, bonus]) => {
+    v = String(v || '').trim();
+    if (!v) return;
+    const key = v.toLowerCase();
+    const cur = out.get(key);
+    if (cur) { cur.n += n; cur.w += n + (bonus || 0); if (hint && !cur.hint) cur.hint = hint; }
+    else out.set(key, { v, n, w: n + (bonus || 0), hint: hint || '' });
+  });
+  return [...out.values()];
+}
+function v17WithMem(L, kind) {
+  const have = new Set(L.map(x => String(x[0] || '').trim().toLowerCase()));
+  Object.entries(v17Mem[kind] || {}).forEach(([v, n]) => { if (!have.has(v.toLowerCase())) L.push([v, n]); });
+  return v17Tally(L);
+}
+const v17OrgNames = () => {
+  const L = [];
+  orgs.forEach(o => L.push([o.name, 1]));
+  negotiations.forEach(n => L.push([n.orgName, 1]));
+  players.forEach(p => { if (p.organization) L.push([p.organization, 1]); (p.contractHistory || []).forEach(h => L.push([h.organization, 1])); });
+  return v17WithMem(L, 'org');
+};
+const V17_AC = {
+  negOrgName: { kind: 'org', src: v17OrgNames },
+  v16MultiIn: { kind: 'org', src: v17OrgNames },
+  organization: { kind: 'org', src: v17OrgNames },
+  negContactPerson: {
+    kind: 'contact',
+    src: () => {
+      const L = [], org = ((document.getElementById('negOrgName') || {}).value || '').trim().toLowerCase();
+      negotiations.forEach(n => { if (n.contactPerson) L.push([n.contactPerson, 1, n.orgName, (n.orgName || '').toLowerCase() === org ? 5 : 0]); });
+      orgs.forEach(o => {
+        const cs = typeof v16Contacts === 'function' ? v16Contacts(o) : (o.contactName ? [{ name: o.contactName }] : []);
+        cs.forEach(c => { if (c.name) L.push([c.name, 1, o.name + (c.role ? ' · ' + c.role : ''), ((o.name || '').toLowerCase() === org ? 8 : 0) + (c.main ? 1 : 0)]); });
+      });
+      return v17WithMem(L, 'contact');
+    },
+  },
+  newPerfCup: {
+    kind: 'cup',
+    src: () => {
+      const L = [];
+      players.forEach(p => (p.performances || []).forEach(c => L.push([c.cup, 1])));
+      return v17WithMem(L, 'cup');
+    },
+  },
+};
+const v17Fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+let v17Ac = null; // { input, cfg, items, sel }
+
+function v17AcBox() {
+  let b = document.getElementById('v17Ac');
+  if (b) return b;
+  b = document.createElement('ul');
+  b.id = 'v17Ac';
+  b.className = 'v17-ac';
+  b.setAttribute('role', 'listbox');
+  b.hidden = true;
+  document.body.appendChild(b);
+  b.addEventListener('pointerdown', e => e.preventDefault());
+  b.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) v17AcPick(+li.dataset.i); });
+  return b;
+}
+function v17AcHide() {
+  const b = document.getElementById('v17Ac');
+  if (b) b.hidden = true;
+  if (v17Ac && v17Ac.input) v17Ac.input.setAttribute('aria-expanded', 'false');
+  if (v17Ac) v17Ac.items = [];
+}
+function v17AcPlace() {
+  const b = document.getElementById('v17Ac');
+  if (!b || b.hidden || !v17Ac) return;
+  const r = v17Ac.input.getBoundingClientRect();
+  if (!r.width || r.bottom < 0 || r.top > innerHeight) { v17AcHide(); return; }
+  b.style.width = r.width + 'px';
+  b.style.left = r.left + 'px';
+  const h = b.offsetHeight, below = r.bottom + 6 + h < innerHeight - 4 || r.top - 6 - h < 4;
+  b.style.top = (below ? r.bottom + 6 : r.top - 6 - h) + 'px';
+  b.classList.toggle('up', !below);
+}
+function v17AcRender() {
+  if (!v17Ac) return;
+  const { input, cfg } = v17Ac, q = v17Fold(input.value.trim());
+  const all = cfg.src();
+  let items;
+  if (!q) items = all.sort((a, b) => b.w - a.w).slice(0, 5);
+  else {
+    items = all.map(x => {
+      const f = v17Fold(x.v);
+      const at = f.startsWith(q) ? 0 : f.split(/[\s\-_.·]+/).some(w => w.startsWith(q)) ? 1 : f.includes(q) ? 2 : -1;
+      return at < 0 ? null : Object.assign({ at }, x);
+    }).filter(Boolean).filter(x => v17Fold(x.v) !== q || x.at > 0)
+      .sort((a, b) => a.at - b.at || b.w - a.w || a.v.localeCompare(b.v)).slice(0, 5);
+  }
+  v17Ac.items = items;
+  v17Ac.sel = q && items.length ? 0 : -1;
+  const b = v17AcBox();
+  if (!items.length) { v17AcHide(); return; }
+  const hl = v => {
+    if (!q) return v2Esc(v);
+    const f = v17Fold(v);
+    let i = f.startsWith(q) ? 0 : -1;
+    if (i < 0) { const m = new RegExp('(^|[\\s\\-_.·])' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).exec(f); i = m ? m.index + m[1].length : f.indexOf(q); }
+    return i < 0 ? v2Esc(v) : v2Esc(v.slice(0, i)) + '<b>' + v2Esc(v.slice(i, i + q.length)) + '</b>' + v2Esc(v.slice(i + q.length));
+  };
+  b.innerHTML = (q ? '' : '<li class="hd" aria-hidden="true">Souvent utilisé</li>') + items.map((x, i) =>
+    '<li role="option" id="v17Ac' + i + '" data-i="' + i + '" aria-selected="' + (i === v17Ac.sel) + '"><span class="tx"><span class="v">' + hl(x.v) + '</span>' + (x.hint ? '<small>' + v2Esc(x.hint) + '</small>' : '') + '</span>' +
+    '<em>' + (x.n > 1 ? x.n + ' fois' : '1 fois') + '</em></li>').join('');
+  b.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  v17AcMark();
+  v17AcPlace();
+}
+function v17AcMark() {
+  const b = document.getElementById('v17Ac');
+  if (!b || !v17Ac) return;
+  b.querySelectorAll('li[data-i]').forEach(li => li.setAttribute('aria-selected', String(+li.dataset.i === v17Ac.sel)));
+  if (v17Ac.sel >= 0) v17Ac.input.setAttribute('aria-activedescendant', 'v17Ac' + v17Ac.sel); else v17Ac.input.removeAttribute('aria-activedescendant');
+}
+function v17AcPick(i) {
+  if (!v17Ac || !v17Ac.items[i]) return;
+  const inp = v17Ac.input;
+  inp.value = v17Ac.items[i].v;
+  v17AcHide();
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+  inp.dispatchEvent(new Event('change', { bubbles: true }));
+  inp.classList.remove('v17-filled'); void inp.offsetWidth; inp.classList.add('v17-filled');
+}
+document.addEventListener('focusin', e => {
+  const t = e.target, cfg = t && t.id && V17_AC[t.id];
+  if (!cfg || t.tagName !== 'INPUT') return;
+  if (t.hasAttribute('list')) { t.dataset.v17List = t.getAttribute('list'); t.removeAttribute('list'); }
+  t.setAttribute('autocomplete', 'off');
+  t.setAttribute('role', 'combobox');
+  t.setAttribute('aria-autocomplete', 'list');
+  t.setAttribute('aria-controls', 'v17Ac');
+  t._v17Rec = (t.value || '').trim().toLowerCase();
+  v17Ac = { input: t, cfg, items: [], sel: -1 };
+  v17AcRender();
+});
+document.addEventListener('focusout', e => {
+  if (!v17Ac || e.target !== v17Ac.input) return;
+  const t = v17Ac.input;
+  setTimeout(() => { if (document.activeElement !== t) { v17AcHide(); if (t.dataset.v17List) t.setAttribute('list', t.dataset.v17List); } }, 0);
+});
+document.addEventListener('input', e => { if (v17Ac && e.target === v17Ac.input && e.isTrusted) v17AcRender(); });
+document.addEventListener('change', e => {
+  const t = e.target, cfg = t && t.id && V17_AC[t.id];
+  const v = t && t.value ? t.value.trim() : '';
+  if (!cfg || !v || t._v17Rec === v.toLowerCase()) return;
+  t._v17Rec = v.toLowerCase();
+  v17MemAdd(cfg.kind, v);
+});
+document.addEventListener('keydown', e => {
+  if (!v17Ac || e.target !== v17Ac.input) return;
+  const b = document.getElementById('v17Ac'), open = b && !b.hidden && v17Ac.items.length;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!open) { v17AcRender(); e.preventDefault(); return; }
+    e.preventDefault();
+    const n = v17Ac.items.length;
+    v17Ac.sel = e.key === 'ArrowDown' ? (v17Ac.sel + 1) % n : (v17Ac.sel <= 0 ? n - 1 : v17Ac.sel - 1);
+    v17AcMark();
+  } else if ((e.key === 'Enter' || e.key === 'Tab') && open && v17Ac.sel >= 0 && v17Ac.items[v17Ac.sel].v !== v17Ac.input.value) {
+    e.preventDefault();
+    v17AcPick(v17Ac.sel);
+  } else if (e.key === 'Escape' && open) {
+    e.preventDefault(); e.stopPropagation();
+    v17AcHide();
+  }
+}, true);
+let v17AcRaf = 0;
+window.addEventListener('scroll', () => { if (!v17AcRaf) v17AcRaf = requestAnimationFrame(() => { v17AcRaf = 0; v17AcPlace(); }); }, true);
+window.addEventListener('resize', () => v17AcPlace());
+
+/* ---------- 218 · Logo de l'orga en filigrane dans la fiche ---------- */
+function v17Watermark(id) {
+  const modal = document.querySelector('#detailModal .modal');
+  if (!modal) return;
+  const old = modal.querySelector(':scope > .v17-wm');
+  const p = players.find(x => x.id === id);
+  const name = p && (p.organization || '').trim();
+  if (!name) { if (old) old.remove(); return; }
+  const o = orgs.find(x => (x.name || '').trim().toLowerCase() === name.toLowerCase());
+  const logo = (p.orgLogo || (o && o.logo) || '');
+  const sig = name + '|' + logo.length + '|' + logo.slice(-24);
+  if (old && old.dataset.sig === sig) return;
+  if (old) old.remove();
+  const wm = document.createElement('div');
+  wm.className = 'v17-wm' + (logo ? ' img' : '');
+  wm.dataset.sig = sig;
+  wm.setAttribute('aria-hidden', 'true');
+  if (logo) {
+    const im = new Image();
+    im.alt = '';
+    im.src = logo;
+    im.onerror = () => { wm.classList.remove('img'); wm.textContent = name; };
+    wm.appendChild(im);
+  } else {
+    wm.textContent = name;
+    if (name.length > 9) wm.classList.add('long');
+  }
+  modal.insertBefore(wm, modal.firstChild);
+}
+const _v17OpenDetail = openDetail;
+openDetail = function(id) {
+  const r = _v17OpenDetail.apply(this, arguments);
+  try { v17Watermark(id); } catch (e) { console.error(e); }
+  return r;
+};
+
+/* ---------- 219 · Fenêtres empilées en profondeur ---------- */
+const v17Stack = [];
+function v17Restack() {
+  const n = v17Stack.length;
+  v17Stack.forEach((ov, i) => {
+    const d = n - 1 - i;
+    ov.style.zIndex = n > 1 ? String(100 + i) : '';
+    ov.style.setProperty('--v17d', d);
+    const under = d > 0, was = ov.classList.contains('v17-under');
+    if (under !== was) {
+      ov.classList.add('v17-anim');
+      clearTimeout(ov._v17t);
+      ov._v17t = setTimeout(() => ov.classList.remove('v17-anim'), 480);
+    }
+    ov.classList.toggle('v17-under', under);
+    ov.classList.toggle('v17-over', !under && n > 1);
+    const m = ov.querySelector(':scope > .modal');
+    if (m) { if (under) m.setAttribute('inert', ''); else m.removeAttribute('inert'); }
+  });
+}
+function v17Track(ov) {
+  const on = ov.classList.contains('active'), i = v17Stack.indexOf(ov);
+  if (on && i < 0) { v17Stack.push(ov); v17Restack(); }
+  else if (!on && i >= 0) {
+    v17Stack.splice(i, 1);
+    ov.classList.remove('v17-under', 'v17-over');
+    ov.style.zIndex = '';
+    const m = ov.querySelector(':scope > .modal');
+    if (m) m.removeAttribute('inert');
+    v17Restack();
+  }
+}
+(function v17WatchModals() {
+  const mo = new MutationObserver(list => list.forEach(m => { if (m.target.classList && m.target.classList.contains('modal-overlay')) v17Track(m.target); }));
+  const hook = ov => { if (ov._v17) return; ov._v17 = 1; mo.observe(ov, { attributes: true, attributeFilter: ['class'] }); if (ov.classList.contains('active')) v17Track(ov); };
+  document.querySelectorAll('.modal-overlay').forEach(hook);
+  // fenêtres créées plus tard
+  new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(nd => {
+    if (nd.nodeType !== 1) return;
+    if (nd.classList.contains('modal-overlay')) hook(nd);
+    else if (nd.querySelectorAll) nd.querySelectorAll('.modal-overlay').forEach(hook);
+  }))).observe(document.body, { childList: true });
+})();
+
+/* ---------- 220 · La négo file vers sa nouvelle étape ---------- */
+let v17DragAt = 0;
+window.addEventListener('pointerup', () => { if (document.querySelector('.v2-deal-ghost')) v17DragAt = Date.now(); }, true);
+const _v17RenderKanban = v2RenderKanban;
+v2RenderKanban = function() {
+  const box = document.getElementById('v2Kanban');
+  const before = new Map();
+  if (box && box.offsetParent) box.querySelectorAll('.v2-deal[data-id]').forEach(c => {
+    const col = c.closest('.v2-col');
+    before.set(c.dataset.id, { r: c.getBoundingClientRect(), col: col && col.dataset.col });
+  });
+  const res = _v17RenderKanban.apply(this, arguments);
+  try {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!box || !before.size || reduce || Date.now() - v17DragAt < 900 || !box.animate) return res;
+    box.querySelectorAll('.v2-deal[data-id]').forEach(c => {
+      const b = before.get(c.dataset.id);
+      if (!b) return;
+      const r = c.getBoundingClientRect(), dx = b.r.left - r.left, dy = b.r.top - r.top;
+      if (!r.width || (Math.abs(dx) < 1 && Math.abs(dy) < 1)) return;
+      const col = c.closest('.v2-col'), moved = col && col.dataset.col !== b.col;
+      if (moved) {
+        c.classList.add('v17-fly');
+        const tilt = dx > 0 ? -3 : 3;
+        const a = c.animate([
+          { transform: 'translate(' + dx + 'px,' + dy + 'px)', boxShadow: '0 0 0 rgba(0,0,0,0)' },
+          { transform: 'translate(' + dx * .45 + 'px,' + (dy * .45 - 26) + 'px) rotate(' + tilt + 'deg) scale(1.05)', offset: .45 },
+          { transform: 'none' },
+        ], { duration: 720, easing: 'cubic-bezier(.3,.7,.2,1)' });
+        a.onfinish = a.oncancel = () => {
+          c.classList.remove('v17-fly');
+          c.classList.add('v17-land');
+          setTimeout(() => c.classList.remove('v17-land'), 700);
+        };
+      } else {
+        c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }
+    });
+  } catch (e) { console.error(e); }
+  return res;
+};
 
 /* ============================================================
    INIT
