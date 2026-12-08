@@ -5615,6 +5615,37 @@
     .v17-why-field.v17-in, .v17-why.pop, .v17-lost .r s, .v17-ac, .v17-wm, input.v17-filled, .v2-deal.v17-land { animation: none !important; }
     .modal-overlay.v17-anim > .modal, .v17-ask { transition: none; }
   }
+  /* ===================== V18 ===================== */
+  /* 246 · bordure qui tourne pendant une négo */
+  .card > .v18-ring {
+    position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 2px; pointer-events: none; overflow: hidden;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+    opacity: 0; transition: opacity .5s ease;
+  }
+  .card > .v18-ring::before {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 220%; aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background: conic-gradient(from 0deg, transparent 0 38%, color-mix(in srgb, var(--neon-purple) 80%, transparent) 58%, var(--neon-pink) 80%, #fff 85%, transparent 89% 100%);
+  }
+  .card.v18-neg > .v18-ring { opacity: 1; background: color-mix(in srgb, var(--neon-pink) 28%, transparent); }
+  .card.v18-neg > .v18-ring::before { animation: v18Spin 3.2s linear infinite; }
+  .card > .v18-halo { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s, box-shadow .5s; }
+  .card.v18-neg > .v18-halo { opacity: 1; box-shadow: inset 0 0 24px color-mix(in srgb, var(--neon-pink) 10%, transparent); }
+  .card.v18-ok > .v18-ring { opacity: 1; }
+  .card.v18-ok > .v18-ring::before { background: var(--neon-green); }
+  .card.v18-ok > .v18-halo { opacity: 1; box-shadow: inset 0 0 24px color-mix(in srgb, var(--neon-green) 12%, transparent); }
+  .card.v18-lock > .v18-halo { animation: v18Lock 1.3s cubic-bezier(.2,.8,.2,1); }
+  .card .v18-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @keyframes v18Spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  @keyframes v18Lock {
+    0% { box-shadow: inset 0 0 0 3px var(--neon-green), inset 0 0 60px color-mix(in srgb, var(--neon-green) 45%, transparent); }
+    100% { box-shadow: inset 0 0 24px color-mix(in srgb, var(--neon-green) 12%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card.v18-neg > .v18-ring::before { animation: none; background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink)); }
+    .card.v18-lock > .v18-halo { animation: none; }
+  }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22117,6 +22148,109 @@ v2RenderKanban = function() {
   } catch (e) { console.error(e); }
   return res;
 };
+
+/* ============================================================
+   V18 · 246 · Bordure qui tourne pendant une négo
+   ============================================================ */
+// Négo en cours : fine bordure néon qui tourne autour de la carte du joueur.
+// Signature : la bordure s'arrête et passe au vert pendant 14 jours.
+// Sans négo : rien.
+const V18_OK_DAYS = 14;
+const v18Prev = new Map();
+const v18Lock = new Map();
+
+function v18Time(n) {
+  if (n.acceptedAt) return +n.acceptedAt;
+  const d = n.date ? Date.parse(n.date) : NaN;
+  return isNaN(d) ? 0 : d;
+}
+function v18State(pid) {
+  let neg = null, ok = null;
+  (typeof negotiations !== 'undefined' ? negotiations : []).forEach(n => {
+    if (!n || n.playerId !== pid) return;
+    if (n.status === 'pending') { if (!neg || (n.date || '') > (neg.date || '')) neg = n; }
+    else if (n.status === 'accepted' && Date.now() - v18Time(n) < V18_OK_DAYS * 864e5) { if (!ok || v18Time(n) > v18Time(ok)) ok = n; }
+  });
+  if (neg) return { k: 'neg', org: neg.orgName || '' };
+  if (ok) return { k: 'ok', org: ok.orgName || '' };
+  return { k: '' };
+}
+
+function v18Decorate() {
+  const grid = document.getElementById('grid');
+  if (!grid) return;
+  grid.querySelectorAll('.card').forEach(card => {
+    const m = /openDetail\('([^']+)'\)/.exec(card.getAttribute('onclick') || '');
+    if (!m) return;
+    const pid = m[1], st = v18State(pid), prev = v18Prev.get(pid);
+    let ring = card.querySelector(':scope > .v18-ring');
+    if (st.k && !ring) {
+      ring = document.createElement('i');
+      ring.className = 'v18-ring'; ring.setAttribute('aria-hidden', 'true');
+      card.insertBefore(ring, card.firstChild);
+      const halo = document.createElement('i');
+      halo.className = 'v18-halo'; halo.setAttribute('aria-hidden', 'true');
+      card.insertBefore(halo, ring);
+      const sr = document.createElement('span');
+      sr.className = 'v18-sr'; card.appendChild(sr);
+    }
+    card.classList.toggle('v18-neg', st.k === 'neg');
+    card.classList.toggle('v18-ok', st.k === 'ok');
+    const sr = card.querySelector(':scope > .v18-sr');
+    if (sr) sr.textContent = st.k === 'neg' ? 'En négo avec ' + st.org : st.k === 'ok' ? 'Vient de signer chez ' + st.org : '';
+    // Passage de « en négo » à « signé » : la bordure se fige en vert avec un éclat.
+    // L'éclat attend que la carte soit à l'écran (onglet Joueurs ouvert).
+    if (prev === 'neg' && st.k === 'ok') v18Lock.set(pid, Date.now());
+    if (st.k !== 'ok') v18Lock.delete(pid);
+    if (v18Lock.has(pid) && card.offsetParent) {
+      v18Lock.delete(pid);
+      card.classList.remove('v18-lock'); void card.offsetWidth; card.classList.add('v18-lock');
+      card.addEventListener('animationend', function f(e) { if (e.animationName === 'v18Lock') { card.classList.remove('v18-lock'); card.removeEventListener('animationend', f); } });
+    }
+    v18Prev.set(pid, st.k);
+  });
+}
+
+// La date de signature est notée au moment où la négo passe en « Accepté ».
+const _v18SaveNegKey = saveNegKey;
+saveNegKey = function(n) {
+  try {
+    if (n && n.id) {
+      if (n.status === 'accepted') { if (!n.acceptedAt) n.acceptedAt = Date.now(); }
+      else if (n.acceptedAt) delete n.acceptedAt;
+    }
+  } catch (e) { console.error(e); }
+  const r = _v18SaveNegKey.apply(this, arguments);
+  Promise.resolve(r).then(() => { try { v18Decorate(); } catch (e) { console.error(e); } }, () => {});
+  return r;
+};
+
+const _v18RenderGrid = renderPlayersGrid;
+renderPlayersGrid = function() {
+  const r = _v18RenderGrid.apply(this, arguments);
+  try { v18Decorate(); } catch (e) { console.error(e); }
+  return r;
+};
+const _v18Switch = switchTab;
+switchTab = function() {
+  const r = _v18Switch.apply(this, arguments);
+  if (v18Lock.size) setTimeout(() => { try { v18Decorate(); } catch (e) {} }, 60);
+  return r;
+};
+const _v18RenderNeg = renderNegList;
+renderNegList = function() {
+  const r = _v18RenderNeg.apply(this, arguments);
+  try { v18Decorate(); } catch (e) { console.error(e); }
+  return r;
+};
+if (typeof deleteNegKey === 'function') {
+  const _v18DelNeg = deleteNegKey;
+  deleteNegKey = function() {
+    const r = _v18DelNeg.apply(this, arguments);
+    Promise.resolve(r).then(() => setTimeout(() => { try { v18Decorate(); } catch (e) {} }, 0), () => {});
+    return r;
+  };
+}
 
 /* ============================================================
    INIT
