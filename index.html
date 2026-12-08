@@ -5736,6 +5736,17 @@
     .v19-foot .icon-btn { opacity: 1; width: 36px; height: 36px; }
   }
   @media (prefers-reduced-motion: reduce) { .v19-pill::before { animation: none !important; } }
+  /* ===================== V20 ===================== */
+  /* 271 · vibrations discrètes */
+  .v20-ios { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+  .v20-ctl { display: flex; align-items: center; gap: 10px; }
+  .v20-ctl .btn { min-width: 86px; justify-content: center; }
+  #v20HapTest.v20-shake { animation: v20Shake .45s ease-out; }
+  #v20HapTest.v20-save { color: var(--neon-pink); border-color: color-mix(in srgb, var(--neon-pink) 45%, transparent); }
+  #v20HapTest.v20-err { color: var(--neon-red); border-color: color-mix(in srgb, var(--neon-red) 45%, transparent); }
+  #v20HapTest.v20-win { color: var(--neon-green); border-color: color-mix(in srgb, var(--neon-green) 45%, transparent); }
+  @keyframes v20Shake { 0%, 100% { transform: none; } 20% { transform: translateX(-3px); } 40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(1px); } }
+  @media (prefers-reduced-motion: reduce) { #v20HapTest.v20-shake { animation: none; } }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22463,6 +22474,110 @@ const _v19RenderNeg = renderNegList;
 renderNegList = function() {
   const r = _v19RenderNeg.apply(this, arguments);
   try { v19RenderList(); } catch (e) { console.error(e); }
+  return r;
+};
+
+/* ============================================================
+   V20 · 271 · Vibrations discrètes
+   ============================================================ */
+// Sur téléphone, une petite vibration confirme chaque action :
+// courte pour un enregistrement, deux pour une erreur, longue pour une signature.
+// Un réglage dans Paramètres les coupe toutes (y compris celles du glisser-déposer).
+const V20_PAT = { save: [18], err: [35, 70, 35], win: [60, 60, 180], notif: [12, 50, 12] };
+const V20_TXT = { save: 'Enregistré', err: 'Erreur', win: 'Signature', notif: 'Alerte' };
+const V20_HAP = { on: (function() { try { return localStorage.getItem('v20_hap') !== '0'; } catch (e) { return true; } })() };
+const V20_NATIVE = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function' ? navigator.vibrate.bind(navigator) : null;
+const V20_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const V20_TOUCH = (function() { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
+let v20Last = 0;
+
+// Toutes les vibrations du site passent par ce réglage.
+if (V20_NATIVE) {
+  try { navigator.vibrate = function(p) { return V20_HAP.on ? V20_NATIVE(p) : false; }; } catch (e) {}
+}
+
+// Sur iPhone, le navigateur ne sait pas vibrer : on passe par le petit
+// « clic » d'un interrupteur système, quand Safari le permet.
+let v20IosEl = null;
+function v20IosTick(n) {
+  try {
+    if (!v20IosEl) {
+      v20IosEl = document.createElement('label');
+      v20IosEl.className = 'v20-ios'; v20IosEl.setAttribute('aria-hidden', 'true');
+      v20IosEl.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+      document.body.appendChild(v20IosEl);
+    }
+    for (let i = 0; i < n; i++) setTimeout(() => v20IosEl.click(), i * 110);
+  } catch (e) {}
+}
+
+function v20Buzz(kind, force) {
+  if (!V20_HAP.on && !force) return;
+  const now = Date.now();
+  if (!force && now - v20Last < 250) return;
+  v20Last = now;
+  const p = V20_PAT[kind] || V20_PAT.save;
+  if (V20_NATIVE) { try { V20_NATIVE(p); } catch (e) {} }
+  else if (V20_IOS) v20IosTick(Math.ceil(p.length / 2) + (kind === 'win' ? 1 : 0));
+}
+
+const _v20ShowToast = showToast;
+showToast = function(message, type) {
+  const r = _v20ShowToast.apply(this, arguments);
+  try {
+    const k = type === 'success' ? 'save' : type === 'error' ? 'err' : type === 'celebrate' ? 'win' : type === 'warning' ? 'notif' : null;
+    if (k && V20_TOUCH) v20Buzz(k);
+  } catch (e) {}
+  return r;
+};
+
+/* Réglage dans Paramètres, à côté des sons */
+function v20Set(on) {
+  V20_HAP.on = !!on;
+  try { localStorage.setItem('v20_hap', on ? '1' : '0'); } catch (e) {}
+  const sw = document.getElementById('v20HapSw');
+  if (sw) { sw.classList.toggle('on', V20_HAP.on); sw.setAttribute('aria-checked', V20_HAP.on); }
+  const t = document.getElementById('v20HapTest');
+  if (t) t.disabled = !V20_HAP.on;
+  if (V20_HAP.on) v20Buzz('save', true);
+}
+let v20TestI = 0;
+function v20Test() {
+  const ks = ['save', 'err', 'win'], k = ks[v20TestI++ % ks.length];
+  v20Buzz(k, true);
+  const b = document.getElementById('v20HapTest');
+  if (b) {
+    b.textContent = V20_TXT[k];
+    b.classList.remove('v20-shake'); void b.offsetWidth; b.classList.add('v20-shake', 'v20-' + k);
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Tester'; b.classList.remove('v20-shake', 'v20-save', 'v20-err', 'v20-win'); }, 900);
+  }
+}
+const _v20RenderSettings = renderSettingsModalContent;
+renderSettingsModalContent = function() {
+  const r = _v20RenderSettings.apply(this, arguments);
+  try {
+    const sc = document.getElementById('settingsContent');
+    if (!sc || sc.querySelector('#v20HapSw')) return r;
+    const anchor = sc.querySelector('#v7SndTest');
+    const sec = anchor ? anchor.closest('.settings-section') : (Array.from(sc.querySelectorAll('.settings-section')).find(s => { const h = s.querySelector('h3'); return h && /Apparence/i.test(h.textContent); }) || sc.querySelector('.settings-section'));
+    if (!sec) return r;
+    const can = !!V20_NATIVE || V20_IOS;
+    const desc = !can ? 'Ton appareil ne sait pas vibrer : le réglage servira sur ton téléphone'
+      : V20_IOS && !V20_NATIVE ? 'Sur iPhone, un petit retour au toucher quand Safari le permet (iOS 18 et plus)'
+      : 'Sur téléphone : une courte pour un enregistrement, deux pour une erreur, une longue pour une signature';
+    const row = document.createElement('div');
+    row.className = 'setting-row';
+    row.innerHTML =
+      '<div class="info"><div class="lbl" id="v20HapLbl">Vibrations</div><div class="desc">' + desc + '</div></div>' +
+      '<div class="control v20-ctl"><button type="button" class="btn btn-ghost btn-sm" id="v20HapTest"' + (V20_HAP.on ? '' : ' disabled') + '>Tester</button>' +
+      '<div class="switch' + (V20_HAP.on ? ' on' : '') + '" id="v20HapSw" role="switch" tabindex="0" aria-labelledby="v20HapLbl" aria-checked="' + V20_HAP.on + '"></div></div>';
+    const after = anchor ? anchor.closest('.setting-row') : null;
+    if (after && after.parentNode === sec) after.after(row); else sec.appendChild(row);
+    const sw = row.querySelector('#v20HapSw');
+    sw.addEventListener('click', () => v20Set(!V20_HAP.on));
+    sw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); v20Set(!V20_HAP.on); } });
+    row.querySelector('#v20HapTest').addEventListener('click', v20Test);
+  } catch (e) { console.error(e); }
   return r;
 };
 
