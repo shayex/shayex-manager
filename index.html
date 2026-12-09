@@ -5747,6 +5747,61 @@
   #v20HapTest.v20-win { color: var(--neon-green); border-color: color-mix(in srgb, var(--neon-green) 45%, transparent); }
   @keyframes v20Shake { 0%, 100% { transform: none; } 20% { transform: translateX(-3px); } 40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(1px); } }
   @media (prefers-reduced-motion: reduce) { #v20HapTest.v20-shake { animation: none; } }
+  /* ===================== V21 ===================== */
+  /* Tableau de saisie des cups + choix rapide de la date */
+  #view-data.v21-on #dataGrid, #view-data.v21-on #v12Table { display: none !important; }
+  #view-data:not(.v21-on) #v21Table { display: none; }
+  .v21-table .v12-thead, .v21-table .v12-row { grid-template-columns: minmax(120px, 1.3fr) minmax(120px, 1.3fr) 96px 132px 86px; }
+  .v21-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border-bottom: 1px solid var(--border); background: rgba(0,0,0,.18); }
+  .v21-cup { display: flex; align-items: center; gap: 10px; flex: 1 1 280px; min-width: 0; font-size: 12px; color: var(--text-dim); }
+  .v21-cup span { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-mute); }
+  .v21-cup input { flex: 1; min-width: 0; font: inherit; font-size: 14px; font-weight: 600; height: 38px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-1); color: var(--text); transition: border-color .2s, box-shadow .2s; }
+  .v21-cup input::placeholder { color: var(--text-mute); font-weight: 500; }
+  .v21-cup input:focus { outline: none; border-color: var(--neon-purple); box-shadow: 0 0 0 3px rgba(162,89,255,.18); }
+  .v21-cup input.v21-bad { border-color: var(--neon-red); box-shadow: 0 0 0 3px rgba(255,77,109,.14); }
+  :root[data-theme="light"] .v21-top { background: rgba(0,0,0,.03); }
+  .v21-recent { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 14px 10px; border-bottom: 1px solid var(--border); }
+  .v21-recent button { font: inherit; font-size: 11.5px; font-weight: 600; padding: 4px 10px; min-height: 28px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text-dim); cursor: pointer; transition: color .2s, border-color .2s, background .2s; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v21-recent button:hover { color: var(--text); border-color: var(--border-strong); }
+  .v21-recent button.on { color: var(--text); border-color: color-mix(in srgb, var(--neon-purple) 60%, transparent); background: color-mix(in srgb, var(--neon-purple) 16%, var(--bg-2)); }
+  .v21-last b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+  .v21-cashw { position: relative; display: block; }
+  .v21-cashw .v12-in { padding-right: 26px; }
+  .v21-cashw i { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 13px; color: var(--text-mute); pointer-events: none; }
+  .v21-table .v12-in.v21-bad { border-color: var(--neon-red); }
+  .v21-st.win { color: var(--neon-yellow, #ffd23f); }
+  .v21-st.warn { color: var(--neon-orange, #ff9f43); font-weight: 600; font-size: 12px; }
+  .v21-msg { font-size: 12px; color: var(--text-dim); min-width: 0; }
+  .v21-msg.err { color: var(--neon-red); }
+
+  /* Aujourd'hui · Hier · calendrier */
+  .v21-dates { display: inline-flex; align-items: center; padding: 3px; gap: 2px; border-radius: 11px; background: var(--bg-2); border: 1px solid var(--border); }
+  .v21-dates button, .v21-cal { font: inherit; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; min-height: 32px; border: 0; border-radius: 8px; background: none; color: var(--text-dim); cursor: pointer; white-space: nowrap; transition: color .2s, background .2s, box-shadow .2s; }
+  .v21-dates button:hover, .v21-cal:hover { color: var(--text); }
+  .v21-dates button.on, .v21-cal.on { color: var(--text); background: var(--bg-3); box-shadow: 0 0 0 1px var(--border-strong), 0 0 14px rgba(162,89,255,.18); }
+  .v21-cal { position: relative; }
+  .v21-cal svg { flex: none; }
+  .v21-cal input { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; color-scheme: dark; }
+  :root[data-theme="light"] .v21-cal input { color-scheme: light; }
+  .v21-cal:focus-within { outline: 2px solid var(--neon-purple); outline-offset: 1px; }
+  .v21-dates button:focus-visible { outline: 2px solid var(--neon-purple); outline-offset: 1px; }
+  .v21-date12 { gap: 10px; }
+
+  @media (max-width: 760px) {
+    .v21-table .v12-thead { display: none; }
+    .v21-table .v12-row { grid-template-columns: 1fr 1fr auto; grid-template-areas: "who who last" "pl ca st"; row-gap: 8px; column-gap: 8px; }
+    .v21-table .v12-who { grid-area: who; }
+    .v21-table .v21-last { grid-area: last; text-align: right; max-width: 46vw; }
+    .v21-table .v21-pl { grid-area: pl; }
+    .v21-table .v21-cashw { grid-area: ca; }
+    .v21-table .v21-st { grid-area: st; min-width: 64px; }
+    .v21-cup { flex-basis: 100%; }
+    .v21-top .v21-dates { width: 100%; }
+    .v21-top .v21-dates > * { flex: 1; justify-content: center; }
+    .v21-date12 .v21-dates { flex: 1; }
+    .v21-date12 .v21-dates > * { flex: 1; justify-content: center; }
+    .v21-foot .v21-msg { width: 100%; }
+  }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22580,6 +22635,370 @@ renderSettingsModalContent = function() {
   } catch (e) { console.error(e); }
   return r;
 };
+
+/* ============================================================
+   V21 · Tableau de saisie des cups + choix rapide de la date
+   ============================================================ */
+// Dans Données : un troisième affichage « Tableau cups ». On écrit le nom de la
+// cup une fois, puis la place et les gains de chaque joueur, et on enregistre tout
+// d'un coup. La date se choisit en un tap : aujourd'hui, hier ou le calendrier
+// (aussi ajouté au tableau des PR).
+let v21On = (() => { try { return localStorage.getItem(V12_MODE_KEY) === 'cups'; } catch (e) { return false; } })();
+const v21Draft = {};
+let v21Cup = '';
+let v21Date = null;
+
+function v21Iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function v21DayOf(k) { return k === 'yest' ? v21Yest() : todayISO(); }
+function v21Yest() { const d = new Date(todayISO() + 'T12:00:00'); d.setDate(d.getDate() - 1); return v21Iso(d); }
+
+/* Choix de la date : Aujourd'hui · Hier · calendrier */
+const V21_CAL = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>';
+function v21DateHtml(id, val) {
+  const t = todayISO(), y = v21Yest(), other = val !== t && val !== y;
+  return '<div class="v21-dates" role="group" aria-label="Date des saisies" data-for="' + id + '">' +
+    '<button type="button" data-d="today" aria-pressed="' + (val === t) + '"' + (val === t ? ' class="on"' : '') + '>Aujourd\'hui</button>' +
+    '<button type="button" data-d="yest" aria-pressed="' + (val === y) + '"' + (val === y ? ' class="on"' : '') + '>Hier</button>' +
+    '<label class="v21-cal' + (other ? ' on' : '') + '" title="Choisir dans le calendrier">' + V21_CAL +
+      '<span class="v21-cal-t">' + (other ? escapeHtml(formatDateShort(val)) : 'Autre date') + '</span>' +
+      '<input type="date" id="' + id + '" value="' + escapeAttr(val) + '" max="' + t + '" aria-label="Choisir une date dans le calendrier"></label>' +
+  '</div>';
+}
+function v21DatePaint(group, val) {
+  if (!group) return;
+  const t = todayISO(), y = v21Yest(), other = val !== t && val !== y;
+  group.querySelectorAll('button[data-d]').forEach(b => { const on = v21DayOf(b.dataset.d) === val; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const cal = group.querySelector('.v21-cal');
+  if (cal) {
+    cal.classList.toggle('on', other);
+    const s = cal.querySelector('.v21-cal-t'); if (s) s.textContent = other ? formatDateShort(val) : 'Autre date';
+    const i = cal.querySelector('input'); if (i && i.value !== val) i.value = val;
+  }
+}
+function v21OpenPicker(inp) {
+  try { if (inp.showPicker) { inp.showPicker(); return; } } catch (e) {}
+  inp.focus(); inp.click();
+}
+
+/* ---------- Bouton « Tableau cups » dans la barre ---------- */
+function v21BarMount() {
+  const bar = document.getElementById('v12Bar');
+  const view = document.getElementById('view-data');
+  if (!bar || !view) return;
+  const seg = bar.querySelector('.v12-seg');
+  const pr = seg && seg.querySelector('button[data-m="table"]');
+  if (pr && pr.textContent !== 'Tableau PR') pr.textContent = 'Tableau PR';
+  if (seg && !seg.querySelector('button[data-m="cups"]')) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.m = 'cups'; b.textContent = 'Tableau cups';
+    seg.appendChild(b);
+  }
+  if (!document.getElementById('v21Table')) {
+    const box = document.createElement('div');
+    box.id = 'v21Table'; box.className = 'v12-table v21-table';
+    const t12 = document.getElementById('v12Table');
+    view.insertBefore(box, t12 ? t12.nextSibling : document.getElementById('dataGrid'));
+    box.addEventListener('input', v21Input);
+    box.addEventListener('keydown', v21Key);
+    box.addEventListener('click', v21Click);
+    box.addEventListener('change', e => { if (e.target.id === 'v21Date') v21SetDate(e.target.value || todayISO()); });
+  }
+}
+const _v21SetMode = v12SetMode;
+v12SetMode = function(m) {
+  if (m === 'cups') {
+    v21On = true;
+    v12Mode = 'cards';
+    try { localStorage.setItem(V12_MODE_KEY, 'cups'); } catch (e) {}
+    v12ApplyMode();
+    setTimeout(() => {
+      const c = document.getElementById('v21CupName');
+      if (c && matchMedia('(pointer:fine)').matches) (c.value ? (document.querySelector('#v21Table .v21-pl') || c) : c).focus();
+    }, 60);
+    return;
+  }
+  v21On = false;
+  return _v21SetMode.apply(this, arguments);
+};
+const _v21ApplyMode = v12ApplyMode;
+v12ApplyMode = function() {
+  const r = _v21ApplyMode.apply(this, arguments);
+  try {
+    v21BarMount();
+    const view = document.getElementById('view-data');
+    if (view) view.classList.toggle('v21-on', v21On);
+    if (v21On) {
+      document.querySelectorAll('#v12Bar button[data-m]').forEach(b => { const on = b.dataset.m === 'cups'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      const h = document.getElementById('v12Hint');
+      if (h) h.textContent = 'Écris la cup une fois, puis la place et les gains de chacun';
+      v21Render();
+    } else {
+      const c = document.querySelector('#v12Bar button[data-m="cups"]');
+      if (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); }
+    }
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+/* ---------- Le tableau ---------- */
+function v21Place(s) {
+  const t = String(s == null ? '' : s).trim();
+  if (!t) return '';
+  const m = t.match(/^(?:#|top\s*)?(\d{1,5})\s*(?:e|er|ère|re|eme|ème|è|th|st|nd|rd)?\.?$/i);
+  return m ? String(Number(m[1])) : null;
+}
+function v21Cash(s) {
+  const t = String(s == null ? '' : s).replace(/€|eur(os?)?/gi, '').trim();
+  if (!t) return '';
+  const v = v12Num(t);
+  return v == null ? null : v;
+}
+function v21LastCup(p) {
+  const a = (p.performances || []).slice().sort((x, y) => (x.date || '').localeCompare(y.date || ''));
+  return a[a.length - 1] || null;
+}
+function v21PlaceTxt(pl) { const n = Number(pl); return n ? (n === 1 ? '1re' : n + 'e') : (pl || ''); }
+function v21Money(n) { return v12Fmt(n) + ' €'; }
+// Cups connues : la liste enregistrée, puis celles des résultats (les plus récentes d'abord)
+function v21Comps() {
+  const out = [], seen = new Set();
+  const add = c => { const n = (c || '').trim(), k = n.toLowerCase(); if (n && !seen.has(k)) { seen.add(k); out.push(n); } };
+  const perf = [];
+  players.forEach(p => (p.performances || []).forEach(x => perf.push(x)));
+  perf.sort((x, y) => (y.date || '').localeCompare(x.date || '')).forEach(x => add(x.cup));
+  if (typeof competitions !== 'undefined' && Array.isArray(competitions)) competitions.forEach(add);
+  return out;
+}
+function v21Dup(p, cup, date) {
+  const c = (cup || '').trim().toLowerCase();
+  return !!c && (p.performances || []).some(x => (x.cup || '').trim().toLowerCase() === c && x.date === date);
+}
+function v21Render() {
+  const box = document.getElementById('v21Table');
+  if (!box || !v21On) return;
+  if (!players.length) { box.innerHTML = '<div class="empty"><h3>Aucun joueur</h3><p>Ajoute des joueurs dans l\'onglet Joueurs.</p></div>'; return; }
+  const ae = document.activeElement;
+  const keep = ae && ae.closest && ae.closest('#v21Table') ? (ae.id || (ae.dataset.pid ? (ae.classList.contains('v21-ca') ? 'v21-ca' : 'v21-pl') + '|' + ae.dataset.pid : null)) : null;
+  if (!v21Date) v21Date = todayISO();
+  const comps = v21Comps();
+  const rows = players.map(p => {
+    const color = COLORS.find(c => c.name === p.color) || COLORS[0];
+    const av = p.photo ? '<img src="' + escapeAttr(p.photo) + '" alt="" />' : escapeHtml((p.pseudo || '?').slice(0, 2));
+    const l = v21LastCup(p), d = v21Draft[p.id] || {};
+    return '<div class="v12-row v21-row" data-pid="' + escapeAttr(p.id) + '" style="--accent:' + color.val + '">' +
+      '<button type="button" class="v12-who" data-open="' + escapeAttr(p.id) + '" title="Ouvrir les données de ' + escapeAttr(p.pseudo) + '"><span class="v12-av" style="background:linear-gradient(135deg,' + color.val + ',var(--bg-3))">' + av + '</span><span class="v12-nm">' + escapeHtml(p.pseudo) + '</span></button>' +
+      '<span class="v12-last v21-last">' + (l
+        ? '<b title="' + escapeAttr(l.cup || '') + '">' + escapeHtml(l.cup || 'Cup') + (l.placement ? ' · ' + escapeHtml(v21PlaceTxt(l.placement)) : '') + '</b><small>' + escapeHtml(v12Ago(l.date)) + (Number(l.cash) ? ' · ' + v21Money(Number(l.cash)) : '') + '</small>'
+        : '<small>aucune cup</small>') + '</span>' +
+      '<input class="v12-in v21-pl" data-pid="' + escapeAttr(p.id) + '" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="Place" aria-label="Place de ' + escapeAttr(p.pseudo) + '" value="' + escapeAttr(d.pl || '') + '">' +
+      '<span class="v21-cashw"><input class="v12-in v21-ca" data-pid="' + escapeAttr(p.id) + '" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="0" aria-label="Gains de ' + escapeAttr(p.pseudo) + ' en euros" value="' + escapeAttr(d.ca || '') + '"><i aria-hidden="true">€</i></span>' +
+      '<span class="v12-dl v21-st" aria-live="polite"></span>' +
+    '</div>';
+  }).join('');
+  box.innerHTML =
+    '<div class="v21-top">' +
+      '<label class="v21-cup"><span>Cup</span><input id="v21CupName" list="v21Comps" autocomplete="off" enterkeyhint="next" placeholder="Nom de la cup (ex. Cash Cup EU)" value="' + escapeAttr(v21Cup) + '"></label>' +
+      '<datalist id="v21Comps">' + comps.slice(0, 40).map(c => '<option value="' + escapeAttr(c) + '">').join('') + '</datalist>' +
+      v21DateHtml('v21Date', v21Date) +
+    '</div>' +
+    (comps.length ? '<div class="v21-recent" aria-label="Cups récentes">' + comps.slice(0, 5).map(c => '<button type="button" data-cup="' + escapeAttr(c) + '"' + (c.toLowerCase() === v21Cup.trim().toLowerCase() ? ' class="on"' : '') + '>' + escapeHtml(c) + '</button>').join('') + '</div>' : '') +
+    '<div class="v12-thead v21-thead"><span>Joueur</span><span>Dernière cup</span><span>Place</span><span>Gains</span><span></span></div>' +
+    '<div class="v12-rows">' + rows + '</div>' +
+    '<div class="v12-foot v21-foot"><span class="v21-msg" id="v21Msg" aria-live="polite"></span>' +
+    '<span class="v12-sp"></span><button type="button" class="btn btn-ghost btn-sm" id="v21Clear">Vider</button>' +
+    '<button type="button" class="btn btn-primary btn-sm" id="v21Save">Tout enregistrer</button></div>';
+  box.querySelectorAll('.v21-row').forEach(v21RowState);
+  v21Count();
+  if (keep) {
+    let el = null;
+    if (keep.includes('|')) { const [c, pid] = keep.split('|'); el = box.querySelector('.' + c + '[data-pid="' + CSS.escape(pid) + '"]'); }
+    else el = document.getElementById(keep);
+    if (el) el.focus({ preventScroll: true });
+  }
+}
+function v21RowState(row) {
+  const p = players.find(x => x.id === row.dataset.pid);
+  const st = row.querySelector('.v21-st');
+  if (!p || !st) return;
+  const pl = row.querySelector('.v21-pl').value, ca = row.querySelector('.v21-ca').value;
+  const P = v21Place(pl), C = v21Cash(ca);
+  const badP = P === null, badC = C === null;
+  row.querySelector('.v21-pl').classList.toggle('v21-bad', badP);
+  row.querySelector('.v21-ca').classList.toggle('v21-bad', badC);
+  const filled = !!pl.trim() || !!ca.trim();
+  row.classList.toggle('bad', badP || badC);
+  row.classList.toggle('has', filled && !badP && !badC);
+  st.className = 'v12-dl v21-st';
+  if (!filled) { st.textContent = ''; return; }
+  if (badP) { st.textContent = 'place ?'; st.classList.add('err'); return; }
+  if (badC) { st.textContent = 'gains ?'; st.classList.add('err'); return; }
+  if (v21Dup(p, v21Cup, v21Date)) { st.textContent = 'déjà saisie'; st.classList.add('warn'); return; }
+  const n = Number(P);
+  if (n === 1) { st.textContent = 'Victoire'; st.classList.add('win'); }
+  else if (n && n <= 3) { st.textContent = 'Podium'; st.classList.add('up'); }
+  else if (n && n <= 10) { st.textContent = 'Top 10'; st.classList.add('up'); }
+  else st.textContent = C ? '+' + v21Money(C) : 'ok';
+}
+function v21Count() {
+  const box = document.getElementById('v21Table'); if (!box) return;
+  const ok = box.querySelectorAll('.v21-row.has').length, bad = box.querySelectorAll('.v21-row.bad').length;
+  const cupOk = !!v21Cup.trim();
+  const ci = document.getElementById('v21CupName');
+  if (ci) ci.classList.toggle('v21-bad', ok > 0 && !cupOk);
+  const b = document.getElementById('v21Save');
+  if (b) { b.disabled = !ok || !!bad || !cupOk; b.textContent = ok ? 'Tout enregistrer (' + ok + ')' : 'Tout enregistrer'; }
+  const m = document.getElementById('v21Msg');
+  if (m) {
+    let t = '', cls = 'v21-msg';
+    if (ok && !cupOk) { t = 'Indique le nom de la cup'; cls += ' err'; }
+    else if (bad) { t = 'Corrige les cases en rouge'; cls += ' err'; }
+    else if (ok) {
+      const tot = [...box.querySelectorAll('.v21-row.has .v21-ca')].reduce((s, i) => s + (Number(v21Cash(i.value)) || 0), 0);
+      t = (cupOk ? v21Cup.trim() + ' · ' : '') + formatDateShort(v21Date) + (tot ? ' · ' + v21Money(tot) + ' de gains' : '');
+    }
+    m.textContent = t; m.className = cls;
+  }
+}
+function v21SetDate(d) {
+  v21Date = d || todayISO();
+  v21DatePaint(document.querySelector('#v21Table .v21-dates'), v21Date);
+  document.querySelectorAll('#v21Table .v21-row').forEach(v21RowState);
+  v21Count();
+}
+function v21Input(e) {
+  const t = e.target;
+  if (t.id === 'v21CupName') {
+    v21Cup = t.value;
+    document.querySelectorAll('#v21Table .v21-recent button').forEach(b => b.classList.toggle('on', b.dataset.cup.toLowerCase() === v21Cup.trim().toLowerCase()));
+    document.querySelectorAll('#v21Table .v21-row').forEach(v21RowState);
+    v21Count();
+    return;
+  }
+  const pid = t.dataset && t.dataset.pid; if (!pid) return;
+  const d = v21Draft[pid] || (v21Draft[pid] = {});
+  if (t.classList.contains('v21-pl')) d.pl = t.value; else if (t.classList.contains('v21-ca')) d.ca = t.value;
+  if (!d.pl && !d.ca) delete v21Draft[pid];
+  v21RowState(t.closest('.v21-row'));
+  v21Count();
+}
+function v21Key(e) {
+  const t = e.target;
+  if (e.key !== 'Enter' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  if (t.id === 'v21CupName') {
+    if (e.key === 'Enter') { e.preventDefault(); const f = document.querySelector('#v21Table .v21-pl'); if (f) f.focus(); }
+    return;
+  }
+  if (!t.classList || !t.classList.contains('v12-in')) return;
+  const all = [...document.querySelectorAll('#v21Table .v21-row .v12-in')], i = all.indexOf(t);
+  const col = t.classList.contains('v21-pl') ? '.v21-pl' : '.v21-ca';
+  const same = [...document.querySelectorAll('#v21Table ' + col)], j = same.indexOf(t);
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (e.metaKey || e.ctrlKey) { v21Save(); return; }
+    const nx = all[i + 1];
+    if (nx) nx.focus(); else { const b = document.getElementById('v21Save'); if (b && !b.disabled) b.focus(); }
+  } else if (e.key === 'ArrowDown' && same[j + 1]) { e.preventDefault(); same[j + 1].focus(); }
+  else if (e.key === 'ArrowUp' && same[j - 1]) { e.preventDefault(); same[j - 1].focus(); }
+}
+function v21Click(e) {
+  const t = e.target;
+  const db = t.closest('.v21-dates button[data-d]');
+  if (db) { v21SetDate(v21DayOf(db.dataset.d)); return; }
+  const cal = t.closest('.v21-cal');
+  if (cal && t.tagName !== 'INPUT') { e.preventDefault(); v21OpenPicker(cal.querySelector('input')); return; }
+  const rc = t.closest('.v21-recent button[data-cup]');
+  if (rc) {
+    v21Cup = rc.dataset.cup;
+    const ci = document.getElementById('v21CupName'); if (ci) ci.value = v21Cup;
+    document.querySelectorAll('#v21Table .v21-recent button').forEach(b => b.classList.toggle('on', b === rc));
+    document.querySelectorAll('#v21Table .v21-row').forEach(v21RowState);
+    v21Count();
+    const f = document.querySelector('#v21Table .v21-pl'); if (f && matchMedia('(pointer:fine)').matches) f.focus();
+    return;
+  }
+  if (t.closest('#v21Save')) { v21Save(); return; }
+  if (t.closest('#v21Clear')) { Object.keys(v21Draft).forEach(k => delete v21Draft[k]); v21Render(); return; }
+  const n = t.closest('[data-open]'); if (n) openDataModal(n.dataset.open);
+}
+let v21Saving = false;
+async function v21Save() {
+  if (v21Saving) return;
+  const box = document.getElementById('v21Table'); if (!box) return;
+  const rows = [...box.querySelectorAll('.v21-row.has')];
+  const cup = v21Cup.trim();
+  if (!rows.length || box.querySelector('.v21-row.bad') || !cup) return;
+  v21Saving = true;
+  const date = v21Date || todayISO();
+  const added = [];
+  let wins = 0, cashTot = 0;
+  try {
+    for (const row of rows) {
+      const p = players.find(x => x.id === row.dataset.pid); if (!p) continue;
+      const P = v21Place(row.querySelector('.v21-pl').value), C = v21Cash(row.querySelector('.v21-ca').value);
+      if (P === null || C === null) continue;
+      if (!p.performances) p.performances = [];
+      const perf = { id: genId('perf'), cup, placement: P, cash: C === '' ? '' : String(C), date };
+      p.performances.push(perf);
+      await savePlayerKey(p);
+      added.push({ p, id: perf.id });
+      if (P === '1') wins++;
+      cashTot += Number(C) || 0;
+      delete v21Draft[p.id];
+      try { await logActivity('add', 'performance', { name: p.pseudo, cup }); } catch (e) {}
+    }
+    await addCompetition(cup);
+  } catch (err) { showToast(err.message, 'error'); }
+  v21Saving = false;
+  if (!added.length) return;
+  pushUndo(added.length + ' résultats de cup saisis au tableau', async () => {
+    for (const a of added) { a.p.performances = (a.p.performances || []).filter(x => x.id !== a.id); await savePlayerKey(a.p); }
+    renderDashboard(); updateNotifications(); renderDataGrid();
+  });
+  renderDashboard(); updateNotifications(); renderDataGrid();
+  added.forEach(a => {
+    const row = document.querySelector('#v21Table .v21-row[data-pid="' + CSS.escape(a.p.id) + '"]');
+    if (row) { row.classList.remove('v12-ok'); void row.offsetWidth; row.classList.add('v12-ok'); }
+  });
+  const n = added.length;
+  const msg = cup + ' · ' + formatDateShort(date) + (cashTot ? ' · ' + v21Money(cashTot) + ' de gains' : '') + (wins ? ' · ' + (wins > 1 ? wins + ' victoires' : 'une victoire') + ' !' : '');
+  showToast(msg, wins ? 'celebrate' : 'success', {
+    title: n + ' résultat' + (n > 1 ? 's' : '') + ' enregistré' + (n > 1 ? 's' : ''),
+    action: { label: 'Annuler', onClick: () => undoLast() }
+  });
+}
+
+/* ---------- Même choix de date dans le tableau des PR ---------- */
+const _v21RenderTable = v12RenderTable;
+v12RenderTable = function() {
+  const r = _v21RenderTable.apply(this, arguments);
+  try {
+    const inp = document.getElementById('v12Date');
+    const lab = inp && inp.closest('.v12-date');
+    if (lab && !lab.parentNode.querySelector('.v21-dates')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'v12-date v21-date12';
+      wrap.innerHTML = '<span>Date</span>' + v21DateHtml('v12Date', v12Date || todayISO());
+      lab.replaceWith(wrap);
+      const g = wrap.querySelector('.v21-dates');
+      g.addEventListener('click', e => {
+        const b = e.target.closest('button[data-d]');
+        if (b) { v12Date = v21DayOf(b.dataset.d); v21DatePaint(g, v12Date); return; }
+        const cal = e.target.closest('.v21-cal');
+        if (cal && e.target.tagName !== 'INPUT') { e.preventDefault(); v21OpenPicker(cal.querySelector('input')); }
+      });
+      g.addEventListener('change', e => { if (e.target.id === 'v12Date') { v12Date = e.target.value || todayISO(); v21DatePaint(g, v12Date); } });
+    }
+  } catch (e) { console.error(e); }
+  return r;
+};
+
+const _v21RenderDataGrid = renderDataGrid;
+renderDataGrid = function() {
+  const r = _v21RenderDataGrid.apply(this, arguments);
+  try { v21BarMount(); if (v21On) { v12ApplyMode(); } } catch (e) { console.error(e); }
+  return r;
+};
+try { v21BarMount(); if (v21On) v12ApplyMode(); } catch (e) {}
 
 /* ============================================================
    INIT
