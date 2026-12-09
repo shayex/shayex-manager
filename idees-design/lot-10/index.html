@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idées lot 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday : un nouveau catalogue d'idées à tester, dans l'univers du site Shayex
+   IDEA le book de propositions d'un studio : chaque idée est une carte vivante qu'on manipule et qu'on coche
+   PICTURE la démo de chaque carte : tableau du roster, joueur suivant, ligne modifiable, faute de frappe, nombres parlés, dates, placement, week-end de cups, courbe reliée, mois, filtres, valeur qui vole, pavé, export
+   COLOUR le thème du site : fond nuit #07070b, cartes bg-2/bg-1, violet #a259ff, rose #ff3ea5, cyan, vert, orange
+   TYPE Inter partout, comme le site
+   LAYOUT titre et filtres en haut, grille de cartes en colonnes automatiques, barre de sélection fixe en bas ; une colonne sur mobile */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f9,#07070b);--b1:light-dark(#ffffff,#0d0d14);--b2:light-dark(#fbfaff,#14141d);--b3:light-dark(#eeecf6,#1c1c28);
+--line:light-dark(rgba(20,20,40,.10),rgba(255,255,255,.08));--line2:light-dark(rgba(20,20,40,.18),rgba(255,255,255,.16));
+--ink:light-dark(#14141d,#f3f3f7);--dim:light-dark(#55556a,#9a9aab);--mute:light-dark(#7a7a8e,#6f6f82);
+--pu:light-dark(#7c3aed,#a259ff);--pk:light-dark(#db2777,#ff3ea5);--cy:light-dark(#0891b2,#22d3ee);--or:light-dark(#ea580c,#ff8a3d);--gr:light-dark(#16a34a,#39ff84);--rd:light-dark(#dc2626,#ff5252);--ye:light-dark(#ca8a04,#ffd23d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60vw 50vh at 10% -10%,color-mix(in srgb,var(--pu) 18%,transparent),transparent 70%),radial-gradient(50vw 45vh at 100% 10%,color-mix(in srgb,var(--cy) 10%,transparent),transparent 70%)}
+main{position:relative;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 120px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0}
+p{margin:0}
+.lead{color:var(--dim);max-width:64ch}
+.top{margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{font:inherit;font-size:14px;font-weight:500;padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line2);background:var(--b2);color:var(--dim);cursor:pointer}
+.chip b{font-weight:600;color:var(--mute);margin-left:4px}
+.chip.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.chip.on b{color:#fff;opacity:.8}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--b2),var(--b1));overflow:hidden;transition:border-color .25s}
+.card:hover{border-color:var(--line2)}
+.card.sel{border-color:color-mix(in srgb,var(--pk) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--pk) 40%,transparent),0 0 30px color-mix(in srgb,var(--pk) 14%,transparent)}
+.card[hidden]{display:none}
+.demo{position:relative;height:210px;border-bottom:1px solid var(--line);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--pu) 10%,var(--b1)),var(--b1));overflow:hidden;display:grid;place-items:center;padding:14px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.num{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:9px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
+.eff{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.body p{color:var(--dim);font-size:14.5px}
+.why{font-size:13.5px;color:var(--mute)}
+.why b{color:var(--ink);font-weight:600}
+.pick{font:inherit;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--b3);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.pick svg{width:16px;height:16px}
+.pick .ck{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s}
+.sel .pick{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.sel .pick .ck{stroke-dashoffset:0}
+.mini{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;min-height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--b2);color:var(--ink);cursor:pointer}
+.mini.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--b3);border:1px solid var(--line)}
+.seg button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;min-height:32px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}
+.seg button.on{color:var(--ink);background:var(--b1);box-shadow:0 0 0 1px var(--line2)}
+.w{width:100%;max-width:290px}
+.small{font-size:12px;color:var(--mute)}
+
+/* 112 tableau de saisie */
+.rg10{display:grid;gap:4px;font-size:12px}
+.rg10 .rw{display:grid;grid-template-columns:1fr 54px 70px 44px;gap:6px;align-items:center;padding:3px 6px;border-radius:9px;transition:background .5s}
+.rg10 .rw.hd{color:var(--mute);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding-bottom:0}
+.rg10 .rw .nm{display:flex;align-items:center;gap:6px;font-weight:600}
+.rg10 .av{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk));flex:none}
+.rg10 .ls{color:var(--dim);font-variant-numeric:tabular-nums}
+.rg10 input{font:inherit;font-size:12.5px;width:100%;padding:4px 6px;height:28px;border-radius:7px;border:1px solid var(--line2);background:var(--b2);color:var(--ink);font-variant-numeric:tabular-nums}
+.rg10 .dl{font-weight:600;font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right}
+.rg10 .dl.up{color:var(--gr)}.rg10 .dl.dn{color:var(--rd)}
+.rg10 .rw.ok{background:color-mix(in srgb,var(--gr) 14%,transparent)}
+.rg10 #rgB{justify-self:end;margin-top:4px}
+.rg10 #rgB:disabled{opacity:.45;cursor:default}
+
+/* 113 joueur suivant */
+.ns10{display:grid;gap:8px;font-size:12px}
+.ns10 .nv{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:6px}
+.ns10 .ar{font:inherit;font-size:20px;line-height:1;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--b2);color:var(--ink);cursor:pointer}
+.ns10 .vp{overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--b2)}
+.ns10 .pl{display:flex;align-items:center;gap:9px;padding:8px 10px}
+.ns10 .pl.in-r{animation:ns10r .38s cubic-bezier(.3,1.2,.5,1)}.ns10 .pl.in-l{animation:ns10l .38s cubic-bezier(.3,1.2,.5,1)}
+@keyframes ns10r{from{transform:translateX(60%);opacity:0}}@keyframes ns10l{from{transform:translateX(-60%);opacity:0}}
+.ns10 .pl .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pu),var(--cy));flex:none}
+.ns10 .pl b{display:block;font-size:13.5px}
+.ns10 .pl span{color:var(--dim);font-variant-numeric:tabular-nums}
+.ns10 .dt{display:flex;justify-content:center;gap:5px}
+.ns10 .dt i{width:6px;height:6px;border-radius:50%;background:var(--line2);transition:background .3s,width .3s}
+.ns10 .dt i.on{width:16px;border-radius:9px;background:var(--pk)}
+.ns10 .dt i.ok{background:var(--gr)}
+.ns10 .fm{display:flex;gap:6px;margin:0}
+.ns10 input{font:inherit;font-size:13px;flex:1;width:0;padding:6px 9px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--b2);color:var(--ink)}
+.ns10 .fm .mini{white-space:nowrap;font-size:12px}
+
+/* 114 modifier en place */
+.ip10{display:grid;gap:6px;font-size:12px}
+.ip10 ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ip10 li{display:grid;grid-template-columns:62px 82px 1fr;align-items:center;gap:8px;padding:6px 9px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--b2);transition:background .8s,border-color .8s}
+.ip10 li .d{color:var(--mute)}
+.ip10 li .n{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ip10 .v{font:inherit;font-weight:700;font-size:13px;text-align:left;padding:3px 6px;margin:-3px -6px;border:1px dashed transparent;border-radius:7px;background:none;color:var(--ink);cursor:text;font-variant-numeric:tabular-nums}
+.ip10 .v:hover{border-color:var(--line2)}
+.ip10 li input{font:inherit;font-weight:700;font-size:13px;width:82px;height:26px;padding:2px 6px;margin:-3px -6px;border-radius:7px;border:1px solid var(--cy);background:var(--b1);color:var(--ink)}
+.ip10 li.ok{background:color-mix(in srgb,var(--gr) 16%,var(--b2));border-color:color-mix(in srgb,var(--gr) 50%,transparent);transition:none}
+.ip10 .st{min-height:17px;font-size:11.5px;color:var(--gr)}
+
+/* 115 faute de frappe */
+.ft10{display:grid;gap:7px;font-size:12px}
+.ft10 .ln{display:flex;justify-content:space-between;color:var(--dim)}
+.ft10 .ln b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ft10 input{font:inherit;font-size:15px;font-weight:600;padding:6px 10px;height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--b2);color:var(--ink);transition:border-color .25s}
+.ft10 input.bad{border-color:var(--or)}
+.ft10 .wa{min-height:64px}
+.ft10 .bx{display:grid;gap:6px;padding:8px 10px;border-radius:11px;border:1px solid color-mix(in srgb,var(--or) 45%,transparent);background:color-mix(in srgb,var(--or) 9%,var(--b2));animation:ft10 .35s cubic-bezier(.3,1.2,.5,1)}
+.ft10 .bx p{color:var(--ink)}.ft10 .bx p b{color:var(--or)}
+.ft10 .bx div{display:flex;gap:6px}
+.ft10 .bx .mini{padding:4px 10px;min-height:28px;font-size:11.5px}
+.ft10 .gd{color:var(--gr);font-weight:600;padding:8px 2px}
+@keyframes ft10{from{transform:translateY(-6px);opacity:0}}
+
+/* 116 nombres parlés */
+.np10{display:grid;gap:8px;font-size:12px}
+.np10 input{font:inherit;font-size:16px;font-weight:600;padding:6px 10px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--b2);color:var(--ink)}
+.np10 .rs{display:flex;align-items:baseline;gap:8px;color:var(--mute);font-size:15px}
+.np10 .rs b{font-size:28px;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.np10 .rs b.no{font-size:14px;color:var(--mute);font-weight:500}
+.np10 .rs b.pop{animation:np10 .3s ease-out}
+@keyframes np10{from{transform:translateY(4px);opacity:.3}}
+.np10 .ex{display:flex;gap:5px;flex-wrap:wrap}
+.np10 .ex button{font:inherit;font-size:11.5px;padding:3px 9px;min-height:28px;border-radius:99px;border:1px solid var(--line2);background:var(--b2);color:var(--dim);cursor:pointer}
+
+/* 117 dates en un tap */
+.dt10{display:grid;gap:9px;font-size:12px}
+.dt10 .fd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 11px;border-radius:11px;border:1px solid var(--line2);background:var(--b2);color:var(--dim)}
+.dt10 .fd b{color:var(--ink);font-size:14px}
+.dt10 .fd b.pop{animation:np10 .3s ease-out}
+.dt10 .qk{display:flex;gap:5px;flex-wrap:wrap}
+.dt10 .qk button{font:inherit;font-size:12px;font-weight:500;padding:5px 10px;min-height:32px;border-radius:99px;border:1px solid var(--line2);background:var(--b2);color:var(--dim);cursor:pointer}
+.dt10 .qk button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.dt10 .qk button.lst{border-style:dashed}
+
+/* 118 placement en un tap */
+.pl10{display:grid;gap:8px;font-size:12px}
+.pl10 .seg{justify-self:start}
+.pl10 .pc{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pl10 .pc button{font:inherit;font-size:12px;font-weight:600;padding:4px;min-height:32px;border-radius:9px;border:1px solid var(--line2);background:var(--b2);color:var(--ink);cursor:pointer;transition:transform .15s}
+.pl10 .pc button:active{transform:scale(.94)}
+.pl10 .pc button.on{border-color:var(--ye);background:color-mix(in srgb,var(--ye) 14%,var(--b2))}
+.pl10 .ca{display:flex;align-items:baseline;gap:8px;color:var(--dim)}
+.pl10 .ca b{font-size:22px;color:var(--gr);font-variant-numeric:tabular-nums}
+
+/* 119 week-end de cups */
+.wk10{display:grid;gap:6px;font-size:11.5px}
+.wk10 ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;min-height:128px;align-content:start}
+.wk10 li{display:grid;grid-template-columns:44px 1fr 34px 54px;gap:6px;align-items:center;padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--b2);animation:ft10 .3s cubic-bezier(.3,1.2,.5,1)}
+.wk10 li .d{color:var(--mute)}.wk10 li .c{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk10 li .m{text-align:right;color:var(--gr);font-variant-numeric:tabular-nums}
+.wk10 li.ok{border-color:color-mix(in srgb,var(--gr) 50%,transparent);background:color-mix(in srgb,var(--gr) 10%,var(--b2))}
+.wk10 li .e{color:var(--mute);font-style:italic;grid-column:1/-1}
+.wk10 .ft{display:flex;align-items:center;gap:6px}
+.wk10 .ft .small{flex:1}
+.wk10 .ft .mini{padding:5px 10px;min-height:30px;font-size:12px}
+.wk10 .ft .mini:disabled{opacity:.45;cursor:default}
+
+/* 120 courbe reliée */
+.cv10{display:grid;gap:6px;font-size:11.5px}
+.cv10 svg{width:100%;height:78px;overflow:visible}
+.cv10 svg .ar{fill:url(#cvG)}
+.cv10 svg .li{fill:none;stroke:var(--pu);stroke-width:2;stroke-linejoin:round}
+.cv10 svg circle{fill:var(--b1);stroke:var(--pu);stroke-width:2;cursor:pointer;transition:r .2s}
+.cv10 svg circle.on{fill:var(--pk);stroke:var(--pk);r:6}
+.cv10 svg .hit{fill:transparent;stroke:none}
+.cv10 ul{list-style:none;margin:0;padding:0;height:90px;overflow:auto;display:grid;gap:3px;align-content:start;scroll-behavior:smooth}
+.cv10 li{display:grid;grid-template-columns:56px 52px 1fr;gap:6px;padding:4px 8px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:background .25s,border-color .25s}
+.cv10 li .d{color:var(--mute)}.cv10 li b{font-variant-numeric:tabular-nums}
+.cv10 li .x{text-align:right;font-weight:600}.cv10 li .x.up{color:var(--gr)}.cv10 li .x.dn{color:var(--rd)}
+.cv10 li.on{border-color:color-mix(in srgb,var(--pk) 55%,transparent);background:color-mix(in srgb,var(--pk) 10%,var(--b2))}
+
+/* 121 historique par mois */
+.hm10{display:grid;gap:5px;font-size:12px;align-content:start;height:182px;overflow:auto}
+.hm10 .mh{font:inherit;font-size:12px;display:flex;align-items:center;gap:7px;width:100%;padding:6px 9px;min-height:34px;border-radius:10px;border:1px solid var(--line);background:var(--b2);color:var(--ink);cursor:pointer;text-align:left}
+.hm10 .mh .cv{transition:transform .3s;color:var(--mute)}
+.hm10 .mh[aria-expanded=true] .cv{transform:rotate(90deg)}
+.hm10 .mh b{flex:1}
+.hm10 .mh .g{font-weight:700;font-variant-numeric:tabular-nums}
+.hm10 .up{color:var(--gr)}.hm10 .dn{color:var(--rd)}
+.hm10 .mb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.hm10 .mb.op{grid-template-rows:1fr}
+.hm10 .mb>div{overflow:hidden}
+.hm10 .r{display:grid;grid-template-columns:48px 1fr 50px;gap:6px;padding:3px 10px 3px 26px;color:var(--dim)}
+.hm10 .r b{color:var(--ink);font-variant-numeric:tabular-nums}
+.hm10 .r .x{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 122 filtres cups */
+.fc10{display:grid;gap:6px;font-size:11.5px}
+.fc10 .fl{display:flex;gap:4px;flex-wrap:wrap}
+.fc10 .fl button{font:inherit;font-size:11.5px;font-weight:500;padding:3px 9px;min-height:28px;border-radius:99px;border:1px solid var(--line2);background:var(--b2);color:var(--dim);cursor:pointer}
+.fc10 .fl button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.fc10 .sm{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.fc10 .sm div{padding:4px 6px;border-radius:8px;background:var(--b3);display:grid}
+.fc10 .sm b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.fc10 .sm span{color:var(--mute);font-size:10px}
+.fc10 ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;height:82px;overflow:hidden;align-content:start}
+.fc10 li{display:grid;grid-template-columns:44px 1fr 32px 50px;gap:6px;padding:3px 8px;border-radius:8px;background:var(--b2);border:1px solid var(--line)}
+.fc10 li .d{color:var(--mute)}.fc10 li .m{text-align:right;color:var(--gr);font-variant-numeric:tabular-nums}
+
+/* 123 valeur qui file */
+.fl10{display:grid;gap:7px;font-size:12px}
+.fl10 .fm{display:flex;gap:6px}
+.fl10 input{font:inherit;font-size:14px;font-weight:600;flex:1;width:0;padding:6px 10px;height:36px;border-radius:10px;border:1px solid var(--line2);background:var(--b2);color:var(--ink);font-variant-numeric:tabular-nums}
+.fl10 ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;height:108px;overflow:hidden;align-content:start}
+.fl10 li{display:grid;grid-template-columns:60px 1fr 50px;gap:6px;align-items:center;padding:5px 9px;border-radius:9px;border:1px solid var(--line);background:var(--b2)}
+.fl10 li .d{color:var(--mute)}.fl10 li b{font-variant-numeric:tabular-nums}
+.fl10 li .x{text-align:right;color:var(--gr);font-weight:600}
+.fl10 li.nw{visibility:hidden}
+.fl10 li.gl{border-color:color-mix(in srgb,var(--cy) 60%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--cy) 30%,transparent);transition:none}
+.fl10 li.fd{transition:border-color 1s,box-shadow 1s}
+.fl10-fly{position:fixed;z-index:50;font:600 14px Inter,system-ui,sans-serif;color:var(--cy);pointer-events:none;text-shadow:0 0 12px color-mix(in srgb,var(--cy) 70%,transparent);font-variant-numeric:tabular-nums}
+
+/* 124 pavé géant */
+.pd10{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;width:100%;max-width:300px;font-size:12px}
+.pd10 .sc{display:grid;gap:2px;padding:10px;border-radius:12px;background:var(--b2);border:1px solid var(--line2);min-height:76px;align-content:center}
+.pd10 .sc b{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pd10 .sc b.ok{color:var(--gr)}
+.pd10 .sc span{font-weight:600;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.pd10 .sc span.up{color:var(--gr)}.pd10 .sc span.dn{color:var(--rd)}
+.pd10 .ky{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pd10 .ky button{font:inherit;font-size:17px;font-weight:600;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--b2);color:var(--ink);cursor:pointer;transition:transform .1s,background .2s}
+.pd10 .ky button:active{transform:scale(.92);background:var(--b3)}
+.pd10 .ky button.vk{color:#fff;border:0;background:linear-gradient(135deg,var(--gr),var(--cy))}
+
+/* 125 export */
+.ex10{display:grid;gap:6px;font-size:11.5px}
+.ex10 .op{display:flex;gap:6px;flex-wrap:wrap}
+.ex10 .op .seg button{padding:4px 9px;min-height:28px;font-size:11.5px}
+.ex10 pre{margin:0;height:88px;overflow:hidden;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--b3);color:var(--dim);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.ex10 pre b{color:var(--ink);font-weight:600}
+.ex10 .ft{display:flex;align-items:center;gap:8px}
+.ex10 .ft .small{flex:1;color:var(--gr)}
+
+/* barre de sélection */
+.selbar{position:fixed;left:50%;bottom:16px;z-index:20;transform:translate(-50%,150%);transition:transform .45s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;width:min(760px,calc(100% - 24px));padding:10px 12px 10px 16px;border-radius:18px;background:color-mix(in srgb,var(--b1) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.selbar.on{transform:translate(-50%,0)}
+.selbar p{font-size:14px;flex:1 1 220px}
+.selbar p b{color:var(--pk)}
+.go{font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:10px 16px;border-radius:12px;border:0;color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk));cursor:pointer}
+.ghost{font:inherit;font-size:14px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--dim);cursor:pointer}
+.copied{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);padding:10px 14px;border-radius:12px;background:var(--b1);border:1px solid var(--gr);font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:21;max-width:calc(100% - 24px)}
+.copied.on{opacity:1}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.demo{height:220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Lot 10 : l'onglet Données</h1>
+    <p class="lead">14 idées pour saisir plus vite, se tromper moins et mieux lire l'historique. Chaque carte se manipule : remplis le tableau du roster, tape « 13k2 », modifie une ligne, filtre les cups. Coche celles qui te plaisent, puis copie ta sélection et colle-la dans la conversation.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrer les idées" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Les noms, chiffres et dates des démos sont des exemples. Les idées 55 (import par copier-coller), 77 (saisie express sur les cartes) et 82 (fraîcheur des données) des lots précédents touchent aussi cet onglet et restent disponibles.</p>
+</main>
+
+<div class="selbar" id="selbar" role="region" aria-label="Ma sélection">
+  <p id="seltext"></p>
+  <button type="button" class="ghost" id="clear">Tout retirer</button>
+  <button type="button" class="go" id="copy">Copier ma sélection</button>
+</div>
+<div class="copied" id="copied" role="status"></div>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const nf = v => new Intl.NumberFormat('fr-FR').format(Math.round(v));
+const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+const IDEAS = [
+  { n: 112, t: `Tableau de saisie pour tout le roster`, cat: ['ergo', 'feature'], eff: 'Moyen',
+    d: `Un mode « tableau » dans l'onglet Données : une ligne par joueur, son dernier PR et une case pour le nouveau. Tu passes d'une case à l'autre avec Tab, l'écart s'affiche en vert ou en rouge, puis un seul bouton enregistre tout.`,
+    w: `mettre à jour tout le roster en une minute après les cups du week-end.`,
+    demo: `<div class="rg10 w"><div class="rw hd"><span>Joueur</span><span>Dernier</span><span>Nouveau</span><span></span></div><div id="rgL"></div><button type="button" class="mini on" id="rgB" disabled>Tout enregistrer</button></div>` },
+  { n: 113, t: `Joueur suivant sans fermer la fenêtre`, cat: ['ergo', 'motion'], eff: 'Petit',
+    d: `Dans la fenêtre Données, des flèches ‹ › (ou un glissement sur téléphone) passent au joueur précédent ou suivant. « Enregistrer et suivant » valide le PR et glisse directement vers le joueur d'après.`,
+    w: `plus besoin de fermer et rouvrir une fiche pour chaque joueur.`,
+    demo: `<div class="ns10 w"><div class="nv"><button type="button" class="ar" id="nsP" aria-label="Joueur précédent">‹</button><div class="vp"><div class="pl" id="nsC"></div></div><button type="button" class="ar" id="nsN" aria-label="Joueur suivant">›</button></div><div class="dt" id="nsD"></div><form class="fm" id="nsF"><input id="nsI" inputmode="numeric" placeholder="Nouveau PR" aria-label="Nouveau PR" autocomplete="off"><button class="mini on">Valider, suivant ↵</button></form></div>` },
+  { n: 114, t: `Modifier une ligne directement dans l'historique`, cat: ['ergo'], eff: 'Petit',
+    d: `Un clic sur une valeur de l'historique la transforme en champ. Entrée enregistre, Échap annule, et la ligne s'illumine une seconde pour confirmer. Plus besoin du bouton crayon qui remonte dans le formulaire.`,
+    w: `corriger une erreur en deux secondes, là où elle est.`,
+    demo: `<div class="ip10 w"><p class="small">Clique sur un PR pour le modifier</p><ul id="ipL"></ul><p class="st" id="ipS" role="status"></p></div>` },
+  { n: 115, t: `Alerte de faute de frappe`, cat: ['feature'], eff: 'Petit',
+    d: `Si le PR tapé s'éloigne beaucoup du précédent (un zéro oublié, un chiffre en trop) ou si une cup existe déjà à la même date, un avertissement propose la correction probable avant d'enregistrer.`,
+    w: `des courbes propres, sans pic absurde à cause d'une erreur de saisie.`,
+    demo: `<div class="ft10 w"><div class="ln"><span>Dernier PR · Nyxen</span><b>13 020</b></div><input id="ftI" inputmode="numeric" value="1320" aria-label="Nouveau PR" autocomplete="off"><div class="wa" id="ftW" role="status"></div></div>` },
+  { n: 116, t: `Nombres tapés comme on les dit`, cat: ['ergo'], eff: 'Petit',
+    d: `Les champs PR et gains comprennent « 13k2 », « 1,5k » ou « 13 200 € » et affichent tout de suite le nombre reconnu, espacé proprement. Plus de zéros à compter.`,
+    w: `taper vite sur téléphone sans se tromper de zéro.`,
+    demo: `<div class="np10 w"><input id="npI" value="13k2" aria-label="Valeur tapée" autocomplete="off"><div class="rs"><span>=</span><b id="npR"></b></div><div class="ex" id="npX"></div></div>` },
+  { n: 117, t: `Dates en un tap`, cat: ['ergo', 'design'], eff: 'Petit',
+    d: `Sous chaque champ date, des raccourcis : Aujourd'hui, Hier, Samedi, Dimanche. Le site retient la dernière date utilisée, pratique pour saisir plusieurs cups du même jour. Le calendrier reste là pour les autres dates.`,
+    w: `fini le calendrier à ouvrir pour chaque saisie.`,
+    demo: `<div class="dt10 w"><div class="fd"><span>Date de la cup</span><b id="dtV"></b></div><div class="qk" id="dtQ"></div><p class="small" id="dtH"></p></div>` },
+  { n: 118, t: `Placement en un tap, gains remplis seuls`, cat: ['ergo', 'feature'], eff: 'Moyen',
+    d: `Tu choisis la compétition puis le placement avec des boutons (1er, 2e, 3e, Top 10…). Les gains se remplissent selon le barème de la compétition, que le site apprend de tes saisies précédentes. Tu peux toujours corriger.`,
+    w: `une cup saisie en trois taps, sans chercher combien rapportait la 4e place.`,
+    demo: `<div class="pl10 w"><div class="seg" id="plC"><button type="button" class="on" data-c="0">Cash Cup</button><button type="button" data-c="1">FNCS</button><button type="button" data-c="2">Solo</button></div><div class="pc" id="plP"></div><div class="ca"><span>Gains</span><b id="plV">—</b><span class="small" id="plN"></span></div></div>` },
+  { n: 119, t: `Tout un week-end de cups d'un coup`, cat: ['feature'], eff: 'Moyen',
+    d: `Une saisie en lot : tu ajoutes plusieurs lignes (date, cup, place, gains) qui reprennent les valeurs de la ligne d'avant, tu vois le total, puis tu enregistres tout en une fois.`,
+    w: `rattraper quatre cups en une seule fois.`,
+    demo: `<div class="wk10 w"><ul id="wkL"></ul><div class="ft"><span class="small" id="wkT"></span><button type="button" class="mini" id="wkA">+ Ligne</button><button type="button" class="mini on" id="wkS" disabled>Enregistrer</button></div></div>` },
+  { n: 120, t: `Courbe du PR reliée à l'historique`, cat: ['design', 'feature'], eff: 'Moyen',
+    d: `En haut de la fenêtre Données, la courbe du joueur. Un clic sur un point surligne la ligne de l'historique correspondante, et l'inverse. On voit tout de suite quelle saisie a fait chuter la courbe.`,
+    w: `comprendre une hausse ou une chute sans quitter la fenêtre.`,
+    demo: `<div class="cv10 w"><svg viewBox="0 0 280 78" id="cvS" aria-hidden="true"></svg><ul id="cvL"></ul></div>` },
+  { n: 121, t: `Historique rangé par mois`, cat: ['design', 'motion'], eff: 'Petit',
+    d: `L'historique PR se regroupe par mois avec la progression du mois en en-tête. Chaque ligne montre l'écart avec la précédente. Les mois anciens sont repliés et s'ouvrent d'un clic.`,
+    w: `une liste qui reste lisible même après une saison entière de saisies.`,
+    demo: `<div class="hm10 w" id="hm10"></div>` },
+  { n: 122, t: `Filtres et totaux sur les cups`, cat: ['feature', 'design'], eff: 'Petit',
+    d: `Au-dessus de l'historique des cups, des filtres par compétition. Une ligne de chiffres suit le filtre : nombre de cups, gains, meilleure place, place moyenne.`,
+    w: `répondre en un clic à « combien il a gagné en Cash Cup ? ».`,
+    demo: `<div class="fc10 w"><div class="fl" id="fcF"></div><div class="sm" id="fcS"></div><ul id="fcL"></ul></div>` },
+  { n: 123, t: `La valeur file dans l'historique`, cat: ['motion'], eff: 'Petit',
+    d: `À l'enregistrement, le nombre tapé quitte le champ et vole jusqu'en haut de l'historique. Les lignes descendent pour lui faire de la place et la nouvelle ligne brille un instant.`,
+    w: `voir que la saisie est bien partie au bon endroit.`,
+    demo: `<div class="fl10 w"><div class="fm"><input id="flI" inputmode="numeric" value="13 240" aria-label="Nouveau PR" autocomplete="off"><button type="button" class="mini on" id="flB">Enregistrer</button></div><ul id="flL"></ul></div>` },
+  { n: 124, t: `Pavé numérique géant sur téléphone`, cat: ['design', 'ergo'], eff: 'Moyen',
+    d: `Sur téléphone, toucher le champ PR ouvre un grand pavé intégré à la fenêtre : grosses touches, nombre affiché en grand avec l'écart en direct, et une touche ✓ pour enregistrer. Rien ne saute quand le clavier du téléphone apparaît.`,
+    w: `saisir au pouce, d'une main, sans viser de petites touches.`,
+    demo: `<div class="pd10"><div class="sc"><b id="pdV"></b><span id="pdD"></span></div><div class="ky" id="pdK"></div></div>` },
+  { n: 125, t: `Export vers un tableur`, cat: ['feature'], eff: 'Petit',
+    d: `Un bouton exporte les PR et les cups (d'un joueur ou de tout le roster) en fichier CSV ou en copie prête à coller dans Google Sheets ou Excel.`,
+    w: `faire tes propres calculs ou envoyer les chiffres à une orga.`,
+    demo: `<div class="ex10 w"><div class="op"><div class="seg" id="exW"><button type="button" class="on" data-v="0">PR</button><button type="button" data-v="1">Cups</button></div><div class="seg" id="exP"><button type="button" class="on" data-v="0">Nyxen</button><button type="button" data-v="1">Roster</button></div></div><pre id="exO"></pre><div class="ft"><span class="small" id="exM" role="status"></span><button type="button" class="mini on" id="exB">Copier</button></div></div>` },
+];
+const CATS = [['all', 'Tout'], ['ergo', 'Ergonomie'], ['design', 'Design'], ['feature', 'Fonctionnalités'], ['motion', 'Animation'], ['sel', 'Ma sélection']];
+const CATN = { ergo: 'Ergonomie', design: 'Design', feature: 'Fonctionnalité', motion: 'Animation' };
+
+let sel = new Set();
+try { sel = new Set(JSON.parse(localStorage.getItem('lot10_sel') || '[]')); } catch (e) {}
+let filter = 'all';
+const save = () => { try { localStorage.setItem('lot10_sel', JSON.stringify([...sel])); } catch (e) {} };
+
+$('#grid').innerHTML = IDEAS.map(i => '<article class="card" data-n="' + i.n + '">' +
+  '<div class="demo" id="demo' + i.n + '">' + i.demo + '</div>' +
+  '<div class="body"><div class="meta"><span class="num">' + i.n + '</span>' + i.cat.map(c => '<span class="tag">' + CATN[c] + '</span>').join('') + '<span class="eff">Effort : ' + i.eff + '</span></div>' +
+  '<h3>' + i.t + '</h3><p>' + i.d + '</p><p class="why"><b>Pourquoi :</b> ' + i.w + '</p>' +
+  '<button type="button" class="pick" aria-pressed="false">' + ck + '<span>Je la veux</span></button></div></article>').join('');
+
+function renderChips() {
+  const count = k => k === 'all' ? IDEAS.length : k === 'sel' ? sel.size : IDEAS.filter(i => i.cat.includes(k)).length;
+  $('#chips').innerHTML = CATS.map(([k, l]) => '<button type="button" class="chip' + (filter === k ? ' on' : '') + '" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + l + '<b>' + count(k) + '</b></button>').join('');
+}
+function applyFilter() {
+  $$('.card').forEach(c => {
+    const i = IDEAS.find(x => x.n === +c.dataset.n);
+    c.hidden = !(filter === 'all' || (filter === 'sel' ? sel.has(i.n) : i.cat.includes(filter)));
+  });
+}
+function renderSel() {
+  $$('.card').forEach(c => {
+    const on = sel.has(+c.dataset.n);
+    c.classList.toggle('sel', on);
+    const b = $('.pick', c); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Choisie' : 'Je la veux';
+  });
+  const nums = [...sel].sort((a, b) => a - b);
+  $('#seltext').innerHTML = nums.length ? 'Ta sélection : <b>' + (nums.length > 1 ? 'les idées ' : 'l\'idée ') + nums.join(', ') + '</b>' : '';
+  $('#selbar').classList.toggle('on', nums.length > 0);
+  renderChips();
+  if (filter === 'sel') applyFilter();
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; renderChips(); applyFilter(); });
+$('#grid').addEventListener('click', e => {
+  const b = e.target.closest('.pick'); if (!b) return;
+  const n = +b.closest('.card').dataset.n;
+  sel.has(n) ? sel.delete(n) : sel.add(n); save(); renderSel();
+});
+$('#clear').addEventListener('click', () => { sel.clear(); save(); renderSel(); });
+$('#copy').addEventListener('click', async () => {
+  const txt = 'Je veux ' + $('#seltext').textContent.replace('Ta sélection : ', '') + '.';
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+  const c = $('#copied'); c.textContent = ok ? 'Copié : colle-le dans la conversation' : 'Copie refusée. Recopie : « ' + txt + ' »';
+  c.classList.add('on'); setTimeout(() => c.classList.remove('on'), ok ? 2200 : 6000);
+});
+function flip(list, mutate) {
+  const items = [...list.children];
+  const first = new Map(items.map(i => [i, i.getBoundingClientRect()]));
+  mutate();
+  if (RM) return;
+  items.forEach(i => {
+    const a = first.get(i), b = i.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    const dx = a.left - b.left, dy = a.top - b.top;
+    if (dx || dy) i.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3,1.2,.5,1)' });
+  });
+}
+
+
+
+/* 112 tableau de saisie */
+{
+  const P = [['N', 'Nyxen', 13020], ['V', 'Volta', 11480], ['K', 'Kazu', 9870]];
+  const L = $('#rgL'), B = $('#rgB');
+  const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v));
+  const draw = () => {
+    L.innerHTML = P.map((p, i) => '<div class="rw" data-i="' + i + '"><span class="nm"><span class="av">' + p[0] + '</span>' + p[1] + '</span><span class="ls">' + nf(p[2]) + '</span><input inputmode="numeric" aria-label="Nouveau PR de ' + p[1] + '" autocomplete="off"><span class="dl"></span></div>').join('');
+  };
+  const parse = s => { const v = parseInt(String(s).replace(/\D/g, ''), 10); return isNaN(v) ? null : v; };
+  const upd = () => {
+    let n = 0;
+    $$('.rw[data-i]', L).forEach(r => {
+      const p = P[+r.dataset.i], v = parse($('input', r).value), d = $('.dl', r);
+      if (v == null) { d.textContent = ''; d.className = 'dl'; return; }
+      n++; d.textContent = sg(v - p[2]); d.className = 'dl ' + (v > p[2] ? 'up' : v < p[2] ? 'dn' : '');
+    });
+    B.disabled = !n; B.textContent = n ? 'Tout enregistrer (' + n + ')' : 'Tout enregistrer';
+  };
+  L.addEventListener('input', upd);
+  L.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const ins = $$('input', L), i = ins.indexOf(e.target); (ins[i + 1] || B).focus(); } });
+  B.addEventListener('click', () => {
+    const rows = $$('.rw[data-i]', L).filter(r => parse($('input', r).value) != null);
+    rows.forEach(r => { P[+r.dataset.i][2] = parse($('input', r).value); });
+    draw();
+    rows.forEach(r => { const nr = $('.rw[data-i="' + r.dataset.i + '"]', L); nr.classList.add('ok'); setTimeout(() => nr.classList.remove('ok'), 900); });
+    upd();
+  });
+  draw(); upd();
+  const ins = $$('input', L); ins[0].value = '13 240'; ins[1].value = '11 310'; upd();
+}
+
+/* 113 joueur suivant */
+{
+  const P = [['N', 'Nyxen', 13020], ['V', 'Volta', 11480], ['K', 'Kazu', 9870], ['R', 'Riko', 7650]];
+  const done = new Set();
+  let k = 0;
+  const C = $('#nsC'), D = $('#nsD'), I = $('#nsI');
+  const draw = dir => {
+    const p = P[k];
+    C.innerHTML = '<span class="av">' + p[0] + '</span><span><b>' + p[1] + '</b><span>PR actuel ' + nf(p[2]) + (done.has(k) ? ' · ✓ à jour' : '') + '</span></span>';
+    C.className = 'pl' + (dir && !RM ? (dir > 0 ? ' in-r' : ' in-l') : '');
+    D.innerHTML = P.map((_, i) => '<i class="' + (i === k ? 'on' : done.has(i) ? 'ok' : '') + '"></i>').join('');
+    D.setAttribute('aria-label', 'Joueur ' + (k + 1) + ' sur ' + P.length);
+    I.value = ''; I.placeholder = 'Nouveau PR';
+  };
+  const go = d => { k = (k + d + P.length) % P.length; draw(d); };
+  $('#nsP').addEventListener('click', () => go(-1));
+  $('#nsN').addEventListener('click', () => go(1));
+  $('#nsF').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = parseInt(I.value.replace(/\D/g, ''), 10);
+    if (!isNaN(v)) { P[k][2] = v; done.add(k); }
+    go(1);
+    I.focus({ preventScroll: true });
+  });
+  let sx = null;
+  const vp = $('.ns10 .vp');
+  vp.addEventListener('pointerdown', e => { sx = e.clientX; });
+  vp.addEventListener('pointerup', e => { if (sx != null && Math.abs(e.clientX - sx) > 30) go(e.clientX < sx ? 1 : -1); sx = null; });
+  draw(0);
+}
+
+/* 114 modifier en place */
+{
+  const R = [['06/12', 13020, 'Cash Cup EU'], ['29/11', 12780, 'FNCS qualif'], ['22/11', 12950, '']];
+  const L = $('#ipL'), S = $('#ipS');
+  const row = (r, i) => '<li data-i="' + i + '"><span class="d">' + r[0] + '</span><span><button type="button" class="v" aria-label="Modifier ' + nf(r[1]) + '">' + nf(r[1]) + '</button></span><span class="n">' + (r[2] || '—') + '</span></li>';
+  const draw = () => { L.innerHTML = R.map(row).join(''); };
+  let ed = null;
+  const finish = (ok) => {
+    if (!ed) return;
+    const { li, inp } = ed, i = +li.dataset.i; ed = null;
+    const v = parseInt(inp.value.replace(/\D/g, ''), 10);
+    const changed = ok && !isNaN(v) && v !== R[i][1];
+    if (changed) { const o = R[i][1]; R[i][1] = v; S.textContent = '✓ ' + nf(o) + ' → ' + nf(v) + ' enregistré'; }
+    else S.textContent = ok ? '' : 'Modification annulée';
+    const tmp = document.createElement('div'); tmp.innerHTML = row(R[i], i);
+    const nl = tmp.firstChild; li.replaceWith(nl);
+    if (changed) { nl.classList.add('ok'); requestAnimationFrame(() => requestAnimationFrame(() => nl.classList.remove('ok'))); }
+    $('.v', nl).focus();
+  };
+  L.addEventListener('click', e => {
+    const b = e.target.closest('.v'); if (!b) return;
+    finish(true);
+    const li = b.closest('li'), i = +li.dataset.i;
+    const inp = document.createElement('input');
+    inp.inputMode = 'numeric'; inp.value = nf(R[i][1]); inp.setAttribute('aria-label', 'Nouveau PR du ' + R[i][0]);
+    b.replaceWith(inp); inp.focus(); inp.select();
+    ed = { li, inp };
+    inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); finish(true); } else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); } });
+    inp.addEventListener('blur', () => setTimeout(() => ed && ed.inp === inp && finish(true), 0));
+  });
+  draw();
+}
+
+/* 115 faute de frappe */
+{
+  const LAST = 13020, I = $('#ftI'), W = $('#ftW');
+  const guess = v => {
+    const c = [v * 10, Math.round(v / 10), v * 100, Math.round(v / 100)];
+    const s = String(v);
+    for (let i = 0; i <= s.length; i++) for (const d of '0123456789') c.push(+(s.slice(0, i) + d + s.slice(i)));
+    for (let i = 0; i < s.length; i++) c.push(+(s.slice(0, i) + s.slice(i + 1)));
+    return c.filter(x => x > 0).sort((a, b) => Math.abs(a - LAST) - Math.abs(b - LAST))[0];
+  };
+  let ok = false;
+  const check = () => {
+    const v = parseInt(I.value.replace(/\D/g, ''), 10);
+    if (isNaN(v)) { W.innerHTML = ''; I.classList.remove('bad'); return; }
+    const r = (v - LAST) / LAST;
+    if (Math.abs(r) <= .3 || ok) { I.classList.remove('bad'); W.innerHTML = '<p class="gd">✓ Écart normal (' + (r >= 0 ? '+' : '−') + nf(Math.abs(v - LAST)) + ')</p>'; return; }
+    const g = guess(v), gOk = Math.abs(g - LAST) / LAST <= .3;
+    I.classList.add('bad');
+    W.innerHTML = '<div class="bx"><p>Écart de <b>' + (r >= 0 ? '+' : '−') + Math.round(Math.abs(r) * 100) + ' %</b> avec le dernier PR.' + (gOk ? ' Tu voulais dire <b>' + nf(g) + '</b> ?' : '') + '</p><div>' + (gOk ? '<button type="button" class="mini on" data-g="' + g + '">Corriger en ' + nf(g) + '</button>' : '') + '<button type="button" class="mini" data-k>C\'est bon</button></div></div>';
+  };
+  I.addEventListener('input', () => { ok = false; check(); });
+  W.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.g) I.value = nf(+b.dataset.g); else ok = true;
+    check(); I.focus();
+  });
+  check();
+}
+
+/* 116 nombres parlés */
+{
+  const I = $('#npI'), R = $('#npR');
+  const parse = s => {
+    s = s.toLowerCase().replace(/[\s  €$]/g, '');
+    let m = s.match(/^(\d+)(?:[.,](\d+))?k(\d*)$/);
+    if (m) { const dec = m[2] || m[3] || ''; return Math.round(parseFloat(m[1] + '.' + (dec || '0')) * 1000); }
+    m = s.match(/^(\d+)(?:[.,](\d+))?m$/);
+    if (m) return Math.round(parseFloat(m[1] + '.' + (m[2] || '0')) * 1e6);
+    if (/^\d+$/.test(s)) return +s;
+    return null;
+  };
+  const show = () => {
+    const v = parse(I.value);
+    R.className = v == null ? 'no' : '';
+    R.textContent = v == null ? (I.value.trim() ? 'pas reconnu' : '…') : nf(v);
+    if (v != null && !RM) { void R.offsetWidth; R.classList.add('pop'); }
+  };
+  $('#npX').innerHTML = ['13k2', '1,5k', '13 200 €', '980', '2.25k'].map(x => '<button type="button">' + x + '</button>').join('');
+  $('#npX').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; I.value = b.textContent; show(); });
+  I.addEventListener('input', show);
+  show();
+}
+
+/* 117 dates en un tap */
+{
+  const V = $('#dtV'), Q = $('#dtQ'), H = $('#dtH');
+  const T = new Date(); T.setHours(12, 0, 0, 0);
+  const add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const lastDow = dow => { let x = new Date(T); while (x.getDay() !== dow) x = add(x, -1); return x; };
+  const fmt = d => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+  let last = add(lastDow(6), 0);
+  const opts = () => [['Aujourd\'hui', T], ['Hier', add(T, -1)], ['Samedi', lastDow(6)], ['Dimanche', lastDow(0)], ['Comme la dernière', last, 'lst']];
+  let cur = 0;
+  const draw = pop => {
+    const o = opts();
+    Q.innerHTML = o.map((x, i) => '<button type="button" class="' + (x[2] || '') + (i === cur ? ' on' : '') + '" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + x[0] + '</button>').join('');
+    V.textContent = fmt(o[cur][1]);
+    if (pop && !RM) { V.classList.remove('pop'); void V.offsetWidth; V.classList.add('pop'); }
+    H.textContent = 'Dernière date utilisée : ' + fmt(last);
+  };
+  Q.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; last = opts()[cur][1]; draw(true); });
+  draw();
+}
+
+/* 118 placement en un tap */
+{
+  const C = [['Cash Cup EU', [1000, 600, 400, 150, 50, 0]], ['FNCS', [5000, 3000, 2000, 600, 200, 0]], ['Solo Cup', [500, 300, 200, 75, 25, 0]]];
+  const PL = ['1er', '2e', '3e', 'Top 10', 'Top 25', 'Top 100'];
+  let c = 0, p = -1, shown = 0, an = 0;
+  const P = $('#plP'), V = $('#plV'), N = $('#plN');
+  P.innerHTML = PL.map((x, i) => '<button type="button" data-p="' + i + '" aria-pressed="false">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] + ' ' : '') + x + '</button>').join('');
+  const roll = to => {
+    cancelAnimationFrame(an);
+    const from = shown, t0 = performance.now();
+    const f = t => { const k = RM ? 1 : Math.min(1, (t - t0) / 500); shown = from + (to - from) * (1 - Math.pow(1 - k, 3)); V.textContent = nf(shown) + ' $'; if (k < 1) an = requestAnimationFrame(f); };
+    an = requestAnimationFrame(f);
+  };
+  const upd = () => {
+    $$('button', P).forEach(b => { const on = +b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if (p < 0) { V.textContent = '—'; N.textContent = 'choisis une place'; return; }
+    roll(C[c][1][p]); N.textContent = 'barème ' + C[c][0];
+  };
+  P.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; p = +b.dataset.p; upd(); });
+  $('#plC').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; c = +b.dataset.c; $$('#plC button').forEach(x => x.classList.toggle('on', x === b)); upd(); });
+  upd();
+}
+
+/* 119 week-end de cups */
+{
+  const Q = [['Sam.', 'Cash Cup EU', '4e', 400], ['Sam.', 'Cash Cup EU', '12e', 150], ['Dim.', 'Solo Cup', '2e', 300], ['Dim.', 'Duo Cash Cup', '18e', 50]];
+  const L = $('#wkL'), T = $('#wkT'), A = $('#wkA'), S = $('#wkS');
+  let n = 0, saved = false;
+  const draw = () => {
+    L.innerHTML = n ? Q.slice(0, n).map(r => '<li class="' + (saved ? 'ok' : '') + '"><span class="d">' + r[0] + '</span><span class="c">' + r[1] + '</span><b>' + r[2] + '</b><span class="m">' + nf(r[3]) + ' $</span></li>').join('') : '<li><span class="e">Ajoute les cups du week-end</span></li>';
+    const tot = Q.slice(0, n).reduce((a, r) => a + r[3], 0);
+    T.textContent = saved ? '✓ ' + n + ' enregistrées' : n + ' cup' + (n > 1 ? 's' : '') + ' · ' + nf(tot) + ' $';
+    A.disabled = n === Q.length && !saved; A.textContent = saved ? 'Recommencer' : '+ Ligne';
+    S.disabled = !n || saved; S.textContent = n ? 'Enregistrer les ' + n : 'Enregistrer';
+  };
+  A.addEventListener('click', () => { if (saved) { saved = false; n = 0; } else if (n < Q.length) n++; draw(); });
+  S.addEventListener('click', () => { saved = true; draw(); A.focus(); });
+  draw();
+}
+
+/* 120 courbe reliée */
+{
+  const R = [['08/11', 11800, 'Solo Cup'], ['15/11', 12400, 'Cash Cup EU'], ['22/11', 12950, ''], ['29/11', 12210, 'FNCS qualif'], ['01/12', 12780, ''], ['06/12', 13020, 'Cash Cup EU']];
+  const S = $('#cvS'), L = $('#cvL');
+  const W = 280, H = 78, pad = 8;
+  const mn = Math.min(...R.map(r => r[1])) - 200, mx = Math.max(...R.map(r => r[1])) + 200;
+  const xy = (r, i) => [pad + i * (W - 2 * pad) / (R.length - 1), H - 6 - (r[1] - mn) / (mx - mn) * (H - 14)];
+  const pts = R.map(xy);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  S.innerHTML = '<defs><linearGradient id="cvG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--pu)" stop-opacity=".35"/><stop offset="1" stop-color="var(--pu)" stop-opacity="0"/></linearGradient></defs><path class="ar" d="' + line + ' L' + pts[pts.length - 1][0] + ' ' + H + ' L' + pts[0][0] + ' ' + H + 'Z"/><path class="li" d="' + line + '"/>' +
+    pts.map((p, i) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" data-i="' + i + '"/><circle class="hit" cx="' + p[0] + '" cy="' + p[1] + '" r="13" data-i="' + i + '"/>').join('');
+  L.innerHTML = R.map((r, i) => i).reverse().map(i => { const r = R[i], d = i ? r[1] - R[i - 1][1] : 0; return '<li data-i="' + i + '" tabindex="0"><span class="d">' + r[0] + '</span><b>' + nf(r[1]) + '</b><span class="x ' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (i ? (d > 0 ? '+' : '−') + nf(Math.abs(d)) : '') + (r[2] ? ' · ' + r[2] : '') + '</span></li>'; }).join('');
+  $$('.x', L).forEach(x => { x.style.textAlign = 'left'; x.style.whiteSpace = 'nowrap'; x.style.overflow = 'hidden'; x.style.textOverflow = 'ellipsis'; });
+  const pick = (i, from) => {
+    $$('circle[r="4"],circle.on', S).forEach(c => c.classList.toggle('on', +c.dataset.i === i && !c.classList.contains('hit')));
+    $$('li', L).forEach(li => li.classList.toggle('on', +li.dataset.i === i));
+    if (from === 'svg') { const li = $('li[data-i="' + i + '"]', L); L.scrollTop = li.offsetTop - L.offsetTop - 4; }
+  };
+  S.addEventListener('click', e => { const c = e.target.closest('circle'); if (c) pick(+c.dataset.i, 'svg'); });
+  L.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick(+li.dataset.i, 'list'); });
+  L.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const li = e.target.closest('li'); if (li) { e.preventDefault(); pick(+li.dataset.i, 'list'); } } });
+  pick(3, 'svg');
+}
+
+/* 121 historique par mois */
+{
+  const M = [['Décembre', [['06/12', 13020], ['01/12', 12780]]], ['Novembre', [['29/11', 12210], ['22/11', 12950], ['15/11', 12400], ['08/11', 11800]]], ['Octobre', [['25/10', 11950], ['11/10', 11400]]]];
+  const flat = M.flatMap(m => m[1]);
+  const prevOf = (d) => { const i = flat.findIndex(x => x[0] === d); return flat[i + 1] ? flat[i + 1][1] : null; };
+  const sg = v => (v > 0 ? '+' : '−') + nf(Math.abs(v));
+  const box = $('#hm10');
+  box.innerHTML = M.map((m, k) => {
+    const first = m[1][m[1].length - 1][0], startPrev = prevOf(first);
+    const g = m[1][0][1] - (startPrev != null ? startPrev : m[1][m[1].length - 1][1]);
+    return '<button type="button" class="mh" aria-expanded="' + (k === 0) + '" data-k="' + k + '"><span class="cv">▸</span><b>' + m[0] + '</b><span class="small">' + m[1].length + ' saisies</span><span class="g ' + (g >= 0 ? 'up' : 'dn') + '">' + sg(g) + '</span></button>' +
+      '<div class="mb' + (k === 0 ? ' op' : '') + '"><div>' + m[1].map(r => { const p = prevOf(r[0]), d = p == null ? null : r[1] - p; return '<div class="r"><span>' + r[0] + '</span><b>' + nf(r[1]) + '</b><span class="x ' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d == null ? '' : sg(d)) + '</span></div>'; }).join('') + '</div></div>';
+  }).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.mh'); if (!b) return;
+    const on = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', on); b.nextElementSibling.classList.toggle('op', on);
+  });
+}
+
+/* 122 filtres cups */
+{
+  const C = [['06/12', 'Cash Cup EU', 1, 1000], ['29/11', 'FNCS', 8, 600], ['22/11', 'Cash Cup EU', 14, 150], ['15/11', 'Solo Cup', 3, 200], ['08/11', 'Cash Cup EU', 4, 400], ['01/11', 'FNCS', 31, 0], ['25/10', 'Solo Cup', 22, 25]];
+  const F = ['Toutes', 'Cash Cup EU', 'FNCS', 'Solo Cup'];
+  let f = 0;
+  const pl = n => n === 1 ? '1er' : n + 'e';
+  const draw = () => {
+    $('#fcF').innerHTML = F.map((x, i) => '<button type="button" class="' + (i === f ? 'on' : '') + '" data-i="' + i + '" aria-pressed="' + (i === f) + '">' + x + '</button>').join('');
+    const L = C.filter(c => !f || c[1] === F[f]);
+    const tot = L.reduce((a, c) => a + c[3], 0), best = Math.min(...L.map(c => c[2])), avg = L.reduce((a, c) => a + c[2], 0) / L.length;
+    $('#fcS').innerHTML = [[L.length, 'cups'], [nf(tot) + ' $', 'gains'], [pl(best), 'meilleure'], [pl(Math.round(avg)), 'moyenne']].map(s => '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>').join('');
+    const ul = $('#fcL');
+    flip(ul, () => { ul.innerHTML = L.map(c => '<li><span class="d">' + c[0] + '</span><span>' + c[1] + '</span><b>' + pl(c[2]) + '</b><span class="m">' + nf(c[3]) + ' $</span></li>').join(''); });
+  };
+  $('#fcF').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f = +b.dataset.i; draw(); $('#fcF button[data-i="' + f + '"]').focus(); });
+  draw();
+}
+
+/* 123 valeur qui file */
+{
+  const I = $('#flI'), L = $('#flL'), B = $('#flB');
+  const R = [['01/12', 12780], ['29/11', 12210], ['22/11', 12950], ['15/11', 12400]];
+  let day = 6;
+  const li = (r, i, arr) => { const p = arr[i + 1], d = p ? r[1] - p[1] : 0; return '<li><span class="d">' + r[0] + '</span><b>' + nf(r[1]) + '</b><span class="x" style="color:' + (d >= 0 ? 'var(--gr)' : 'var(--rd)') + '">' + (p ? (d >= 0 ? '+' : '−') + nf(Math.abs(d)) : '') + '</span></li>'; };
+  const draw = () => { L.innerHTML = R.slice(0, 3).map(li).join(''); };
+  draw();
+  let busy = false;
+  B.addEventListener('click', () => {
+    const v = parseInt(I.value.replace(/\D/g, ''), 10);
+    if (isNaN(v) || busy) return;
+    busy = true;
+    R.unshift([String(day).padStart(2, '0') + '/12', v]); day = Math.min(28, day + 3);
+    const from = I.getBoundingClientRect();
+    flip(L, draw);
+    const nl = L.firstElementChild, tb = $('b', nl);
+    const end = () => { nl.classList.remove('nw'); nl.classList.add('gl'); requestAnimationFrame(() => requestAnimationFrame(() => { nl.classList.add('fd'); nl.classList.remove('gl'); })); I.value = nf(v + 60 + Math.round(Math.random() * 200)); busy = false; };
+    if (RM) { end(); return; }
+    nl.classList.add('nw');
+    const to = tb.getBoundingClientRect();
+    const fl = document.createElement('div'); fl.className = 'fl10-fly'; fl.textContent = nf(v);
+    document.body.appendChild(fl);
+    const x0 = from.left + 10, y0 = from.top + from.height / 2 - 10, x1 = to.left, y1 = to.top;
+    fl.style.left = x0 + 'px'; fl.style.top = y0 + 'px';
+    const a = fl.animate([{ transform: 'translate(0,0) scale(1.15)' }, { transform: 'translate(' + (x1 - x0) * .5 + 'px,' + ((y1 - y0) * .5 - 26) + 'px) scale(1.25)', offset: .45 }, { transform: 'translate(' + (x1 - x0) + 'px,' + (y1 - y0) + 'px) scale(.93)' }], { duration: 620, easing: 'cubic-bezier(.4,.1,.3,1)', fill: 'forwards' });
+    a.onfinish = () => { fl.remove(); end(); };
+  });
+  I.addEventListener('keydown', e => { if (e.key === 'Enter') B.click(); });
+}
+
+/* 124 pavé géant */
+{
+  const LAST = 13020;
+  let s = '';
+  const V = $('#pdV'), D = $('#pdD'), K = $('#pdK');
+  K.innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'].map(k => '<button type="button" data-k="' + k + '"' + (k === '✓' ? ' class="vk" aria-label="Enregistrer"' : k === '⌫' ? ' aria-label="Effacer"' : '') + '>' + k + '</button>').join('');
+  const draw = () => {
+    const v = s ? +s : null;
+    V.textContent = v == null ? '0' : nf(v); V.classList.remove('ok');
+    if (v == null || s.length < 4) { D.textContent = 'dernier : ' + nf(LAST); D.className = ''; return; }
+    const d = v - LAST;
+    D.textContent = (d >= 0 ? '+' : '−') + nf(Math.abs(d)) + ' vs ' + nf(LAST);
+    D.className = d > 0 ? 'up' : d < 0 ? 'dn' : '';
+  };
+  K.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const k = b.dataset.k;
+    if (k === '⌫') s = s.slice(0, -1);
+    else if (k === '✓') { if (!s) return; V.classList.add('ok'); D.textContent = '✓ Enregistré'; D.className = 'up'; s = ''; return; }
+    else if (s.length < 6) s = (s === '0' ? '' : s) + k;
+    draw();
+  });
+  draw();
+}
+
+/* 125 export */
+{
+  let w = 0, p = 0;
+  const PR = { Nyxen: [['06/12/2026', 13020], ['01/12/2026', 12780], ['29/11/2026', 12210]], Volta: [['05/12/2026', 11480]], Kazu: [['04/12/2026', 9870]] };
+  const CU = { Nyxen: [['06/12/2026', 'Cash Cup EU', 1, 1000], ['29/11/2026', 'FNCS', 8, 600]], Volta: [['28/11/2026', 'Solo Cup', 3, 200]], Kazu: [['22/11/2026', 'Cash Cup EU', 14, 150]] };
+  const rows = () => {
+    const who = p ? Object.keys(PR) : ['Nyxen'];
+    if (!w) return [['Joueur', 'Date', 'PR']].concat(who.flatMap(n => PR[n].map(r => [n, r[0], r[1]])));
+    return [['Joueur', 'Date', 'Cup', 'Place', 'Gains']].concat(who.flatMap(n => CU[n].map(r => [n, r[0], r[1], r[2], r[3]])));
+  };
+  const O = $('#exO'), M = $('#exM');
+  const draw = () => {
+    const r = rows();
+    O.innerHTML = r.map((x, i) => i ? x.join(';') : '<b>' + x.join(';') + '</b>').join('\n');
+    M.textContent = (r.length - 1) + ' lignes';
+    M.style.color = 'var(--mute)';
+  };
+  const seg = (id, set) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(+b.dataset.v); $$(id + ' button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  seg('#exW', v => { w = v; }); seg('#exP', v => { p = v; });
+  $('#exB').addEventListener('click', async () => {
+    const txt = rows().map(x => x.join('\t')).join('\n');
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+    M.style.color = ''; M.textContent = ok ? '✓ Copié, colle-le dans Sheets ou Excel' : 'Aperçu seulement dans cette démo';
+  });
+  draw();
+}
+
+renderChips();
+renderSel();
+}
+</script>
+</body>
+</html>
