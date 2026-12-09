@@ -5802,6 +5802,44 @@
     .v21-date12 .v21-dates > * { flex: 1; justify-content: center; }
     .v21-foot .v21-msg { width: 100%; }
   }
+  /* ===================== V22 ===================== */
+  /* 311 · flèche qui jaillit quand le PR monte */
+  .v22-fx { position: fixed; z-index: 9000; width: 0; height: 0; pointer-events: none; }
+  .v22-ar { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; display: grid; place-items: center; }
+  .v22-ar svg { width: 100%; height: 100%; }
+  .v22-up .v22-ar svg { fill: var(--neon-green); filter: drop-shadow(0 0 6px var(--neon-green)) drop-shadow(0 0 14px color-mix(in srgb, var(--neon-green) 60%, transparent)); }
+  .v22-dn .v22-ar { width: 20px; height: 20px; left: -10px; top: -10px; }
+  .v22-dn .v22-ar svg { fill: var(--neon-red); transform: rotate(180deg); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--neon-red) 70%, transparent)); }
+  .v22-lb { position: absolute; left: 16px; top: -14px; white-space: nowrap; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .01em; display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 99px; background: color-mix(in srgb, var(--bg-dark, #0a0a12) 82%, transparent); border: 1px solid color-mix(in srgb, currentColor 35%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .v22-lb b { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: 2px 7px; border-radius: 99px; color: #04130c; background: var(--neon-green); box-shadow: 0 0 12px color-mix(in srgb, var(--neon-green) 70%, transparent); }
+  .v22-up .v22-lb { color: var(--neon-green); text-shadow: 0 0 10px color-mix(in srgb, var(--neon-green) 55%, transparent); }
+  .v22-dn .v22-lb { color: var(--neon-red); font-size: 12px; left: 12px; top: -12px; }
+  /* Une flèche rapide qui monte puis s'efface ; en baisse elle descend doucement */
+  .v22-up .v22-ar { animation: v22Up 1.15s cubic-bezier(.18, .85, .3, 1) both; }
+  .v22-up .v22-lb { animation: v22Lb 1.2s cubic-bezier(.2, .8, .3, 1) both; }
+  .v22-rec .v22-ar { animation-duration: 1.45s; }
+  .v22-rec .v22-ar { width: 34px; height: 34px; left: -17px; top: -17px; }
+  .v22-rec .v22-lb { animation-duration: 1.6s; }
+  .v22-dn .v22-ar { animation: v22Dn 1.1s ease-in both; }
+  .v22-dn .v22-lb { animation: v22DnLb 1.15s ease-in both; }
+  @keyframes v22Up { 0% { opacity: 0; transform: translateY(14px) scale(.3); } 22% { opacity: 1; transform: translateY(-12px) scale(1.25); } 40% { transform: translateY(-20px) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-56px) scale(.9); } }
+  @keyframes v22Lb { 0%, 12% { opacity: 0; transform: translateY(8px); } 30% { opacity: 1; transform: translateY(-10px); } 78% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px); } }
+  @keyframes v22Dn { 0% { opacity: 0; transform: translateY(-8px); } 25% { opacity: 1; } 80% { opacity: .9; } 100% { opacity: 0; transform: translateY(20px); } }
+  @keyframes v22DnLb { 0% { opacity: 0; transform: translateY(-6px); } 25% { opacity: 1; } 80% { opacity: .9; } 100% { opacity: 0; transform: translateY(14px); } }
+  /* Traînée de particules */
+  .v22-pt { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); opacity: 0; transform: scale(var(--s, 1)); animation: v22Pt .9s cubic-bezier(.2, .7, .3, 1) var(--dl, 0ms) both; }
+  .v22-rec .v22-pt:nth-child(3n) { background: #fff; box-shadow: 0 0 8px var(--neon-green), 0 0 2px #fff; }
+  .v22-rec .v22-pt:nth-child(4n) { background: var(--neon-cyan); box-shadow: 0 0 8px var(--neon-cyan); }
+  @keyframes v22Pt { 0% { opacity: 0; transform: translate(0, 6px) scale(var(--s, 1)); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.2); } }
+  /* Halo bref autour de l'élément */
+  .v22-ring { position: fixed; z-index: 8999; pointer-events: none; border-radius: 12px; animation: v22Ring .9s ease-out both; }
+  .v22-ring.v22-up { box-shadow: 0 0 0 2px color-mix(in srgb, var(--neon-green) 80%, transparent), 0 0 22px color-mix(in srgb, var(--neon-green) 45%, transparent); }
+  .v22-ring.v22-dn { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--neon-red) 55%, transparent); animation-duration: .7s; }
+  @keyframes v22Ring { 0% { opacity: 0; transform: scale(.96); } 25% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0; transform: scale(1.06); } }
+  /* Mouvements réduits : la flèche et l'écart apparaissent et s'effacent sur place */
+  .v22-rm .v22-ar, .v22-rm .v22-lb { animation: v22Fade 1.2s ease both !important; }
+  @keyframes v22Fade { 0% { opacity: 0; } 20%, 75% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .v22-ring { animation: v22Fade .9s ease both; } }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22999,6 +23037,134 @@ renderDataGrid = function() {
   return r;
 };
 try { v21BarMount(); if (v21On) v12ApplyMode(); } catch (e) {}
+
+/* ============================================================
+   V22 · 311 · Flèche qui jaillit quand le PR monte
+   ============================================================ */
+// À chaque nouveau PR enregistré (fiche Données, tableau de saisie, capture
+// d'écran…), on le compare au PR précédent du joueur. S'il est plus haut, une
+// flèche verte jaillit de l'endroit où le joueur est affiché, avec une traînée
+// de particules et l'écart en points. S'il est plus bas, une petite flèche rouge
+// descend simplement. Un record déclenche une gerbe plus fournie.
+const v22Seen = new Map();   // id joueur -> Map(id ranking -> valeur)
+let v22Queue = [];
+let v22Timer = null;
+const V22_RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) { return { matches: false }; } })();
+
+function v22Snap(p) { if (p && p.id) v22Seen.set(p.id, new Map((p.rankings || []).map(r => [r.id, Number(r.value) || 0]))); }
+function v22SnapMissing() { try { (players || []).forEach(p => { if (!v22Seen.has(p.id)) v22Snap(p); }); } catch (e) {} }
+
+function v22Check(p) {
+  if (!p || !p.id) return;
+  const seen = v22Seen.get(p.id);
+  if (!seen) { v22Snap(p); return; }
+  const rk = p.rankings || [];
+  const fresh = rk.filter(r => !seen.has(r.id));
+  v22Snap(p);
+  if (fresh.length !== 1) return;            // rien de neuf, ou un import en masse
+  const latest = v12Latest(p);
+  if (!latest || latest.id !== fresh[0].id) return;   // PR ajouté avec une date passée
+  const prev = rk.filter(r => r.id !== latest.id).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const before = prev[prev.length - 1];
+  if (!before) return;                       // premier PR : rien à comparer
+  const v = Number(latest.value) || 0, d = v - (Number(before.value) || 0);
+  if (!d) return;
+  const max = Math.max.apply(null, prev.map(r => Number(r.value) || 0));
+  v22Queue = v22Queue.filter(q => q.pid !== p.id);
+  v22Queue.push({ pid: p.id, d, record: d > 0 && v > max });
+  clearTimeout(v22Timer);
+  v22Timer = setTimeout(v22Flush, 220);
+}
+
+const _v22SavePlayerKey = savePlayerKey;
+savePlayerKey = async function(p) {
+  const r = await _v22SavePlayerKey.apply(this, arguments);
+  try { v22Check(p); } catch (e) { console.error(e); }
+  return r;
+};
+const _v22RenderDashboard = renderDashboard;
+renderDashboard = function() {
+  const r = _v22RenderDashboard.apply(this, arguments);
+  v22SnapMissing();
+  return r;
+};
+
+/* Où le joueur est-il visible à l'écran ? */
+function v22Vis(el) {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+}
+function v22Target(pid) {
+  const q = CSS.escape(pid), on = "[onclick*=\"'" + pid.replace(/["\\]/g, '') + "'\"]";
+  const modal = document.querySelector('.modal-overlay.active');
+  const list = modal
+    ? [modal.id === 'dataModal' && editingId === pid ? '#dataModal .detail-header .avatar' : null]
+    : ['#v12Table .v12-row[data-pid="' + q + '"] .v12-last', '#dataGrid .player-mini' + on + ' .avatar-mini', '#grid .card' + on];
+  for (const s of list) {
+    if (!s) continue;
+    const el = document.querySelector(s);
+    if (v22Vis(el)) return el;
+  }
+  return null;
+}
+
+/* L'effet, posé par-dessus la page pour survivre aux re-rendus */
+const V22_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 11h4.8v9.5h5.4V11h4.8z"/></svg>';
+function v22Play(item) {
+  const el = v22Target(item.pid);
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const up = item.d > 0, rm = V22_RM.matches;
+  const fx = document.createElement('div');
+  fx.className = 'v22-fx ' + (up ? 'v22-up' : 'v22-dn') + (item.record ? ' v22-rec' : '') + (rm ? ' v22-rm' : '');
+  fx.setAttribute('aria-hidden', 'true');
+  const ax = Math.min(innerWidth - 30, Math.max(30, r.right - Math.min(18, r.width / 4)));
+  const ay = Math.min(innerHeight - 20, Math.max(40, r.top + r.height / 2));
+  fx.style.left = ax + 'px'; fx.style.top = ay + 'px';
+  const txt = (up ? '+' : '−') + v12Fmt(Math.abs(item.d));
+  let html = '<span class="v22-ar">' + V22_UP + '</span><span class="v22-lb">' + txt + (item.record ? '<b>Record</b>' : '') + '</span>';
+  if (up && !rm) {
+    const n = item.record ? 16 : 9;
+    for (let i = 0; i < n; i++) {
+      const a = (-90 + (Math.random() * 70 - 35)) * Math.PI / 180, dist = 34 + Math.random() * (item.record ? 46 : 30);
+      html += '<i class="v22-pt" style="--x:' + (Math.cos(a) * dist).toFixed(1) + 'px;--y:' + (Math.sin(a) * dist - 10).toFixed(1) + 'px;--dl:' + (60 + i * 28) + 'ms;--s:' + (0.6 + Math.random() * 0.8).toFixed(2) + '"></i>';
+    }
+  }
+  fx.innerHTML = html;
+  document.body.appendChild(fx);
+  // Halo bref autour de l'élément touché
+  const ring = document.createElement('div');
+  ring.className = 'v22-ring ' + (up ? 'v22-up' : 'v22-dn');
+  ring.setAttribute('aria-hidden', 'true');
+  ring.style.left = r.left + 'px'; ring.style.top = r.top + 'px'; ring.style.width = r.width + 'px'; ring.style.height = r.height + 'px';
+  try { ring.style.borderRadius = getComputedStyle(el).borderRadius; } catch (e) {}
+  document.body.appendChild(ring);
+  // Suit l'élément pendant l'animation (carte qui glisse, ligne re-rendue…)
+  let tgt = el, alive = true;
+  const place = () => {
+    if (!alive) return;
+    if (!tgt.isConnected) { const n = v22Target(item.pid); if (n) tgt = n; }
+    if (tgt.isConnected) {
+      const b = tgt.getBoundingClientRect();
+      if (b.width > 0 && b.height > 0) {
+        fx.style.left = Math.min(innerWidth - 30, Math.max(30, b.right - Math.min(18, b.width / 4))) + 'px';
+        fx.style.top = Math.min(innerHeight - 20, Math.max(40, b.top + b.height / 2)) + 'px';
+        ring.style.left = b.left + 'px'; ring.style.top = b.top + 'px'; ring.style.width = b.width + 'px'; ring.style.height = b.height + 'px';
+      }
+    }
+    requestAnimationFrame(place);
+  };
+  requestAnimationFrame(place);
+  setTimeout(() => { alive = false; fx.parentNode && fx.parentNode.removeChild(fx); ring.parentNode && ring.parentNode.removeChild(ring); }, item.record ? 1700 : 1350);
+}
+function v22Flush() {
+  const q = v22Queue; v22Queue = [];
+  if (!q.length || q.length > 8) return;
+  q.forEach((it, i) => setTimeout(() => { try { v22Play(it); } catch (e) { console.error(e); } }, i * 110));
+}
+
+v22SnapMissing();
 
 /* ============================================================
    INIT
