@@ -5840,6 +5840,89 @@
   .v22-rm .v22-ar, .v22-rm .v22-lb { animation: v22Fade 1.2s ease both !important; }
   @keyframes v22Fade { 0% { opacity: 0; } 20%, 75% { opacity: 1; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .v22-ring { animation: v22Fade .9s ease both; } }
+  /* ===================== V23 ===================== */
+  /* Carte d'orga : résumé Recherche / Propose, détail à la demande */
+  .v23-osum {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: 10px; row-gap: 3px;
+    width: 100%; margin-top: 10px; padding: 7px 8px 7px 11px; border-radius: 11px; cursor: pointer; text-align: left;
+    font: inherit; color: var(--text-dim); background: rgba(0,0,0,0.28); border: 1px solid var(--border);
+    transition: border-color .2s, background .2s;
+  }
+  .v23-osum:hover { border-color: var(--border-strong); background: rgba(0,0,0,0.38); }
+  .v23-osum:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
+  .v23-p { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; font-size: 12px; }
+  .v23-p svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .v23-p.s { color: var(--neon-cyan); } .v23-p.o { color: var(--neon-green); }
+  .v23-l { flex: none; width: 70px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .v23-t { min-width: 0; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v23-p.none .v23-t { color: var(--text-mute); font-style: italic; }
+  .v23-n { flex: none; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 99px; color: var(--text); background: var(--bg-3); border: 1px solid var(--border); }
+  .v23-go { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600; color: var(--text); background: var(--bg-3); white-space: nowrap; }
+  .v23-go svg, .v23-more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+  .v23-org.v23-open .v23-go svg { transform: rotate(180deg); }
+  .v23-fold { display: none; }
+  .v23-fold > .org-offer-grid { margin-top: 8px; }
+  .v23-org.v23-open .v23-fold { display: block; animation: v23In .28s ease both; }
+  @keyframes v23In { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+  .v23-org.v23-open .v23-p .v23-t, .v23-org.v23-open .v23-n { opacity: .45; }
+  @media (max-width: 560px) {
+    .v23-l { display: none; }
+    .v23-osum { padding-left: 9px; column-gap: 6px; }
+    .v23-go { padding: 6px; }
+    .v23-go > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  }
+  :root[data-theme="light"] .v23-osum { background: var(--bg-2); }
+
+  /* Négos : cartes plus serrées */
+  .neg-list-item.v19-item.v23-neg { padding: 13px 14px 10px 18px; }
+  .v23-neg .v19-steps { margin-top: 11px; }
+  .v23-neg .v19-facts { margin-top: 10px; }
+  .v23-neg .v19-why { margin-top: 8px; }
+  .v23-qs { margin-top: 10px; display: grid; gap: 4px; padding: 7px 11px; border-radius: 10px; background: color-mix(in srgb, var(--bg-3) 60%, transparent); border-left: 2px solid var(--st); }
+  .v23-qs .v19-q { margin: 0; padding: 0; background: none; border: 0; display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .v23-qs .v19-q .lbl { flex: none; width: 82px; }
+  .v23-qs .v19-q p { margin: 0; flex: 1; min-width: 0; font-size: 12.5px; -webkit-line-clamp: 1; white-space: normal; }
+  .v23-neg.v23-open .v23-qs .v19-q p { -webkit-line-clamp: unset; display: block; white-space: pre-line; }
+  .v23-bar { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 32px; }
+  .v23-bar .v19-foot { margin: 0 0 0 auto; flex: none; }
+  .v23-bar .v19-foot > :first-child:not(.icon-btn) { margin-right: 6px; }
+  .v23-more {
+    display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 5px 8px 5px 10px; min-height: 30px; border-radius: 9px; cursor: pointer;
+    font: inherit; font-size: 11.5px; font-weight: 600; color: var(--text-dim); background: transparent; border: 1px solid var(--border);
+    transition: color .2s, border-color .2s;
+  }
+  .v23-more:hover { color: var(--text); border-color: var(--border-strong); }
+  .v23-more:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
+  .v23-neg.v23-open .v23-more svg { transform: rotate(180deg); }
+  .v19-row + .v23-bar { margin-top: 8px; }
+  .v23-row { margin-top: 10px; align-items: center; }
+  .v23-row .v23-more { margin-left: auto; }
+  .v23-row .v19-facts + .v19-foot { margin-left: auto; }
+
+  /* Négo refusée : deux lignes tant qu'on ne l'ouvre pas */
+  .v23-lost:not(.v23-open) > :not(.v19-head):not(.v23-bar) { display: none; }
+  .neg-list-item.v19-item.v23-lost:not(.v23-open) { padding-top: 11px; padding-bottom: 9px; background: var(--bg-1); opacity: .82; }
+  .v23-lost:not(.v23-open) .v19-logo.org-logo-mini { width: 34px; height: 34px; border-radius: 10px; filter: grayscale(.6); }
+  .v23-lost:not(.v23-open) .v19-who .org-name { font-size: 14px; }
+  .v23-lost:not(.v23-open) .v23-bar { margin-top: 6px; }
+  .v23-lost:not(.v23-open)::before { opacity: .55; box-shadow: none; }
+  .neg-list-item.v19-item.v23-lost:not(.v23-open):hover { opacity: 1; }
+  .v23-line { flex: 1; min-width: 0; margin: 0; font-size: 12px; color: var(--text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v23-line b { color: var(--text-dim); font-weight: 600; }
+  .v23-line .w { color: var(--neon-red); font-weight: 600; }
+  .v23-line i { font-style: normal; margin: 0 6px; opacity: .6; }
+  .v23-open .v23-line { display: none; }
+  .v23-open .v23-more { margin-right: auto; }
+  @media (max-width: 760px) {
+    .v23-row { flex-wrap: wrap; row-gap: 8px; }
+    .v23-row .v19-facts { flex: 1 1 100%; }
+    .v23-qs .v19-q { flex-direction: column; gap: 1px; }
+    .v23-qs .v19-q p { width: 100%; }
+    .v23-lost:not(.v23-open) .v23-bar { flex-wrap: wrap; }
+    .v23-lost:not(.v23-open) .v23-line { flex-basis: 100%; white-space: normal; }
+  }
+  :root[data-theme="light"] .neg-list-item.v19-item.v23-lost:not(.v23-open) { background: var(--bg-1); }
+  @media (prefers-reduced-motion: reduce) { .v23-org.v23-open .v23-fold { animation: none; } .v23-go svg, .v23-more svg { transition: none; } }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -23165,6 +23248,153 @@ function v22Flush() {
 }
 
 v22SnapMissing();
+
+/* ============================================================
+   V23 · Cartes Organisations et Négociations plus compactes
+   ============================================================ */
+// Orgas : « Recherche » et « Propose » tiennent sur une ligne de résumé ; un bouton
+// « Détails » déplie le texte complet. Négos : Proposition et Notes sur une ligne
+// chacune, et une négo refusée se réduit à deux lignes. « Détails » rouvre tout.
+const v23OrgOpen = new Set();
+const v23NegOpen = new Set();
+const V23_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const V23_SRCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+const V23_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+// Première ligne du texte (sans puce) et nombre de lignes restantes
+function v23Gist(t) {
+  const lines = String(t || '').split(/\n+/).map(x => x.replace(/^\s*[-•*·–]\s*/, '').trim()).filter(Boolean);
+  if (!lines.length) return '';
+  const first = lines[0].split(/\s*:\s/)[0];   // « Gestion des réseaux : une visibilité… » -> « Gestion des réseaux »
+  return '<span class="v23-t">' + escapeHtml(first.length > 2 ? first : lines[0]) + '</span>' + (lines.length > 1 ? '<span class="v23-n">+' + (lines.length - 1) + '</span>' : '');
+}
+
+function v23OrgToggle(id, btn) {
+  const item = btn && btn.closest('.org-list-item');
+  const open = !v23OrgOpen.has(id);
+  if (open) v23OrgOpen.add(id); else v23OrgOpen.delete(id);
+  if (item) {
+    item.classList.toggle('v23-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const l = btn.querySelector('.v23-go span'); if (l) l.textContent = open ? 'Réduire' : 'Détails';
+  }
+}
+
+function v23OrgCards() {
+  document.querySelectorAll('#orgsList .org-list-item').forEach(item => {
+    const grid = item.querySelector('.org-offer-grid');
+    if (!grid || item.querySelector('.v23-osum')) return;
+    const m = (item.getAttribute('onclick') || '').match(/openOrgInteractionsModal\('([^']+)'\)/);
+    const id = m ? m[1] : '';
+    const txt = sel => { const c = grid.querySelector(sel + ' .content'); return c ? c.textContent : ''; };
+    const sr = txt('.org-offer-block.search'), of = txt('.org-offer-block.offer');
+    const part = (cls, ic, lbl, t) => '<span class="v23-p ' + cls + (t ? '' : ' none') + '">' + ic + '<span class="v23-l">' + lbl + '</span>' + (t ? v23Gist(t) : '<span class="v23-t">non renseigné</span>') + '</span>';
+    const open = v23OrgOpen.has(id);
+    const btn = '<button type="button" class="v23-osum" aria-expanded="' + open + '" onclick="event.stopPropagation();v23OrgToggle(\'' + escapeAttr(id) + '\',this)">' +
+      part('s', V23_SRCH, 'Recherche', sr) + part('o', V23_OK, 'Propose', of) +
+      '<span class="v23-go"><span>' + (open ? 'Réduire' : 'Détails') + '</span>' + V23_CHEV + '</span></button>';
+    const fold = document.createElement('div');
+    fold.className = 'v23-fold';
+    grid.parentNode.insertBefore(fold, grid);
+    fold.appendChild(grid);
+    fold.insertAdjacentHTML('beforebegin', btn);
+    item.classList.add('v23-org');
+    item.classList.toggle('v23-open', open);
+  });
+}
+
+const _v23RenderOrgs = renderOrgsList;
+renderOrgsList = function() {
+  const r = _v23RenderOrgs.apply(this, arguments);
+  try { v23OrgCards(); } catch (e) { console.error(e); }
+  return r;
+};
+
+/* ----- Négociations ----- */
+function v23NegToggle(id, btn) {
+  const item = btn && btn.closest('.v19-item');
+  const open = !v23NegOpen.has(id);
+  if (open) v23NegOpen.add(id); else v23NegOpen.delete(id);
+  if (item) v23NegState(item, open);
+}
+function v23NegState(item, open) {
+  item.classList.toggle('v23-open', open);
+  const b = item.querySelector('.v23-more');
+  if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.querySelector('span').textContent = open ? 'Réduire' : 'Détails'; }
+}
+
+// Un texte de Proposition / Notes dépasse-t-il sa ligne ?
+function v23Cut(qs) {
+  return qs.some(q => {
+    const p = q.querySelector('p'); if (!p) return false;
+    if (p.offsetParent) return p.scrollHeight > p.clientHeight + 2;
+    const t = p.textContent.trim();
+    return /\n/.test(t) || t.length > 90;
+  });
+}
+
+function v23NegCards() {
+  document.querySelectorAll('#negList .v19-item').forEach(item => {
+    if (item.classList.contains('v23-neg')) return;
+    const id = item.dataset.id || '';
+    const lost = item.classList.contains('v19-refused');
+    const foot = item.querySelector('.v19-foot');
+    if (!foot) return;
+    const qs = [...item.querySelectorAll('.v19-q')];
+    // Proposition et Notes regroupées, une ligne chacune
+    if (qs.length) {
+      const box = document.createElement('div');
+      box.className = 'v23-qs';
+      qs[0].parentNode.insertBefore(box, qs[0]);
+      qs.forEach(q => box.appendChild(q));
+    }
+    // Ligne de résumé d'une négo refusée : étape d'arrêt, raison, date
+    let line = '';
+    if (lost) {
+      const st = item.querySelector('.v19-steps li.stop span');
+      const why = item.querySelector('.v19-why b');
+      const facts = [...item.querySelectorAll('.v19-f')];
+      const start = facts.find(f => (f.querySelector('.l') || {}).textContent === 'Début');
+      const bits = [];
+      if (st) bits.push('Arrêtée à l\'étape <b>' + escapeHtml(st.textContent.replace(/\s*✕\s*$/, '')) + '</b>');
+      if (why) bits.push('<span class="w">' + escapeHtml(why.textContent) + '</span>');
+      if (start && start.querySelector('b')) bits.push('début ' + escapeHtml(start.querySelector('b').textContent));
+      line = '<p class="v23-line">' + (bits.join('<i>·</i>') || 'Négo refusée') + '</p>';
+    }
+    // Le bouton Détails n'apparaît que s'il y a vraiment quelque chose de caché
+    const needs = lost || v23Cut(qs);
+    const more = needs ? '<button type="button" class="v23-more" aria-expanded="false" onclick="v23NegToggle(\'' + escapeAttr(id) + '\',this)"><span>Détails</span>' + V23_CHEV + '</button>' : '';
+    const facts = item.querySelector('.v19-facts');
+    const lead = foot.firstElementChild && !foot.firstElementChild.classList.contains('icon-btn');
+    if (!lost && facts && !lead) {
+      // Les boutons rejoignent la ligne d'infos : une ligne de moins
+      let row = facts.parentNode.classList.contains('v19-row') ? facts.parentNode : null;
+      if (!row) { row = document.createElement('div'); row.className = 'v19-row'; facts.parentNode.insertBefore(row, facts); row.appendChild(facts); }
+      row.classList.add('v23-row');
+      if (more) row.insertAdjacentHTML('beforeend', more);
+      row.appendChild(foot);
+    } else if (needs) {
+      const bar = document.createElement('div');
+      bar.className = 'v23-bar';
+      bar.innerHTML = line + more;
+      bar.appendChild(foot);
+      item.appendChild(bar);
+      const row = item.querySelector('.v19-row');
+      if (row && !row.querySelector('.v19-facts *')) row.remove();
+    }
+    item.classList.add('v23-neg');
+    item.classList.toggle('v23-lost', lost);
+    v23NegState(item, v23NegOpen.has(id));
+  });
+}
+
+const _v23RenderNeg = renderNegList;
+renderNegList = function() {
+  const r = _v23RenderNeg.apply(this, arguments);
+  try { v23NegCards(); } catch (e) { console.error(e); }
+  return r;
+};
+try { v23OrgCards(); v23NegCards(); } catch (e) {}
 
 /* ============================================================
    INIT
