@@ -5923,6 +5923,121 @@
   }
   :root[data-theme="light"] .neg-list-item.v19-item.v23-lost:not(.v23-open) { background: var(--bg-1); }
   @media (prefers-reduced-motion: reduce) { .v23-org.v23-open .v23-fold { animation: none; } .v23-go svg, .v23-more svg { transition: none; } }
+  /* ============================================================
+     v24 — Besoins du joueur (onglet Notes)
+     ============================================================ */
+  .v24-needs {
+    position: relative; margin-bottom: 14px; padding: 14px;
+    border-radius: 12px; border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(57,255,132,0.06), rgba(0,0,0,0.28) 70%);
+  }
+  .v24-needs::before {
+    content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green);
+  }
+  .v24-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .v24-ic {
+    width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+    display: grid; place-items: center; color: var(--neon-green);
+    background: rgba(57,255,132,0.12); border: 1px solid rgba(57,255,132,0.28);
+  }
+  .v24-ic svg { width: 15px; height: 15px; }
+  .v24-tt { min-width: 0; }
+  .v24-tt h4 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--text); }
+  .v24-tt span { font-size: 11.5px; color: var(--text-dim); }
+
+  .v24-list { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .v24-it {
+    display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 6px 4px 4px;
+    border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.025);
+    animation: v24In .28s cubic-bezier(0.16,1,0.3,1);
+  }
+  .v24-it.must { border-color: rgba(255,210,61,0.32); background: rgba(255,210,61,0.06); }
+  .v24-it.done { opacity: .62; }
+  .v24-it.done .v24-tx { text-decoration: line-through; text-decoration-color: var(--text-mute); }
+  .v24-tx { flex: 1; min-width: 0; font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
+  .v24-tag {
+    flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px; color: var(--text-dim); border: 1px solid var(--border);
+  }
+  .v24-it.must .v24-tag { color: var(--neon-yellow); border-color: rgba(255,210,61,0.4); }
+  .v24-it.done .v24-tag { color: var(--neon-green); border-color: rgba(57,255,132,0.4); }
+  .v24-pr, .v24-ok, .v24-rm {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; padding: 0;
+    display: grid; place-items: center; cursor: pointer;
+    background: transparent; border: 1px solid transparent; color: var(--text-mute);
+    transition: color .2s, background .2s, border-color .2s, transform .2s;
+  }
+  .v24-pr svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .v24-ok svg, .v24-rm svg { width: 13px; height: 13px; }
+  .v24-pr:hover { color: var(--neon-yellow); background: rgba(255,210,61,0.1); }
+  .v24-it.must .v24-pr { color: var(--neon-yellow); }
+  .v24-it.must .v24-pr svg { fill: currentColor; filter: drop-shadow(0 0 4px rgba(255,210,61,0.6)); }
+  .v24-ok:hover, .v24-it.done .v24-ok { color: var(--neon-green); background: rgba(57,255,132,0.1); border-color: rgba(57,255,132,0.3); }
+  .v24-rm:hover { color: var(--neon-red); background: rgba(255,82,82,0.1); }
+  .v24-pr:active, .v24-ok:active, .v24-rm:active { transform: scale(.9); }
+  .v24-pr:focus-visible, .v24-ok:focus-visible, .v24-rm:focus-visible, .v24-chip:focus-visible, .v24-org:focus-visible, .v24-btn:focus-visible {
+    outline: 2px solid var(--neon-green); outline-offset: 2px;
+  }
+
+  .v24-match { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+  .v24-ml { font-size: 11px; color: var(--text-dim); margin-right: 2px; }
+  .v24-org {
+    display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px 0 10px;
+    border-radius: 999px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600;
+    color: var(--neon-cyan); background: rgba(34,211,238,0.08); border: 1px solid rgba(34,211,238,0.3);
+    transition: background .2s, box-shadow .2s;
+  }
+  .v24-org b { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(34,211,238,0.18); }
+  .v24-org:hover { background: rgba(34,211,238,0.16); box-shadow: 0 0 12px rgba(34,211,238,0.25); }
+
+  .v24-add { display: flex; gap: 8px; }
+  .v24-in {
+    flex: 1; min-width: 0; height: 36px; padding: 0 12px; border-radius: 10px;
+    background: var(--bg-1, rgba(0,0,0,0.3)); border: 1px solid var(--border); color: var(--text);
+    font: inherit; font-size: 13px; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .v24-in::placeholder { color: var(--text-mute); }
+  .v24-in:focus { border-color: rgba(57,255,132,0.5); box-shadow: 0 0 0 3px rgba(57,255,132,0.12); }
+  .v24-btn {
+    flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 10px; cursor: pointer;
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--neon-green); background: rgba(57,255,132,0.1); border: 1px solid rgba(57,255,132,0.35);
+    transition: background .2s, box-shadow .2s;
+  }
+  .v24-btn:hover { background: rgba(57,255,132,0.18); box-shadow: 0 0 14px rgba(57,255,132,0.25); }
+  .v24-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .v24-chip {
+    display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 8px;
+    border-radius: 999px; cursor: pointer; font: inherit; font-size: 11.5px;
+    color: var(--text-dim); background: transparent; border: 1px dashed var(--border-strong);
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .v24-chip svg { width: 11px; height: 11px; }
+  .v24-chip:hover { color: var(--neon-green); border-color: rgba(57,255,132,0.5); border-style: solid; background: rgba(57,255,132,0.06); }
+  .v24-sub { color: var(--neon-green); }
+
+  .player-mini .v24-mini { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .player-mini .v24-mini span {
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 10.5px; padding: 1px 7px; border-radius: 999px;
+    color: var(--text-dim); border: 1px solid var(--border-strong);
+  }
+  .player-mini .v24-mini span.must { color: var(--neon-yellow); border-color: rgba(255,210,61,0.4); }
+  .player-mini .v24-mini span.more { color: var(--text-mute); }
+
+  :root[data-theme="light"] .v24-needs { background: linear-gradient(180deg, rgba(22,163,74,0.06), rgba(0,0,0,0.02) 70%); }
+  :root[data-theme="light"] .v24-it { background: rgba(0,0,0,0.02); }
+  :root[data-theme="light"] .v24-it.must { border-color: rgba(202,138,4,0.35); background: rgba(202,138,4,0.06); }
+
+  @keyframes v24In { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 560px) {
+    .v24-tag { display: none; }
+    .v24-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -14px; padding-right: 14px; }
+    .v24-chips::-webkit-scrollbar { display: none; }
+    .v24-chip { flex-shrink: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .v24-it { animation: none; } }
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -23395,6 +23510,199 @@ renderNegList = function() {
   return r;
 };
 try { v23OrgCards(); v23NegCards(); } catch (e) {}
+
+/* ============================================================
+   v24 — Besoins du joueur dans l'onglet Notes
+   ============================================================ */
+const V24_PRESETS = [
+  { t: 'Salaire', k: ['salaire', 'salari', 'remuner', 'paye', 'paie', '€', 'euro', 'fixe'] },
+  { t: 'Matériel / setup', k: ['materiel', 'setup', 'souris', 'clavier', 'casque', 'ecran', 'hardware', 'periph', ' pc'] },
+  { t: 'Coach / VOD', k: ['coach', 'vod', 'analyse', 'entraineur'] },
+  { t: 'Manager dédié', k: ['manager', 'management', 'accompagnement'] },
+  { t: 'Visibilité / réseaux', k: ['reseau', 'visibilit', 'tiktok', 'twitter', 'instagram', 'social', 'youtube'] },
+  { t: 'Monteur / graphiste', k: ['monteur', 'montage', 'miniature', 'graphi', 'banniere', 'design', 'logo'] },
+  { t: 'Streaming / cast', k: ['stream', 'twitch', 'cast'] },
+  { t: 'Frais de LAN / bootcamp', k: ['lan', 'frais', 'deplacement', 'bootcamp', 'voyage', 'hebergement'] },
+  { t: 'Duo / trio stable', k: ['duo', 'trio', 'squad', 'mate'] },
+  { t: 'Maillot / merch', k: ['maillot', 'jersey', 'merch', 'tenue'] },
+  { t: 'Suivi mental', k: ['mental', 'psy', 'preparateur'] },
+];
+const V24_STOP = new Set(['avec', 'pour', 'dans', 'plus', 'tres', 'une', 'des', 'les', 'sans', 'mais', 'avoir', 'etre', 'veut', 'besoin', 'besoins', 'aide', 'bonne', 'bien', 'leur', 'leurs', 'cette', 'tout', 'tous', 'les', 'des', 'une', 'pas', 'qui', 'que', 'par', 'sur', 'son', 'ses', 'est', 'aux', 'avoir', 'fois', 'mois', 'jour', 'jouer']);
+const V24_I = {
+  must: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+};
+
+function v24Norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function v24Needs(p) { return Array.isArray(p && p.needs) ? p.needs : []; }
+function v24Keys(text) {
+  const n = v24Norm(text);
+  const pre = V24_PRESETS.find(x => v24Norm(x.t) === n);
+  if (pre) return pre.k;
+  return n.split(/[^a-z0-9€]+/).filter(w => w.length >= 3 && !V24_STOP.has(w));
+}
+/* Orgas dont le champ « Propose » répond aux besoins encore ouverts */
+function v24Matches(p) {
+  const open = v24Needs(p).filter(n => !n.done);
+  if (!open.length || typeof orgs === 'undefined') return [];
+  const res = [];
+  orgs.forEach(o => {
+    const off = ' ' + v24Norm(o.offering || '') + ' ';
+    if (off.trim().length < 2) return;
+    const hit = open.filter(n => v24Keys(n.text).some(k => off.includes(k)));
+    if (hit.length) res.push({ o, hit, must: hit.filter(n => n.prio === 'must').length });
+  });
+  return res.sort((a, b) => (b.must - a.must) || (b.hit.length - a.hit.length)).slice(0, 4);
+}
+
+function v24Html(p) {
+  const needs = v24Needs(p);
+  const order = { must: 0, nice: 1 };
+  const list = needs.slice().sort((a, b) => (a.done - b.done) || (order[a.prio] - order[b.prio]) || (a.createdAt - b.createdAt));
+  const have = new Set(needs.map(n => v24Norm(n.text)));
+  const pid = escapeAttr(p.id);
+  const open = needs.filter(n => !n.done).length;
+  const met = needs.length - open;
+  const items = list.map(n => {
+    const id = escapeAttr(n.id);
+    return '<li class="v24-it' + (n.prio === 'must' ? ' must' : '') + (n.done ? ' done' : '') + '">' +
+      '<button type="button" class="v24-pr" onclick="v24Prio(\'' + pid + '\',\'' + id + '\')" title="' + (n.prio === 'must' ? 'Indispensable — passer en souhaité' : 'Souhaité — passer en indispensable') + '" aria-label="Changer la priorité">' + V24_I.must + '</button>' +
+      '<span class="v24-tx">' + escapeHtml(n.text) + '</span>' +
+      '<span class="v24-tag">' + (n.done ? 'Obtenu' : n.prio === 'must' ? 'Indispensable' : 'Souhaité') + '</span>' +
+      '<button type="button" class="v24-ok" onclick="v24Done(\'' + pid + '\',\'' + id + '\')" title="' + (n.done ? 'Remettre en attente' : 'Marquer comme obtenu') + '" aria-label="Obtenu">' + V24_I.ok + '</button>' +
+      '<button type="button" class="v24-rm" onclick="v24Del(\'' + pid + '\',\'' + id + '\')" title="Retirer" aria-label="Retirer">' + V24_I.x + '</button>' +
+    '</li>';
+  }).join('');
+  const chips = V24_PRESETS.filter(x => !have.has(v24Norm(x.t))).map(x =>
+    '<button type="button" class="v24-chip" onclick="v24Add(\'' + pid + '\',this.dataset.t)" data-t="' + escapeAttr(x.t) + '">' + V24_I.plus + escapeHtml(x.t) + '</button>'
+  ).join('');
+  const m = v24Matches(p);
+  const match = m.length ? '<div class="v24-match"><span class="v24-ml">Orgas qui le proposent</span>' + m.map(r =>
+    '<button type="button" class="v24-org" onclick="v24OpenOrg(\'' + escapeAttr(r.o.id) + '\')" title="' + escapeAttr('Propose : ' + r.hit.map(n => n.text).join(', ')) + '">' +
+      escapeHtml(r.o.name || 'Orga') + '<b>' + r.hit.length + '/' + open + '</b></button>'
+  ).join('') + '</div>' : '';
+  return '<div class="v24-hd">' +
+      '<span class="v24-ic">' + V24_I.head + '</span>' +
+      '<div class="v24-tt"><h4>Besoins du joueur</h4><span>' +
+        (needs.length ? open + ' en attente' + (met ? ' · ' + met + ' obtenu' + (met > 1 ? 's' : '') : '') : 'Ce qu\'il attend d\'une orga') +
+      '</span></div>' +
+    '</div>' +
+    (items ? '<ul class="v24-list">' + items + '</ul>' : '') +
+    match +
+    '<div class="v24-add">' +
+      '<input type="text" class="v24-in" maxlength="80" placeholder="Autre besoin… (ex. 2 cups payées par mois)" aria-label="Nouveau besoin" onkeydown="if(event.key===\'Enter\'){event.preventDefault();v24AddInput(\'' + pid + '\',this)}">' +
+      '<button type="button" class="v24-btn" onclick="v24AddInput(\'' + pid + '\',this.previousElementSibling)">Ajouter</button>' +
+    '</div>' +
+    (chips ? '<div class="v24-chips">' + chips + '</div>' : '');
+}
+
+function v24Mount(p) {
+  const root = document.getElementById('notesModalContent');
+  if (!root || !p) return;
+  let box = root.querySelector('.v24-needs');
+  if (!box) {
+    box = document.createElement('section');
+    box.className = 'v24-needs';
+    box.setAttribute('aria-label', 'Besoins du joueur');
+    const head = root.querySelector('.detail-header');
+    if (head) head.after(box); else root.prepend(box);
+  }
+  box.innerHTML = v24Html(p);
+  const sub = root.querySelector('.detail-header h2 + div');
+  if (sub && !sub.querySelector('.v24-sub')) {
+    const n = v24Needs(p).filter(x => !x.done).length;
+    if (n) sub.insertAdjacentHTML('beforeend', '<span class="v24-sub"> · ' + n + ' besoin' + (n > 1 ? 's' : '') + '</span>');
+  }
+}
+
+async function v24Save(p, focusInput) {
+  v24Mount(p);
+  const sub = document.querySelector('#notesModalContent .v24-sub');
+  const n = v24Needs(p).filter(x => !x.done).length;
+  if (sub) sub.textContent = n ? ' · ' + n + ' besoin' + (n > 1 ? 's' : '') : '';
+  else if (n) { const s = document.querySelector('#notesModalContent .detail-header h2 + div'); if (s) s.insertAdjacentHTML('beforeend', '<span class="v24-sub"> · ' + n + ' besoin' + (n > 1 ? 's' : '') + '</span>'); }
+  if (focusInput) { const i = document.querySelector('#notesModalContent .v24-in'); if (i) i.focus(); }
+  if (currentTab === 'notes') renderNotesGrid();
+  try { await savePlayerKey(p); } catch (e) { showToast(e.message, 'error'); }
+}
+function v24P(id) { return players.find(x => x.id === id); }
+function v24Add(pid, text, focusInput) {
+  const p = v24P(pid); text = String(text || '').trim().slice(0, 80);
+  if (!p || !text) return;
+  if (!Array.isArray(p.needs)) p.needs = [];
+  const ex = p.needs.find(n => v24Norm(n.text) === v24Norm(text));
+  if (ex) { ex.done = false; v24Save(p, focusInput); return; }
+  p.needs.push({ id: genId('nd'), text, prio: 'nice', done: false, createdAt: Date.now() });
+  v24Save(p, focusInput);
+}
+function v24AddInput(pid, input) {
+  if (!input) return;
+  const v = input.value.trim();
+  if (!v) { input.focus(); return; }
+  v24Add(pid, v, true);
+}
+function v24Prio(pid, id) {
+  const p = v24P(pid); const n = p && v24Needs(p).find(x => x.id === id);
+  if (!n) return;
+  n.prio = n.prio === 'must' ? 'nice' : 'must';
+  v24Save(p);
+}
+function v24Done(pid, id) {
+  const p = v24P(pid); const n = p && v24Needs(p).find(x => x.id === id);
+  if (!n) return;
+  n.done = !n.done;
+  v24Save(p);
+}
+function v24Del(pid, id) {
+  const p = v24P(pid); if (!p) return;
+  p.needs = v24Needs(p).filter(x => x.id !== id);
+  v24Save(p);
+}
+function v24OpenOrg(id) {
+  closeNotesModal();
+  switchTab('orgs');
+  setTimeout(() => { try { openOrgInteractionsModal(id); } catch (e) {} }, 260);
+}
+
+const _v24RenderNotesModal = renderNotesModal;
+renderNotesModal = function(p) {
+  const r = _v24RenderNotesModal.apply(this, arguments);
+  try { v24Mount(p); } catch (e) {}
+  return r;
+};
+
+const _v24RenderNotesGrid = renderNotesGrid;
+renderNotesGrid = function() {
+  const r = _v24RenderNotesGrid.apply(this, arguments);
+  try {
+    document.querySelectorAll('#notesGrid .player-mini').forEach(card => {
+      const m = (card.getAttribute('onclick') || '').match(/openNotesModal\('([^']+)'\)/);
+      const p = m && v24P(m[1]);
+      if (!p) return;
+      const open = v24Needs(p).filter(n => !n.done);
+      if (!open.length) return;
+      const st = card.querySelector('.stat-mini');
+      if (st) st.textContent = st.textContent + ' · ' + open.length + ' besoin' + (open.length > 1 ? 's' : '');
+      const must = open.filter(n => n.prio === 'must');
+      const show = (must.length ? must : open).slice(0, 2);
+      const info = card.querySelector('.info-mini');
+      if (info && !info.querySelector('.v24-mini')) {
+        info.insertAdjacentHTML('beforeend', '<div class="v24-mini">' + show.map(n =>
+          '<span class="' + (n.prio === 'must' ? 'must' : '') + '">' + escapeHtml(n.text) + '</span>').join('') +
+          (open.length > show.length ? '<span class="more">+' + (open.length - show.length) + '</span>' : '') + '</div>');
+      }
+    });
+  } catch (e) {}
+  return r;
+};
+
+(function v24Hint() {
+  const h = document.querySelector('#view-notes > p');
+  if (h && /tes notes le concernant/.test(h.textContent)) h.textContent = 'Clique sur un joueur pour noter tes observations et ce dont il a besoin (salaire, coach, matériel…).';
+})();
 
 /* ============================================================
    INIT
