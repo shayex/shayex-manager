@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idées lot 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday : un nouveau catalogue d'idées à tester, dans l'univers du site Shayex
+   IDEA le book de propositions d'un studio : chaque idée est une carte vivante qu'on manipule et qu'on coche
+   PICTURE un téléphone qui montre le dashboard dans le style choisi, puis une carte par idée : givré, teinté, liquide, fumé, plaque unique, halos, reflet, barres en verre, éclat
+   COLOUR le thème du site : fond nuit #07070b, cartes bg-2/bg-1, violet #a259ff, rose #ff3ea5, cyan, vert, orange
+   TYPE Inter partout, comme le site
+   LAYOUT titre et filtres en haut, grille de cartes en colonnes automatiques, barre de sélection fixe en bas ; une colonne sur mobile */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f9,#07070b);--b1:light-dark(#ffffff,#0d0d14);--b2:light-dark(#fbfaff,#14141d);--b3:light-dark(#eeecf6,#1c1c28);
+--line:light-dark(rgba(20,20,40,.10),rgba(255,255,255,.08));--line2:light-dark(rgba(20,20,40,.18),rgba(255,255,255,.16));
+--ink:light-dark(#14141d,#f3f3f7);--dim:light-dark(#55556a,#9a9aab);--mute:light-dark(#7a7a8e,#6f6f82);
+--pu:light-dark(#7c3aed,#a259ff);--pk:light-dark(#db2777,#ff3ea5);--cy:light-dark(#0891b2,#22d3ee);--or:light-dark(#ea580c,#ff8a3d);--gr:light-dark(#16a34a,#39ff84);--rd:light-dark(#dc2626,#ff5252);--ye:light-dark(#ca8a04,#ffd23d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60vw 50vh at 10% -10%,color-mix(in srgb,var(--pu) 18%,transparent),transparent 70%),radial-gradient(50vw 45vh at 100% 10%,color-mix(in srgb,var(--cy) 10%,transparent),transparent 70%)}
+main{position:relative;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 120px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0}
+p{margin:0}
+.lead{color:var(--dim);max-width:64ch}
+.top{margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{font:inherit;font-size:14px;font-weight:500;padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line2);background:var(--b2);color:var(--dim);cursor:pointer}
+.chip b{font-weight:600;color:var(--mute);margin-left:4px}
+.chip.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.chip.on b{color:#fff;opacity:.8}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--b2),var(--b1));overflow:hidden;transition:border-color .25s}
+.card:hover{border-color:var(--line2)}
+.card.sel{border-color:color-mix(in srgb,var(--pk) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--pk) 40%,transparent),0 0 30px color-mix(in srgb,var(--pk) 14%,transparent)}
+.card[hidden]{display:none}
+.demo{position:relative;height:210px;border-bottom:1px solid var(--line);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--pu) 10%,var(--b1)),var(--b1));overflow:hidden;display:grid;place-items:center;padding:14px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.num{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:9px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
+.eff{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.body p{color:var(--dim);font-size:14.5px}
+.why{font-size:13.5px;color:var(--mute)}
+.why b{color:var(--ink);font-weight:600}
+.pick{font:inherit;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--b3);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.pick svg{width:16px;height:16px}
+.pick .ck{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s}
+.sel .pick{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.sel .pick .ck{stroke-dashoffset:0}
+.mini{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;min-height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--b2);color:var(--ink);cursor:pointer}
+.mini.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--b3);border:1px solid var(--line)}
+.seg button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;min-height:32px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}
+.seg button.on{color:var(--ink);background:var(--b1);box-shadow:0 0 0 1px var(--line2)}
+.w{width:100%;max-width:290px}
+.small{font-size:12px;color:var(--mute)}
+
+/* 126 verre : commun */
+.gw{position:relative;isolation:isolate}
+.orbs{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.orbs i{position:absolute;border-radius:50%;filter:blur(38px);opacity:light-dark(.32,.5);animation:orb11 16s ease-in-out infinite alternate}
+.orbs .o1{width:48%;aspect-ratio:1;left:-10%;top:4%;background:var(--pu)}
+.orbs .o2{width:42%;aspect-ratio:1;right:-8%;top:34%;background:var(--gr);opacity:light-dark(.16,.14);animation-delay:-6s}
+.orbs .o3{width:44%;aspect-ratio:1;left:26%;bottom:-16%;background:var(--cy);opacity:light-dark(.22,.3);animation-delay:-11s}
+@keyframes orb11{to{transform:translate(14%,-12%) scale(1.15)}}
+.no-orbs .orbs,.gx-now .orbs{display:none}
+.gg{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{position:relative;border-radius:16px;padding:12px 12px 11px;overflow:hidden;display:grid;gap:3px;transition:background .4s,box-shadow .4s,border-color .4s}
+.gc>.l,.gc>.v,.gc>.s,.gc>.in{position:relative;z-index:2}
+.gc .l{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc .v{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gc .v small{font-size:13px;font-weight:600;color:var(--dim);margin-left:2px}
+.gc .s{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* actuel */
+.gx-now .gc{background:linear-gradient(180deg,light-dark(#ffffff,#15131d),light-dark(#f7f6fb,#0e0d14));border:1px solid var(--line)}
+.gx-now .gc::after{content:"";position:absolute;top:-26px;right:-26px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 70%);opacity:.22;pointer-events:none}
+/* givré */
+.gx-frost .gc{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.22)),0 10px 28px light-dark(rgba(60,40,120,.12),rgba(0,0,0,.28))}
+/* teinté */
+.gx-tint .gc{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 5%,transparent) 72%);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 26px color-mix(in srgb,var(--c) 22%,transparent)}
+/* liquide */
+.gx-liquid .gc{background:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid transparent;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(0,0,0,.22),inset 0 0 22px rgba(255,255,255,.07),0 14px 30px light-dark(rgba(60,40,120,.14),rgba(0,0,0,.32))}
+.gx-liquid .gc::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 40%),radial-gradient(110% 60% at 0% 0%,rgba(255,255,255,.16),transparent 55%);pointer-events:none;z-index:1}
+.gx-liquid .gc::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,.06) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:1}
+/* fumé */
+.gx-smoke .gc{background:light-dark(rgba(255,255,255,.4),rgba(8,7,14,.46));-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);border:1px solid light-dark(rgba(20,20,40,.07),rgba(255,255,255,.06));box-shadow:0 14px 32px light-dark(rgba(60,40,120,.12),rgba(0,0,0,.4))}
+.gx-smoke .gc::before{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);box-shadow:0 0 12px var(--c);z-index:1}
+/* plaque unique */
+.gx-slab .gg{gap:0;border-radius:20px;overflow:hidden;background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.13));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.2)),0 12px 30px light-dark(rgba(60,40,120,.12),rgba(0,0,0,.3))}
+.gx-slab .gg .gc{border-radius:0;background:none;padding:13px 14px}
+.gx-slab .gg .gc:nth-child(odd){border-right:1px solid light-dark(rgba(20,20,40,.08),rgba(255,255,255,.08))}
+.gx-slab .gg .gc:nth-child(n+3){border-top:1px solid light-dark(rgba(20,20,40,.08),rgba(255,255,255,.08))}
+.gx-slab .gp{background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.13))}
+/* reflet qui suit le doigt */
+.gc .sh{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(130px circle at var(--mx,50%) var(--my,0%),light-dark(rgba(255,255,255,.7),rgba(255,255,255,.2)),transparent 65%);opacity:0;transition:opacity .35s}
+.shine .gc .sh{opacity:var(--o,0)}
+/* éclat */
+.gc .gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;z-index:1}
+.gc .gl::before{content:"";position:absolute;top:-40%;bottom:-40%;width:45%;left:-70%;background:linear-gradient(100deg,transparent,light-dark(rgba(255,255,255,.85),rgba(255,255,255,.3)),transparent);transform:skewX(-16deg)}
+.glint-go .gc .gl::before{animation:gl11 1s cubic-bezier(.3,.6,.4,1) var(--d,0s) both}
+@keyframes gl11{to{left:140%}}
+
+/* démos des cartes */
+.gd{width:100%;max-width:300px;padding:14px 10px;border-radius:18px}
+.gd .tg{position:absolute;z-index:3;right:6px;bottom:-4px}
+.gd .hint{position:relative;z-index:2;margin-top:8px;font-size:11.5px;color:var(--dim);text-align:center}
+.gd.dk{height:182px;padding:0;overflow:hidden;border-radius:16px;border:1px solid var(--line)}
+.gd.dk .rl{position:relative;z-index:1;display:grid;gap:8px;padding:10px;animation:rl11 9s linear infinite}
+.gd.dk .rl .gc{padding:9px 11px}
+@keyframes rl11{to{transform:translateY(-50%)}}
+.gd.dk .tb,.gd.dk .bb{position:absolute;left:0;right:0;z-index:3;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12px;font-weight:600;transition:background .4s}
+.gd.dk .tb{top:0;height:36px}
+.gd.dk .bb{bottom:0;height:46px;justify-content:space-around;color:var(--dim);font-size:10px}
+.gd.dk .bb b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:18px;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.gd.dk.solid .tb,.gd.dk.solid .bb{background:light-dark(#fbfaff,#100e17)}
+.gd.dk:not(.solid) .tb,.gd.dk:not(.solid) .bb{background:light-dark(rgba(255,255,255,.45),rgba(16,14,24,.35));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
+.gd.dk:not(.solid) .tb{box-shadow:inset 0 -1px 0 light-dark(rgba(20,20,40,.08),rgba(255,255,255,.1))}
+.gd.dk:not(.solid) .bb{box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14))}
+.gd.dk .tg{bottom:auto;top:4px;right:6px}
+.gd .tg .mini{padding:4px 9px;min-height:28px;font-size:11.5px}
+
+/* aperçu téléphone */
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,4vw,48px);align-items:start;margin:6px 0 34px;padding:clamp(16px,3vw,28px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,var(--b2),var(--b1))}
+.pvc h2{font-size:22px;letter-spacing:-.02em;margin:0 0 4px}
+.pvc>p.small{margin:18px 0 8px;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.pvs,.pvx{display:flex;flex-wrap:wrap;gap:6px}
+.pvs button,.pvx button{font:inherit;font-size:13px;font-weight:600;padding:8px 12px;min-height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--b2);color:var(--dim);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.pvs button i,.pvx button i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--b3);color:var(--mute)}
+.pvs button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.pvs button.on i{background:rgba(255,255,255,.22);color:#fff}
+.pvx button[aria-pressed=true]{color:var(--ink);border-color:color-mix(in srgb,var(--cy) 60%,transparent);background:color-mix(in srgb,var(--cy) 10%,var(--b2))}
+.pvx button[aria-pressed=true]::before{content:"✓";color:var(--cy)}
+.pvt{margin-top:18px;color:var(--dim);font-size:14.5px;max-width:52ch;min-height:66px}
+.pvt b{color:var(--ink)}
+.ph{position:relative;width:100%;max-width:340px;height:680px;justify-self:center;border-radius:44px;padding:10px;background:light-dark(#d9d6e6,#05050a);box-shadow:0 0 0 1px var(--line2),0 30px 70px light-dark(rgba(60,40,120,.2),rgba(0,0,0,.55))}
+.scrw{position:relative;height:100%;border-radius:35px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 55% at 50% 0%,light-dark(#e9dcff,#3b1c55),transparent 72%),radial-gradient(90% 40% at 100% 70%,light-dark(#dcefff,#0f2a33),transparent 70%),light-dark(#f4f3f9,#0a070f)}
+.scr{position:relative;z-index:1;height:100%;overflow-y:auto;scrollbar-width:none;padding:0 14px 100px}
+.scr::-webkit-scrollbar{display:none}
+.scr .tb{position:sticky;top:0;z-index:5;margin:0 -14px;padding:34px 14px 10px;display:flex;align-items:center;gap:8px;transition:background .4s}
+.scrw:not(.bars) .tb{background:light-dark(#f4f0fb,#1d1029)}
+.scrw.bars .tb{background:light-dark(rgba(255,255,255,.4),rgba(20,12,30,.3));-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 -1px 0 light-dark(rgba(20,20,40,.07),rgba(255,255,255,.08))}
+.tb .ap{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cy),var(--pu) 55%,var(--pk));display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none}
+.tb .tt{flex:1;font-weight:600;font-size:14px;white-space:nowrap}
+.tb .ib{width:30px;height:30px;border-radius:50%;background:light-dark(rgba(20,20,40,.06),rgba(255,255,255,.07));border:1px solid var(--line);flex:none}
+.tb .ib.mo{width:46px;border-radius:99px;background:linear-gradient(90deg,var(--pu),var(--pk) 40%,light-dark(#e7e4f0,#111) 41%)}
+.scr .pill{display:flex;align-items:center;gap:8px;margin:4px 0 14px;padding:10px 14px;border-radius:99px;font-size:13px;font-weight:600;background:light-dark(#fff,#000);border:1px solid var(--line)}
+.scr .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr)}
+.scr h3{font-size:28px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--pu),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 2px}
+.scr .dt{font-size:12.5px;color:var(--dim);margin-bottom:12px}
+.scr .bm{display:inline-flex;gap:7px;align-items:center;font-size:13px;font-weight:600;padding:8px 13px;border-radius:12px;border:1px solid var(--line2);background:light-dark(rgba(255,255,255,.6),rgba(0,0,0,.35));margin-bottom:14px}
+.scr .gg{margin-bottom:12px}
+.scr .gp{display:block;padding:14px;margin-bottom:12px}
+.gp .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600}
+.gp .hd span{font-size:11.5px;color:var(--dim);font-weight:500}
+.gp .big{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:6px 0 10px}
+.gp .br{display:grid;grid-template-columns:52px 1fr 54px;gap:8px;align-items:center;font-size:11.5px;margin-top:6px;color:var(--dim)}
+.gp .br i{display:block;height:7px;border-radius:9px;background:linear-gradient(90deg,var(--pu),var(--pk))}
+.gp .br b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.gp .ct{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px}
+.gp .ct .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--pk));flex:none}
+.gp .ct span{flex:1;color:var(--dim)}.gp .ct span b{color:var(--ink);display:block}
+.gp .ct em{font-style:normal;font-weight:700;color:var(--or);font-size:12px}
+.dk11{position:absolute;z-index:6;left:10px;right:10px;bottom:10px;height:66px;border-radius:24px;display:flex;align-items:center;justify-content:space-around;font-size:10px;color:var(--dim);transition:background .4s,box-shadow .4s}
+.dk11 span{display:grid;justify-items:center;gap:3px}
+.dk11 span::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid currentColor;opacity:.75}
+.dk11 span.on{color:var(--pk)}
+.dk11 b{width:52px;height:52px;margin-top:-26px;border-radius:17px;display:grid;place-items:center;color:#fff;font-size:26px;font-weight:400;background:linear-gradient(135deg,var(--pu),var(--pk));box-shadow:0 8px 24px color-mix(in srgb,var(--pk) 45%,transparent)}
+.scrw:not(.bars) .dk11{background:light-dark(#fbfaff,#13111b);box-shadow:0 0 0 1px var(--line2)}
+.scrw.bars .dk11{background:light-dark(rgba(255,255,255,.4),rgba(18,14,28,.34));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.18)),0 0 0 1px light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1)),0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:860px){.pv{grid-template-columns:1fr}.ph{height:620px}}
+.gd .orbs i{filter:blur(34px);width:36%}
+.gd .orbs .o1{opacity:light-dark(.3,.36);left:-4%;top:-10%}
+.gd .orbs .o2{opacity:light-dark(.14,.12);right:2%;top:30%}
+.gd .orbs .o3{opacity:light-dark(.2,.2);left:34%;bottom:-30%}
+
+/* barre de sélection */
+.selbar{position:fixed;left:50%;bottom:16px;z-index:20;transform:translate(-50%,150%);transition:transform .45s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;width:min(760px,calc(100% - 24px));padding:10px 12px 10px 16px;border-radius:18px;background:color-mix(in srgb,var(--b1) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.selbar.on{transform:translate(-50%,0)}
+.selbar p{font-size:14px;flex:1 1 220px}
+.selbar p b{color:var(--pk)}
+.go{font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:10px 16px;border-radius:12px;border:0;color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk));cursor:pointer}
+.ghost{font:inherit;font-size:14px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--dim);cursor:pointer}
+.copied{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);padding:10px 14px;border-radius:12px;background:var(--b1);border:1px solid var(--gr);font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:21;max-width:calc(100% - 24px)}
+.copied.on{opacity:1}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.demo{height:220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Lot 11 : le dashboard en verre</h1>
+    <p class="lead">Cinq styles de verre pour les chiffres du dashboard, et quatre détails qui vont avec. Ton fond et tes couleurs ne changent pas. Coche celles qui te plaisent, puis copie ta sélection et colle-la dans la conversation.</p>
+  </div>
+  <section class="pv" aria-label="Aperçu du dashboard sur téléphone">
+    <div class="pvc">
+      <h2>Essaie sur ton dashboard</h2>
+      <p class="lead" style="font-size:14.5px">Change de style et active les détails : le téléphone se met à jour. Fais défiler l'écran pour voir le verre de la barre du bas.</p>
+      <p class="small">Style des cartes</p>
+      <div class="pvs" id="pvS" role="group" aria-label="Style des cartes"></div>
+      <p class="small">Détails</p>
+      <div class="pvx" id="pvX" role="group" aria-label="Détails"></div>
+      <p class="pvt" id="pvT" aria-live="polite"></p>
+    </div>
+    <div class="ph"><div class="scrw" id="pvW"><div class="scr" id="pvP"></div></div></div>
+  </section>
+  <div class="chips" role="group" aria-label="Filtrer les idées" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Les noms, chiffres et dates des démos sont des exemples. L'option « Cartes en verre » des Paramètres existe déjà, mais elle ne touche que les cartes des joueurs : ce lot l'étend au dashboard. Prends un seul style (126 à 130), les détails 131 à 134 se combinent avec n'importe lequel.</p>
+</main>
+
+<div class="selbar" id="selbar" role="region" aria-label="Ma sélection">
+  <p id="seltext"></p>
+  <button type="button" class="ghost" id="clear">Tout retirer</button>
+  <button type="button" class="go" id="copy">Copier ma sélection</button>
+</div>
+<div class="copied" id="copied" role="status"></div>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const nf = v => new Intl.NumberFormat('fr-FR').format(Math.round(v));
+const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+const IDEAS = [
+  { n: 126, t: `Verre givré`, cat: ['design'], eff: 'Petit',
+    d: `Chaque carte du dashboard devient une plaque de verre dépoli : les couleurs du fond passent à travers, floutées, avec un fin liseré clair en haut. Le style le plus proche d'iOS, sobre et lisible.`,
+    w: `un dashboard plus léger, sans changer tes couleurs.`,
+    demo: `<div class="gd gw gx-frost" data-g></div>` },
+  { n: 127, t: `Verre teinté par chiffre`, cat: ['design'], eff: 'Petit',
+    d: `Le verre prend la couleur de son chiffre : violet pour les joueurs et le PR, vert pour les contrats et les gains, cyan pour les négos. Le bord et un léger halo reprennent la même teinte.`,
+    w: `reconnaître chaque chiffre à sa couleur, même de loin.`,
+    demo: `<div class="gd gw gx-tint" data-g></div>` },
+  { n: 128, t: `Verre liquide`, cat: ['design'], eff: 'Moyen',
+    d: `Un verre plus épais : reflet clair sur le haut, bords qui accrochent la lumière comme une goutte d'eau, ombre douce dessous. Le plus spectaculaire des cinq styles.`,
+    w: `l'effet « waouh » des apps récentes.`,
+    demo: `<div class="gd gw gx-liquid" data-g></div>` },
+  { n: 129, t: `Verre fumé`, cat: ['design'], eff: 'Petit',
+    d: `Un verre sombre et très flou, presque noir, avec une fine ligne néon en haut de chaque carte, à la couleur du chiffre.`,
+    w: `du verre sans perdre l'ambiance sombre et néon actuelle.`,
+    demo: `<div class="gd gw gx-smoke" data-g></div>` },
+  { n: 130, t: `Une seule plaque de verre`, cat: ['design'], eff: 'Petit',
+    d: `Les six chiffres sont posés sur une seule grande plaque de verre, séparés par de fines lignes, au lieu de six cartes. Moins de bords, plus calme.`,
+    w: `un bloc de chiffres qui se lit d'un coup d'œil.`,
+    demo: `<div class="gd gw gx-slab" data-g></div>` },
+  { n: 131, t: `Halos de couleur derrière le verre`, cat: ['design', 'motion'], eff: 'Petit',
+    d: `Le verre a besoin de quelque chose à flouter. De grandes taches très floues (violet, vert, cyan) dérivent lentement derrière les cartes. Ton fond reste le même, elles s'ajoutent par-dessus.`,
+    w: `sans elles, le verre ressemble juste à une carte grise.`,
+    demo: `<div class="gd gw gx-frost" data-g id="d131"><div class="tg"><button type="button" class="mini on" id="b131" aria-pressed="true">Halos : oui</button></div></div>` },
+  { n: 132, t: `Reflet qui suit le doigt`, cat: ['motion'], eff: 'Petit',
+    d: `Une lumière douce suit ton doigt ou ta souris sur les cartes en verre. Sur téléphone, elle peut aussi glisser quand tu inclines l'appareil (l'iPhone demande une autorisation la première fois).`,
+    w: `le verre paraît vivant quand on le touche.`,
+    demo: `<div class="gd gw gx-frost shine" data-g id="d132"><p class="hint">Passe le doigt ou la souris sur les cartes</p></div>` },
+  { n: 133, t: `En-tête et barre du bas en verre`, cat: ['design'], eff: 'Petit',
+    d: `Le haut de l'écran et la barre du bas deviennent en verre : le dashboard reste visible, flouté, quand il défile dessous.`,
+    w: `tout l'écran parle le même langage.`,
+    demo: `<div class="gd gw gx-frost dk" id="d133"><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div><div class="tb"><span>Shayex Manager</span></div><div class="rl" id="r133"></div><div class="bb"><span>Accueil</span><span>Joueurs</span><b>+</b><span>Négos</span><span>Plus</span></div><div class="tg"><button type="button" class="mini on" id="b133" aria-pressed="true">Verre : oui</button></div></div>` },
+  { n: 134, t: `Éclat à l'ouverture`, cat: ['motion'], eff: 'Petit',
+    d: `Quand le dashboard s'affiche ou qu'un chiffre change, un reflet traverse les cartes en diagonale, l'une après l'autre.`,
+    w: `un petit moment « premium » à chaque ouverture.`,
+    demo: `<div class="gd gw gx-frost" data-g id="d134"><div class="tg"><button type="button" class="mini on" id="b134">Rejouer</button></div></div>` },
+];
+const CATS = [['all', 'Tout'], ['design', 'Design'], ['motion', 'Animation'], ['sel', 'Ma sélection']];
+const CATN = { ergo: 'Ergonomie', design: 'Design', feature: 'Fonctionnalité', motion: 'Animation' };
+
+let sel = new Set();
+try { sel = new Set(JSON.parse(localStorage.getItem('lot11_sel') || '[]')); } catch (e) {}
+let filter = 'all';
+const save = () => { try { localStorage.setItem('lot11_sel', JSON.stringify([...sel])); } catch (e) {} };
+
+$('#grid').innerHTML = IDEAS.map(i => '<article class="card" data-n="' + i.n + '">' +
+  '<div class="demo" id="demo' + i.n + '">' + i.demo + '</div>' +
+  '<div class="body"><div class="meta"><span class="num">' + i.n + '</span>' + i.cat.map(c => '<span class="tag">' + CATN[c] + '</span>').join('') + '<span class="eff">Effort : ' + i.eff + '</span></div>' +
+  '<h3>' + i.t + '</h3><p>' + i.d + '</p><p class="why"><b>Pourquoi :</b> ' + i.w + '</p>' +
+  '<button type="button" class="pick" aria-pressed="false">' + ck + '<span>Je la veux</span></button></div></article>').join('');
+
+function renderChips() {
+  const count = k => k === 'all' ? IDEAS.length : k === 'sel' ? sel.size : IDEAS.filter(i => i.cat.includes(k)).length;
+  $('#chips').innerHTML = CATS.map(([k, l]) => '<button type="button" class="chip' + (filter === k ? ' on' : '') + '" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + l + '<b>' + count(k) + '</b></button>').join('');
+}
+function applyFilter() {
+  $$('.card').forEach(c => {
+    const i = IDEAS.find(x => x.n === +c.dataset.n);
+    c.hidden = !(filter === 'all' || (filter === 'sel' ? sel.has(i.n) : i.cat.includes(filter)));
+  });
+}
+function renderSel() {
+  $$('.card').forEach(c => {
+    const on = sel.has(+c.dataset.n);
+    c.classList.toggle('sel', on);
+    const b = $('.pick', c); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Choisie' : 'Je la veux';
+  });
+  const nums = [...sel].sort((a, b) => a - b);
+  $('#seltext').innerHTML = nums.length ? 'Ta sélection : <b>' + (nums.length > 1 ? 'les idées ' : 'l\'idée ') + nums.join(', ') + '</b>' : '';
+  $('#selbar').classList.toggle('on', nums.length > 0);
+  renderChips();
+  if (filter === 'sel') applyFilter();
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; renderChips(); applyFilter(); });
+$('#grid').addEventListener('click', e => {
+  const b = e.target.closest('.pick'); if (!b) return;
+  const n = +b.closest('.card').dataset.n;
+  sel.has(n) ? sel.delete(n) : sel.add(n); save(); renderSel();
+});
+$('#clear').addEventListener('click', () => { sel.clear(); save(); renderSel(); });
+$('#copy').addEventListener('click', async () => {
+  const txt = 'Je veux ' + $('#seltext').textContent.replace('Ta sélection : ', '') + '.';
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+  const c = $('#copied'); c.textContent = ok ? 'Copié : colle-le dans la conversation' : 'Copie refusée. Recopie : « ' + txt + ' »';
+  c.classList.add('on'); setTimeout(() => c.classList.remove('on'), ok ? 2200 : 6000);
+});
+function flip(list, mutate) {
+  const items = [...list.children];
+  const first = new Map(items.map(i => [i, i.getBoundingClientRect()]));
+  mutate();
+  if (RM) return;
+  items.forEach(i => {
+    const a = first.get(i), b = i.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    const dx = a.left - b.left, dy = a.top - b.top;
+    if (dx || dy) i.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3,1.2,.5,1)' });
+  });
+}
+
+
+
+/* 126 verre */
+const G_DATA = [
+  ['Joueurs', '4', '3 sous contrat · 1 free', '--pu'],
+  ['PR moyen roster', '9 870', '+4 % ce mois', '--pu'],
+  ['Contrats à surveiller', '1', 'Kazu · fin dans 20 j', '--gr'],
+  ['Gains totaux', '3 400<small>€</small>', '6 performances', '--gr'],
+  ['Négociations', '3', '2 en attente · 1 acceptée', '--cy'],
+  ['Taux d\'acceptation', '75<small>%</small>', '3 négos conclues', '--cy'],
+];
+const gCard = d => '<div class="gc" style="--c:var(' + d[3] + ')"><span class="sh"></span><span class="gl"></span><span class="l">' + d[0] + '</span><b class="v">' + d[1] + '</b><span class="s">' + d[2] + '</span></div>';
+const ORBS = '<div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>';
+$$('[data-g]').forEach(el => { el.insertAdjacentHTML('afterbegin', ORBS + '<div class="gg">' + gCard(G_DATA[0]) + gCard(G_DATA[3]) + '</div>'); });
+
+function shineOn(root) {
+  const move = e => {
+    $$('.gc', root).forEach(c => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      c.style.setProperty('--o', 1);
+    });
+  };
+  root.addEventListener('pointermove', move);
+  root.addEventListener('pointerdown', move);
+  root.addEventListener('pointerleave', () => $$('.gc', root).forEach(c => c.style.setProperty('--o', 0)));
+}
+function glint(root) {
+  if (RM) return;
+  root.classList.remove('glint-go');
+  $$('.gc', root).forEach((c, i) => c.style.setProperty('--d', (i * .09) + 's'));
+  void root.offsetWidth; root.classList.add('glint-go');
+}
+
+/* 131 halos */
+{
+  const d = $('#d131'), b = $('#b131');
+  b.addEventListener('click', () => { const off = d.classList.toggle('no-orbs'); b.setAttribute('aria-pressed', !off); b.textContent = 'Halos : ' + (off ? 'non' : 'oui'); b.classList.toggle('on', !off); });
+}
+/* 132 reflet */
+{
+  const d = $('#d132');
+  shineOn(d);
+  if (!RM) {
+    let t = 0, user = false, raf;
+    d.addEventListener('pointermove', () => { user = true; cancelAnimationFrame(raf); }, { once: true });
+    const tick = () => {
+      if (user) return;
+      t += .012;
+      const gr = $('.gg', d).getBoundingClientRect();
+      const x = gr.left + gr.width * (.5 + .45 * Math.sin(t)), y = gr.top + gr.height * (.5 + .4 * Math.sin(t * 1.7));
+      $$('.gc', d).forEach(c => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (x - r.left) + 'px'); c.style.setProperty('--my', (y - r.top) + 'px'); c.style.setProperty('--o', 1); });
+      raf = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !user) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf); })).observe(d);
+  }
+}
+/* 133 barres en verre */
+{
+  const d = $('#d133'), b = $('#b133');
+  const rows = G_DATA.map(gCard).join('');
+  $('#r133').innerHTML = rows + rows;
+  b.addEventListener('click', () => { const solid = d.classList.toggle('solid'); b.setAttribute('aria-pressed', !solid); b.textContent = 'Verre : ' + (solid ? 'non' : 'oui'); b.classList.toggle('on', !solid); });
+}
+/* 134 éclat */
+{
+  const d = $('#d134');
+  $('#b134').addEventListener('click', () => glint(d));
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => glint(d), 300); o.disconnect(); } }), { threshold: .6 }).observe(d);
+}
+
+/* aperçu téléphone */
+{
+  const STY = [['now', 'Actuel', ''], ['frost', 'Givré', 126], ['tint', 'Teinté', 127], ['liquid', 'Liquide', 128], ['smoke', 'Fumé', 129], ['slab', 'Une plaque', 130]];
+  const TXT = {
+    now: '<b>Ton dashboard aujourd\'hui</b> : cartes opaques, sombres, avec une petite tache de couleur dans le coin.',
+    frost: '<b>126 · Verre givré</b> : dépoli clair, les couleurs du fond passent à travers. Sobre et très lisible.',
+    tint: '<b>127 · Verre teinté</b> : chaque carte prend la couleur de son chiffre, avec un léger halo.',
+    liquid: '<b>128 · Verre liquide</b> : verre épais, reflet en haut, bords qui accrochent la lumière.',
+    smoke: '<b>129 · Verre fumé</b> : presque noir et très flou, avec une ligne néon en haut de chaque carte.',
+    slab: '<b>130 · Une seule plaque</b> : les six chiffres sur un seul grand verre, séparés par des lignes fines.',
+  };
+  const X = [['orbs', 'Halos', 131, true], ['shine', 'Reflet au doigt', 132, true], ['bars', 'Barres en verre', 133, true], ['glint', 'Éclat', 134, false]];
+  const W = $('#pvW'), P = $('#pvP');
+  P.innerHTML = '<div class="tb"><span class="ap">S</span><span class="tt">Shayex Manager</span><span class="ib"></span><span class="ib mo"></span><span class="ib"></span></div>' +
+    '<div class="pill">Tout est à jour</div><h3>Bonjour Shayex</h3><p class="dt">Dimanche 6 décembre · aucune relance aujourd\'hui</p><span class="bm">▤ Bilan du mois</span>' +
+    '<div class="gg">' + G_DATA.map(gCard).join('') + '</div>' +
+    '<div class="gc gp" style="--c:var(--pu)"><span class="sh"></span><span class="gl"></span><div class="in"><div class="hd">Gains par joueur <span>12 derniers mois</span></div><div class="big">3 400 €</div>' +
+    [['Nyxen', 88, '3 000 €'], ['Volta', 12, '400 €'], ['Kazu', 0, '0 €']].map(r => '<div class="br"><span>' + r[0] + '</span><i style="width:' + Math.max(r[1], 2) + '%"></i><b>' + r[2] + '</b></div>').join('') + '</div></div>' +
+    '<div class="gc gp" style="--c:var(--or)"><span class="sh"></span><span class="gl"></span><div class="in"><div class="hd">Contrats <span>à surveiller</span></div><div class="ct"><i class="av"></i><span><b>Kazu</b>Team Aurora</span><em>20 j</em></div></div></div>';
+  W.insertAdjacentHTML('afterbegin', ORBS);
+  W.insertAdjacentHTML('beforeend', '<div class="dk11"><span class="on">Accueil</span><span>Joueurs</span><b>+</b><span>Négos</span><span>Plus</span></div>');
+  let s = 'frost';
+  const st = { orbs: true, shine: true, bars: true, glint: false };
+  const S = $('#pvS'), XB = $('#pvX'), T = $('#pvT');
+  S.innerHTML = STY.map(x => '<button type="button" data-s="' + x[0] + '">' + (x[2] ? '<i>' + x[2] + '</i>' : '') + x[1] + '</button>').join('');
+  XB.innerHTML = X.map(x => '<button type="button" data-x="' + x[0] + '"><i>' + x[2] + '</i>' + x[1] + '</button>').join('');
+  const apply = () => {
+    W.className = 'scrw gw gx-' + s + (st.orbs ? '' : ' no-orbs') + (st.shine ? ' shine' : '') + (st.bars ? ' bars' : '');
+    $$('button', S).forEach(b => { const on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $$('button', XB).forEach(b => b.setAttribute('aria-pressed', !!st[b.dataset.x]));
+    T.innerHTML = TXT[s];
+    if (st.glint) glint(W);
+  };
+  S.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; s = b.dataset.s; apply(); });
+  XB.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[b.dataset.x] = !st[b.dataset.x]; apply(); });
+  shineOn(P);
+  P.addEventListener('scroll', () => { if (st.shine) $$('.gc', P).forEach(c => c.style.setProperty('--o', 0)); }, { passive: true });
+  apply();
+}
+
+renderChips();
+renderSel();
+}
+</script>
+</body>
+</html>

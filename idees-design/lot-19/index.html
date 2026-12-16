@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idées lot 19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday : un nouveau catalogue d'idées à tester, dans l'univers du site Shayex
+   IDEA le book de propositions d'un studio : chaque idée est une carte vivante qu'on manipule et qu'on coche
+   PICTURE la démo de chaque carte : jumeau, plis scellés, promesses, rapport de force, bon mois, antisèche, arguments, régularité, embouteillage, preuve, valeur du roster, réseau, revenus probables, feuille de route, secouer, poche, focus, remonter le temps, repères, refaire au suivant, message de l'orga, coins de visée, ancienneté, mini-carte, radar, ticket, téléportation, battement, combo, fissure
+   COLOUR le thème du site : fond nuit #07070b, cartes bg-2/bg-1, violet #a259ff, rose #ff3ea5, cyan, vert, orange
+   TYPE Inter partout, comme le site
+   LAYOUT titre et filtres en haut, grille de cartes en colonnes automatiques, barre de sélection fixe en bas ; une colonne sur mobile */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f9,#07070b);--b1:light-dark(#ffffff,#0d0d14);--b2:light-dark(#fbfaff,#14141d);--b3:light-dark(#eeecf6,#1c1c28);
+--line:light-dark(rgba(20,20,40,.10),rgba(255,255,255,.08));--line2:light-dark(rgba(20,20,40,.18),rgba(255,255,255,.16));
+--ink:light-dark(#14141d,#f3f3f7);--dim:light-dark(#55556a,#9a9aab);--mute:light-dark(#7a7a8e,#6f6f82);
+--pu:light-dark(#7c3aed,#a259ff);--pk:light-dark(#db2777,#ff3ea5);--cy:light-dark(#0891b2,#22d3ee);--or:light-dark(#ea580c,#ff8a3d);--gr:light-dark(#16a34a,#39ff84);--rd:light-dark(#dc2626,#ff5252);--ye:light-dark(#ca8a04,#ffd23d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60vw 50vh at 10% -10%,color-mix(in srgb,var(--pu) 18%,transparent),transparent 70%),radial-gradient(50vw 45vh at 100% 10%,color-mix(in srgb,var(--cy) 10%,transparent),transparent 70%)}
+main{position:relative;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 120px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:17px;line-height:1.3;margin:0}
+p{margin:0}
+.lead{color:var(--dim);max-width:64ch}
+.top{margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{font:inherit;font-size:14px;font-weight:500;padding:9px 14px;min-height:40px;border-radius:99px;border:1px solid var(--line2);background:var(--b2);color:var(--dim);cursor:pointer}
+.chip b{font-weight:600;color:var(--mute);margin-left:4px}
+.chip.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.chip.on b{color:#fff;opacity:.8}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--b2),var(--b1));overflow:hidden;transition:border-color .25s}
+.card:hover{border-color:var(--line2)}
+.card.sel{border-color:color-mix(in srgb,var(--pk) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--pk) 40%,transparent),0 0 30px color-mix(in srgb,var(--pk) 14%,transparent)}
+.card[hidden]{display:none}
+.demo{position:relative;height:210px;border-bottom:1px solid var(--line);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--pu) 10%,var(--b1)),var(--b1));overflow:hidden;display:grid;place-items:center;padding:14px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.num{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:9px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
+.eff{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.body p{color:var(--dim);font-size:14.5px}
+.why{font-size:13.5px;color:var(--mute)}
+.why b{color:var(--ink);font-weight:600}
+.pick{font:inherit;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--b3);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.pick svg{width:16px;height:16px}
+.pick .ck{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s}
+.sel .pick{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.sel .pick .ck{stroke-dashoffset:0}
+.mini{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;min-height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--b2);color:var(--ink);cursor:pointer}
+.mini.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--b3);border:1px solid var(--line)}
+.seg button{font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;min-height:32px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}
+.seg button.on{color:var(--ink);background:var(--b1);box-shadow:0 0 0 1px var(--line2)}
+.w{width:100%;max-width:290px}
+.small{font-size:12px;color:var(--mute)}
+
+/* commun lot 19 */
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19){font-size:12px}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) button{font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;min-height:30px;border-radius:9px;border:1px solid var(--line2);background:var(--b2);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) button:active{transform:scale(.97)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) button:disabled{opacity:.6;cursor:default}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) :is(b,span,time).gr{color:var(--gr)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) :is(b,span,time).or{color:var(--or)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) :is(b,span,time).rd{color:var(--rd)}
+.av19{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-weight:700;font-size:10px;color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk));flex:none}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .sg{display:inline-flex;padding:3px;border-radius:10px;background:var(--b3);border:1px solid var(--line);justify-self:start}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .sg button{padding:4px 9px;min-height:28px;border:0;border-radius:7px;background:none;color:var(--dim)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .sg button.on{color:var(--ink);background:var(--b1);box-shadow:0 0 0 1px var(--line2)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .ch{display:flex;flex-wrap:wrap;gap:5px}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .ch button{font-size:11px;font-weight:500;padding:4px 9px;min-height:28px;border-radius:99px;border-color:var(--line);color:var(--dim)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .ch button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .tg{border-radius:99px;font-size:11px;color:var(--dim);border-color:var(--line)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .tg.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pu),var(--pk))}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .ac{display:flex;flex-wrap:wrap;gap:6px}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .st{font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:9px;transition:color .3s,background .3s}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .st.gr{color:var(--gr);background:color-mix(in srgb,var(--gr) 12%,transparent)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .st.or{color:var(--or);background:color-mix(in srgb,var(--or) 12%,transparent)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .lb{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .em{color:var(--mute)}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) ul{list-style:none;margin:0;padding:0}
+.rg{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:11.5px;color:var(--dim)}
+.rg input{accent-color:var(--pk);width:100%}
+.rg b{font-variant-numeric:tabular-nums;color:var(--ink);min-width:40px;text-align:right}
+@keyframes pop18{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.18)}100%{transform:none;opacity:1}}
+@keyframes in18{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes fl18{0%{background:color-mix(in srgb,var(--pk) 28%,transparent)}100%{background:transparent}}
+
+
+/* lot 19 · démos */
+.av19.cy{background:linear-gradient(135deg,var(--cy),var(--pu))}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19){display:grid;gap:8px}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) [hidden]{display:none!important}
+:where(.pl19,.po19,.ar19,.vp19,.fr19,.rc19) .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px}
+:where(.pl19,.po19,.ar19,.vp19,.fr19,.rc19) .hd > span{color:var(--dim)}
+.small{margin:0}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) p{margin:0}
+:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) .st.rd{color:var(--rd);background:color-mix(in srgb,var(--rd) 12%,transparent)}
+@keyframes in19{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 313 jumeau */
+.ju19 .pl{display:flex;align-items:center;gap:9px}
+.ju19 .pl div{display:grid}.ju19 .pl span{font-size:10.5px;color:var(--dim)}
+.ju19 > button{justify-self:start}
+.ju19 .rs{display:grid;gap:6px;padding:8px 10px;border-radius:11px;border:1px dashed color-mix(in srgb,var(--cy) 50%,transparent);background:color-mix(in srgb,var(--cy) 7%,transparent)}
+.ju19 .rs.in{animation:in19 .4s ease both}
+.ju19 .rs p{font-size:11.5px;color:var(--dim)}
+
+/* 314 plis */
+.pl19 ul{display:grid;gap:4px}
+.pl19 li{position:relative;display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:4px 9px;border-radius:10px;background:var(--b2);border:1px solid var(--line);font-size:11.5px}
+.pl19 .en svg{width:22px;height:17px;fill:none;stroke:var(--dim);stroke-width:1.5;stroke-linejoin:round}
+.pl19 .fl{transform-origin:12px 2px;transition:transform .4s}
+.pl19 li.op .fl{transform:scaleY(-1);transition-delay:var(--d)}
+.pl19 .am{color:var(--mute);font-variant-numeric:tabular-nums}
+.pl19 li.op .am{color:var(--ink);font-weight:700;animation:in19 .4s var(--d) ease both}
+.pl19 li.best{border-color:color-mix(in srgb,var(--gr) 60%,transparent);background:color-mix(in srgb,var(--gr) 8%,var(--b2))}
+.pl19 li.best .am{color:var(--gr)}
+.pl19 em{position:absolute;top:-7px;right:8px;font-style:normal;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px;color:#04130c;background:var(--gr)}
+.pl19 > button{justify-self:start}
+
+/* 315 promesses */
+.po19 ul{display:grid;gap:3px}
+.po19 li button{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:8px;width:100%;text-align:left;font-weight:500;padding:3px 9px;min-height:26px}
+.po19 .bx{display:grid;place-items:center;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line2);font-size:10px;color:#04130c}
+.po19 .ok .bx{background:var(--gr);border-color:var(--gr)}
+.po19 em{font-style:normal;font-size:10px;color:var(--or)}
+.po19 .ok em{color:var(--gr)}
+.po19 .st{font-size:11px;padding:5px 9px}
+
+/* 316 rapport de force */
+.rf19 .ga{display:grid;justify-items:center;gap:2px}
+.rf19 svg{width:150px;height:76px;overflow:visible}
+.rf19 .tr,.rf19 .fi{fill:none;stroke-width:9;stroke-linecap:round}
+.rf19 .tr{stroke:var(--b3)}
+.rf19 .fi{stroke:url(#rfGr);stroke:var(--pk);transition:stroke-dasharray .6s cubic-bezier(.3,1.3,.5,1)}
+.rf19 line{stroke:var(--ink);stroke-width:3;stroke-linecap:round;transform-origin:60px 60px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.rf19 .ga b{font-size:12px}
+.rf19 .ch{justify-content:center}
+.rf19 .ch button{font-size:10.5px;padding:3px 8px;min-height:26px}
+
+/* 317 bon mois */
+.mp19 .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:84px;align-items:end}
+.mp19 .bars span{display:grid;grid-template-rows:1fr auto;height:100%;gap:3px;align-items:end;text-align:center}
+.mp19 .bars i{display:block;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--pu) 45%,var(--b3));transition:height .45s cubic-bezier(.3,1.2,.5,1)}
+.mp19 .bars .hi i{background:linear-gradient(180deg,var(--pk),var(--pu));box-shadow:0 0 10px color-mix(in srgb,var(--pk) 50%,transparent)}
+.mp19 .bars em{font-style:normal;font-size:9px;color:var(--mute)}
+.mp19 .bars .hi em{color:var(--ink);font-weight:700}
+.mp19 .small{font-size:10.5px}.mp19 .small b{color:var(--ink)}
+
+/* 318 antisèche */
+.an19 .bar{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--rd) 35%,var(--b3)) 0 30%,color-mix(in srgb,var(--or) 30%,var(--b3)) 30% 70%,color-mix(in srgb,var(--gr) 30%,var(--b3)) 70%);margin-top:6px}
+.an19 .bar i{position:absolute;top:-4px;width:2px;height:20px;background:var(--dim);border-radius:2px}
+.an19 .bar i.cu{width:14px;height:14px;top:-1px;margin-left:-7px;border-radius:50%;border:2px solid var(--b1);transition:left .25s,background .25s;background:var(--ink)}
+.an19 .bar i.cu.rd{background:var(--rd);box-shadow:0 0 10px var(--rd)}.an19 .bar i.cu.or{background:var(--or);box-shadow:0 0 10px var(--or)}.an19 .bar i.cu.gr{background:var(--gr);box-shadow:0 0 10px var(--gr)}
+.an19 .lg{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);padding:0 16% 0 22%}
+.an19 .rg b{min-width:58px}
+.an19 .st{font-size:11px}
+
+/* 319 arguments */
+.ar19 .hd span{display:flex;align-items:center;gap:7px;color:var(--ink)}
+.ar19 ol{margin:0;padding:0 0 0 18px;display:grid;gap:4px;min-height:60px;font-size:11.5px;color:var(--dim)}
+.ar19 li{animation:in19 .35s ease both}.ar19 li b{color:var(--gr)}
+.ar19 #arK{justify-self:start}
+
+/* 320 régularité */
+.re19 .pt{position:relative;height:96px;border-radius:10px;background:var(--b2);border:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 25%}
+.re19 .pt i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);transition:top .5s cubic-bezier(.3,1.3,.5,1)}
+.re19 .ax{position:absolute;right:6px;top:3px;font-size:9px;color:var(--mute)}.re19 .ax.b{top:auto;bottom:3px}
+.re19 .small{font-size:10.5px}
+
+/* 321 embouteillage */
+.em19 .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.em19 .tl div{display:grid;grid-template-rows:70px auto;gap:3px;text-align:center}
+.em19 .ps{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:2px;padding:4px 0;border-radius:9px;background:var(--b2);border:1px solid var(--line)}
+.em19 .jam .ps{border-color:var(--or);background:color-mix(in srgb,var(--or) 10%,var(--b2));box-shadow:0 0 12px color-mix(in srgb,var(--or) 30%,transparent)}
+.em19 .ps{gap:0}
+.em19 .ps .av19{width:18px;height:18px;font-size:7.5px;animation:pop18 .35s ease both;box-shadow:0 0 0 1.5px var(--b2)}
+.em19 .ps .av19 + .av19{margin-bottom:-4px}
+.em19 .ps .av19.mv{background:linear-gradient(135deg,var(--gr),var(--cy))}
+.em19 em{font-style:normal;font-size:10px;color:var(--mute)}
+.em19 .st{font-size:11px;padding:5px 9px}
+.em19 > button{justify-self:start}
+
+/* 322 preuve */
+.pv19 ul{display:grid;gap:5px}
+.pv19 li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:6px 9px;border-radius:10px;background:var(--b2);border:1px solid var(--line);font-size:11.5px}
+.pv19 li span{color:var(--dim);font-size:10.5px}
+.pv19 li button{font-size:10.5px;padding:3px 8px;min-height:26px}
+.pv19 li button.ok,.pv19 li em{font-style:normal;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;color:var(--gr);background:color-mix(in srgb,var(--gr) 14%,transparent);border:0;min-height:0}
+.pv19 .sh{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;font-size:10.5px;color:var(--dim)}
+.pv19 .sh.in{animation:in19 .4s ease both}
+.pv19 .ss{display:grid;gap:3px;padding:6px;border-radius:8px;background:#0b0b12;border:1px solid var(--line2)}
+.pv19 .ss i{height:5px;border-radius:2px;background:#2a2a3a}
+.pv19 .ss i.me{background:var(--gr);box-shadow:0 0 6px var(--gr)}
+
+/* 323 valeur */
+.vp19 .sg button{font-size:10.5px;padding:3px 7px;min-height:24px}
+.vp19 .nb{display:flex;align-items:baseline;gap:8px}
+.vp19 .nb b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.vp19 .nb span{font-weight:700}
+.vp19 svg{width:100%;height:60px;display:block}
+.vp19 .ln{fill:none;stroke:var(--gr);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px var(--gr))}
+.vp19 .ar{fill:color-mix(in srgb,var(--gr) 14%,transparent)}
+.vp19 .dw .ln{stroke-dasharray:600;animation:dw19 .9s ease both}
+@keyframes dw19{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+
+/* 324 réseau */
+.nw19{position:relative}
+.nw19 svg{width:100%;height:118px;display:block}
+.nw19 .ln line{stroke:var(--line2);stroke-width:1.4;stroke-dasharray:3 3}
+.nw19 .nd{position:absolute;left:0;right:0;top:0;height:118px}
+.nw19 .nd button{position:absolute;transform:translate(-50%,-50%);font-size:10px;padding:3px 8px;min-height:24px;border-radius:99px;white-space:nowrap}
+.nw19 .nd .me{background:linear-gradient(135deg,var(--pu),var(--pk));color:#fff;border-color:transparent}
+.nw19 .nd .co{border-color:color-mix(in srgb,var(--cy) 60%,transparent)}
+.nw19 .nd .or{border-color:color-mix(in srgb,var(--or) 60%,transparent)}
+.nw19 .nd .ca{border-color:color-mix(in srgb,var(--ye) 60%,transparent)}
+.nw19 .nd .og{border-style:dashed}
+.nw19 .nd .jo{border-color:color-mix(in srgb,var(--pk) 60%,transparent)}
+.nw19 .nd button.on{box-shadow:0 0 0 2px var(--cy),0 0 14px color-mix(in srgb,var(--cy) 50%,transparent)}
+.nw19 .small{font-size:10.5px;min-height:28px}.nw19 .small b{color:var(--ink)}
+
+/* 325 revenus probables */
+.pp19 ul{display:grid;gap:4px}
+.pp19 li button{display:grid;grid-template-columns:1fr 50px 54px 32px;align-items:center;gap:6px;width:100%;text-align:left;font-weight:500;padding:4px 8px;min-height:28px;font-size:11px}
+.pp19 em{font-style:normal;font-size:10px;color:var(--mute)}
+.pp19 .jg{height:6px;border-radius:99px;background:var(--b3);overflow:hidden}
+.pp19 .jg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pu),var(--gr));transition:width .4s}
+.pp19 li b{text-align:right;font-variant-numeric:tabular-nums}
+.pp19 .tt{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);padding:6px 9px;border-radius:9px;background:var(--b2)}
+.pp19 .tt b{color:var(--gr);font-variant-numeric:tabular-nums}.pp19 .tt span+span b{color:var(--ink)}
+.pp19 .small{font-size:10px}
+
+/* 326 feuille de route */
+.fr19 ol{margin:0;padding:0;list-style:none;display:grid;gap:0;position:relative}
+.fr19 ol::before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:2px;background:var(--line2)}
+.fr19 li button{position:relative;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:none;padding:4px 8px;min-height:30px;font-weight:500}
+.fr19 .dt{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--b3);border:1.5px solid var(--line2);font-size:10px;color:var(--dim);transition:background .3s}
+.fr19 li.ok .dt{background:var(--gr);border-color:var(--gr);color:#04130c;box-shadow:0 0 10px color-mix(in srgb,var(--gr) 50%,transparent)}
+.fr19 em{font-style:normal;font-size:10px;color:var(--mute)}
+.fr19 li.ok em{color:var(--gr)}
+
+/* 327 secouer */
+.se19{justify-items:center}
+.se19 .ph{width:150px;height:118px;border-radius:20px 20px 6px 6px;border:2px solid var(--line2);border-bottom:0;background:var(--b2);display:grid;place-items:center;padding:10px;text-align:center;font-size:11px;color:var(--dim)}
+.se19 .ph.sh{animation:sh19 .5s ease}
+@keyframes sh19{0%,100%{transform:none}15%{transform:translateX(-9px) rotate(-5deg)}30%{transform:translateX(8px) rotate(4deg)}45%{transform:translateX(-7px) rotate(-3deg)}60%{transform:translateX(6px) rotate(2deg)}80%{transform:translateX(-3px)}}
+.se19 .bt{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.se19 .bt span,.se19 .bt b{font-size:10.5px;padding:3px 10px;border-radius:7px;background:var(--b3)}
+.se19 .bt b{color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk))}
+.se19 .gr{font-weight:700}
+
+/* 328 poche */
+.pc19{grid-template-rows:auto 1fr auto}
+.pc19 .ar{display:grid;gap:5px;min-height:70px;align-content:start}
+.pc19 .it{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;text-align:left;padding:4px 8px}
+.pc19 .it .av19{width:22px;height:22px;font-size:8px}
+.pc19 .it span{font-size:10px;color:var(--mute);font-weight:500}
+.pc19 .ng{display:grid;gap:3px;padding:9px 10px;border-radius:10px;border:1px dashed var(--line2);font-size:11.5px}
+.pc19 .ng span{font-size:10.5px;color:var(--dim)}
+.pc19 .ng.dp{border-style:solid;border-color:var(--gr);background:color-mix(in srgb,var(--gr) 8%,transparent);animation:pop18 .4s ease both}
+.pc19 .po{justify-self:center;display:flex;align-items:center;gap:8px;padding:5px 14px;border-radius:99px;border:1px solid var(--line2);background:var(--b3);font-size:10.5px;color:var(--mute);cursor:pointer}
+.pc19 .po b{color:var(--dim)}
+.pc19 .po.full{border-color:var(--pk);color:var(--ink);box-shadow:0 0 14px color-mix(in srgb,var(--pk) 40%,transparent)}
+.pc19 .po.full b{color:var(--pk)}
+.pc19 .po.bump{animation:pop18 .4s ease}
+
+/* 329 focus */
+.fj19 .ch button{display:flex;align-items:center;gap:5px;padding:3px 9px 3px 3px}
+.fj19 .ch .av19,.fj19 li .av19{width:20px;height:20px;font-size:8px}
+.fj19 ul{display:grid;gap:3px}
+.fj19 .ch button{min-height:26px}
+.fj19 li{display:flex;align-items:center;gap:7px;font-size:11px;padding:2px 7px;border-radius:8px;background:var(--b2);transition:opacity .3s,filter .3s;max-height:28px}
+.fj19 li.off{opacity:.15;filter:blur(1px)}
+
+/* 330 remonter le temps */
+.tm19 .rg span{min-width:80px;font-weight:700;color:var(--cy)}
+.tm19 .rg b{min-width:0}
+.tm19 ul{display:grid;gap:4px}
+.tm19 li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8px;padding:6px 9px;border-radius:9px;background:var(--b2);border:1px solid var(--line);font-size:11.5px;transition:filter .3s}
+.tm19 li span{color:var(--dim);font-size:10.5px}
+.tm19 li em{font-style:normal;font-variant-numeric:tabular-nums;font-size:11px}
+.tm19 ul.past li{filter:sepia(.35) saturate(.8);border-color:color-mix(in srgb,var(--cy) 40%,transparent)}
+
+/* 331 repères */
+.rc19 .cv{position:relative;height:100px;border-radius:10px;background:var(--b2);border:1px solid var(--line)}
+.rc19 svg{width:100%;height:100%;display:block}
+.rc19 svg path{fill:none;stroke:var(--pk);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px var(--pk))}
+.rc19 .fg{position:absolute;top:0;bottom:0;width:22px;margin-left:-11px;padding:0;min-height:0;border:0;border-radius:0;background:none;display:grid;align-items:start;justify-items:center}
+.rc19 .fg::before{content:"";position:absolute;top:18px;bottom:6px;left:50%;border-left:1.5px dashed var(--ye)}
+.rc19 .fg span{position:relative;font-size:14px;color:var(--ye);line-height:18px;text-shadow:0 0 8px var(--ye)}
+.rc19 .fg.nw{animation:pop18 .45s ease both}
+.rc19 .hd .small{font-size:10.5px}.rc19 .hd .small b{color:var(--ye)}
+
+/* 332 refaire */
+.rl19 .small{font-size:10.5px}.rl19 .small b{color:var(--ink)}
+.rl19 ul{display:grid;gap:3px}
+.rl19 li{display:flex;justify-content:space-between;align-items:center;padding:4px 9px;border-radius:8px;background:var(--b2);border:1px solid var(--line);font-size:11px;min-height:26px}
+.rl19 li span{font-size:10px;color:var(--mute)}
+.rl19 li.ok span{color:var(--gr)}
+.rl19 li.nx{border-style:dashed;border-color:var(--pk)}
+.rl19 li.fl{animation:fl18 .8s ease}
+.rl19 kbd{font:inherit;font-size:10px;padding:0 5px;border-radius:4px;border:1px solid var(--line2);margin-left:4px}
+.rl19 > button{justify-self:start}
+
+/* 333 message */
+.cm19 .ms{font-size:11.5px;line-height:1.5;padding:9px 11px;border-radius:12px 12px 12px 3px;background:var(--b3);color:var(--dim)}
+.cm19 .ms u{text-decoration:none;border-radius:4px;transition:background .3s,color .3s}
+.cm19 .ms.hl u{color:var(--ink);background:color-mix(in srgb,var(--cy) 30%,transparent)}
+.cm19 > button{justify-self:start}
+.cm19 .fd{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.cm19 .fd div{display:grid;padding:5px 8px;border-radius:9px;background:var(--b2);border:1px solid color-mix(in srgb,var(--cy) 40%,transparent);animation:in19 .35s var(--d) ease both}
+.cm19 .fd span{font-size:9.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.cm19 .fd b{font-size:11.5px}
+
+/* 334 coins de visée */
+.hu19{justify-items:center}
+.hu19 .cd{position:relative;display:flex;align-items:center;gap:10px;width:210px;padding:14px 16px;border-radius:12px;background:var(--b2);border:1px solid var(--line);outline:none}
+.hu19 .cd div{display:grid}.hu19 .cd span{font-size:10.5px;color:var(--dim)}
+.hu19 .cd > i[class^=c]{position:absolute;width:14px;height:14px;border:2px solid var(--cy);opacity:0;filter:drop-shadow(0 0 4px var(--cy));transition:all .35s cubic-bezier(.3,1.5,.5,1)}
+.hu19 .c1{left:-14px;top:-14px;border-right:0!important;border-bottom:0!important}
+.hu19 .c2{right:-14px;top:-14px;border-left:0!important;border-bottom:0!important}
+.hu19 .c3{left:-14px;bottom:-14px;border-right:0!important;border-top:0!important}
+.hu19 .c4{right:-14px;bottom:-14px;border-left:0!important;border-top:0!important}
+.hu19 .cd:is(:hover,:focus-visible,.lk) > i[class^=c]{opacity:1}
+.hu19 .cd:is(:hover,:focus-visible,.lk) .c1{left:-5px;top:-5px}
+.hu19 .cd:is(:hover,:focus-visible,.lk) .c2{right:-5px;top:-5px}
+.hu19 .cd:is(:hover,:focus-visible,.lk) .c3{left:-5px;bottom:-5px}
+.hu19 .cd:is(:hover,:focus-visible,.lk) .c4{right:-5px;bottom:-5px}
+.hu19 .cd.lk > i[class^=c]{border-color:var(--pk);filter:drop-shadow(0 0 5px var(--pk))}
+
+/* 335 ancienneté */
+.ca19{justify-items:center}
+.ca19 .av{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;padding:4px;transition:background .4s,box-shadow .4s}
+.ca19 .av .av19{width:100%;height:100%;font-size:16px}
+.ca19 .t0{background:conic-gradient(#b0703a,#e3a36a,#8a5228,#b0703a)}
+.ca19 .t1{background:conic-gradient(#9aa3b5,#f0f3fa,#7a8296,#9aa3b5)}
+.ca19 .t2{background:conic-gradient(#d4a017,#ffe27a,#b07d0a,#d4a017);box-shadow:0 0 16px color-mix(in srgb,var(--ye) 45%,transparent)}
+.ca19 .t3{background:conic-gradient(#7df9ff,#ff8af0,#a0b4ff,#7df9ff);box-shadow:0 0 20px color-mix(in srgb,var(--cy) 55%,transparent);animation:ca19 3s linear infinite}
+@keyframes ca19{to{filter:hue-rotate(360deg)}}
+.ca19 b{font-size:12px}
+.ca19 .sg button{font-size:10.5px;padding:3px 8px}
+
+/* 336 mini-carte */
+.mm19{grid-template-columns:1fr 26px;height:170px;gap:8px}
+.mm19 .vw{overflow-y:auto;display:grid;gap:4px;padding-right:2px;scrollbar-width:none}
+.mm19 .vw::-webkit-scrollbar{display:none}
+.mm19 .r{display:flex;justify-content:space-between;padding:5px 8px;border-radius:8px;background:var(--b2);border:1px solid var(--line);font-size:11px}
+.mm19 .r span{font-size:10px;color:var(--mute)}
+.mm19 .r.rd{border-color:color-mix(in srgb,var(--rd) 60%,transparent)}.mm19 .r.rd span{color:var(--rd)}
+.mm19 .r.or span{color:var(--or)}.mm19 .r.gr span{color:var(--gr)}
+.mm19 .mi{position:relative;border-radius:7px;background:var(--b3);border:1px solid var(--line);cursor:pointer}
+.mm19 .mi .d{position:absolute;left:4px;right:4px;height:3px;margin-top:2px;border-radius:2px;background:var(--line2)}
+.mm19 .mi .d.rd{background:var(--rd);box-shadow:0 0 5px var(--rd)}.mm19 .mi .d.or{background:var(--or)}.mm19 .mi .d.gr{background:var(--gr)}
+.mm19 .mi .fr{position:absolute;left:-1px;right:-1px;border-radius:5px;border:1.5px solid var(--cy);background:color-mix(in srgb,var(--cy) 10%,transparent);pointer-events:none;transition:top .1s}
+
+/* 337 radar */
+.rd19{justify-items:center}
+.rd19 .ra{position:relative;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,transparent 0 23%,var(--line) 23.5% 24%,transparent 24.5% 48%,var(--line) 48.5% 49%,transparent 49.5% 73%,var(--line) 73.5% 74%,transparent 74.5%),radial-gradient(circle,color-mix(in srgb,var(--gr) 10%,var(--b2)),var(--b2));border:1px solid color-mix(in srgb,var(--gr) 40%,transparent);overflow:hidden}
+.rd19 .sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,color-mix(in srgb,var(--gr) 40%,transparent),transparent 25%);animation:rd19 4s linear infinite}
+@keyframes rd19{to{transform:rotate(360deg)}}
+.rd19 .pt{position:absolute;width:12px;height:12px;min-height:0;padding:0;margin:-6px 0 0 -6px;border-radius:50%;border:0;background:var(--gr);animation:bl19 4s var(--dl) linear infinite}
+.rd19 .pt.or{background:var(--or)}.rd19 .pt.cy{background:var(--cy)}.rd19 .pt.mu{background:var(--mute)}
+.rd19 .pt.on{box-shadow:0 0 0 3px var(--b1),0 0 0 5px currentColor;color:var(--ink)}
+@keyframes bl19{0%,4%{box-shadow:0 0 12px 3px currentColor;transform:scale(1.4)}20%,100%{box-shadow:none;transform:none}}
+.rd19 .small{font-size:10.5px;text-align:center}.rd19 .small b{color:var(--ink)}
+
+/* 338 ticket */
+.tk19{justify-items:center}
+.tk19 .tk{display:flex;width:250px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.tk19 .mn,.tk19 .sb{display:grid;gap:2px;padding:12px 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--pu) 22%,var(--b2)),var(--b2))}
+.tk19 .mn{flex:1;border-radius:12px 0 0 12px;-webkit-mask:radial-gradient(circle 7px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 7px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.tk19 .mn b{font-size:17px}.tk19 .mn span:last-child{font-size:10.5px;color:var(--dim)}
+.tk19 .sb{width:80px;text-align:center;align-content:center;border-radius:0 12px 12px 0;border-left:2px dashed var(--line2);transition:transform .6s cubic-bezier(.3,1.2,.5,1),opacity .6s;-webkit-mask:radial-gradient(circle 7px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 7px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 7px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.tk19 .sb b{font-size:13px;color:var(--gr)}.tk19 .sb span{font-size:9.5px;color:var(--mute)}
+.tk19 .cut .sb{transform:translate(14px,8px) rotate(9deg);opacity:.75}
+.tk19 .cut .sb span{color:var(--gr)}
+
+/* 339 téléportation */
+.tp19 .os{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tp19 .o{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;height:96px;padding:8px;border-radius:12px;background:var(--b2);border:1px solid var(--line);font-size:11px;color:var(--dim)}
+.tp19 .o .av19{width:42px;height:42px;font-size:13px}
+.tp19 .ma.out{animation:to19 .62s ease-in forwards}
+.tp19 .ma.in{animation:ti19 .6s ease-out both}
+@keyframes to19{0%{clip-path:inset(0);filter:none}30%{filter:brightness(2) drop-shadow(0 0 8px var(--cy))}100%{clip-path:inset(0 0 100% 0);transform:scaleX(.3) translateY(-20px);filter:brightness(3) drop-shadow(0 0 10px var(--cy));opacity:0}}
+@keyframes ti19{0%{clip-path:inset(100% 0 0 0);transform:scaleX(.3) translateY(20px);filter:brightness(3) drop-shadow(0 0 10px var(--cy))}70%{filter:brightness(1.6)}100%{clip-path:inset(0);transform:none;filter:none}}
+.tp19 .o.fx{animation:tf19 .8s ease}
+@keyframes tf19{0%{box-shadow:0 0 0 0 var(--cy)}30%{box-shadow:0 0 22px 2px color-mix(in srgb,var(--cy) 60%,transparent);border-color:var(--cy)}100%{box-shadow:none}}
+.tp19 > button{justify-self:center}
+
+/* 340 battement */
+.ba19 .as{display:flex;justify-content:space-around;padding:10px 0 4px}
+.ba19 .as span{position:relative;display:grid;justify-items:center;gap:6px}
+.ba19 .as .av19{position:relative;width:40px;height:40px;font-size:12px}
+.ba19 .as em{font-style:normal;font-size:10.5px;color:var(--dim)}
+.ba19 .hb{position:absolute;top:0;left:50%;width:40px;height:40px;margin-left:-20px;border-radius:50%;border:2px solid var(--pk);animation:hb19 var(--s) ease-out infinite}
+.ba19 .hb.b{animation-delay:calc(var(--s) / 2)}
+.ba19 .idl .hb{animation:none;opacity:0}
+.ba19 .idl .av19{filter:grayscale(.8);opacity:.6}
+@keyframes hb19{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.ba19 .rg b{min-width:62px}
+
+/* 341 combo */
+.cb19{justify-items:center}
+.cb19 .zn{height:64px;display:grid;place-items:center}
+.cb19 #cbC{font-size:34px;font-weight:900;font-style:italic;letter-spacing:-.02em;opacity:0;background:linear-gradient(135deg,var(--cy),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cb19 #cbC.on{opacity:1;animation:cb19 .35s cubic-bezier(.3,1.6,.5,1)}
+.cb19 #cbC.hot{background-image:linear-gradient(135deg,var(--ye),var(--or),var(--rd));filter:drop-shadow(0 0 10px color-mix(in srgb,var(--or) 60%,transparent))}
+.cb19 #cbC.off{opacity:0;transform:translateY(10px) scale(.8);transition:opacity .4s,transform .4s}
+@keyframes cb19{0%{transform:scale(1.7) rotate(-8deg)}100%{transform:none}}
+.cb19 .small{font-size:10.5px}
+
+/* 342 fissure */
+.fi19{justify-items:center}
+.fi19 .cd{position:relative;width:220px;height:64px;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--b2);border:1px solid var(--line);overflow:hidden;transition:transform .6s .5s,filter .6s .4s,opacity .6s .5s}
+.fi19 .cd div{display:grid}.fi19 .cd span{font-size:10.5px;color:var(--dim)}
+.fi19 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fi19 svg path{fill:none;stroke:var(--rd);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:120;stroke-dashoffset:120;filter:drop-shadow(0 0 3px var(--rd));transition:stroke-dashoffset .45s ease-out}
+.fi19 svg path:nth-child(2),.fi19 svg path:nth-child(3){transition-delay:.15s}
+.fi19 .cd.lost svg path{stroke-dashoffset:0}
+.fi19 .cd.lost{transform:translateY(6px) rotate(-1.5deg) scale(.97);filter:grayscale(1);opacity:.55}
+
+@media (prefers-reduced-motion:reduce){
+  :where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19) *,:where(.ju19,.pl19,.po19,.rf19,.mp19,.an19,.ar19,.re19,.em19,.pv19,.vp19,.nw19,.pp19,.fr19,.se19,.pc19,.fj19,.tm19,.rc19,.rl19,.cm19,.hu19,.ca19,.mm19,.rd19,.tk19,.tp19,.ba19,.cb19,.fi19){animation:none!important;transition:none!important}
+}
+
+/* barre de sélection */
+.selbar{position:fixed;left:50%;bottom:16px;z-index:20;transform:translate(-50%,150%);transition:transform .45s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;width:min(760px,calc(100% - 24px));padding:10px 12px 10px 16px;border-radius:18px;background:color-mix(in srgb,var(--b1) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.selbar.on{transform:translate(-50%,0)}
+.selbar p{font-size:14px;flex:1 1 220px}
+.selbar p b{color:var(--pk)}
+.go{font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:10px 16px;border-radius:12px;border:0;color:#fff;background:linear-gradient(135deg,var(--pu),var(--pk));cursor:pointer}
+.ghost{font:inherit;font-size:14px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--dim);cursor:pointer}
+.copied{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);padding:10px 14px;border-radius:12px;background:var(--b1);border:1px solid var(--gr);font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:21;max-width:calc(100% - 24px)}
+.copied.on{opacity:1}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.demo{height:220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <h1>Lot 19 : 30 idées inédites</h1>
+    <p class="lead">30 idées jamais proposées, pensées pour sortir de l'ordinaire : le jumeau d'un joueur, des offres sous pli scellé, la jauge du rapport de force, l'antisèche d'appel, la valeur de ton roster, la poche, le retour dans le temps, et de nouvelles animations. Chaque carte se manipule : ouvre les plis, fais bouger la jauge, secoue le téléphone, détache le talon d'un ticket. Coche celles qui te plaisent, puis copie ta sélection et colle-la dans la conversation.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrer les idées" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Les noms, chiffres et dates des démos sont des exemples. Les idées des lots précédents que tu n'as pas prises restent disponibles.</p>
+</main>
+
+<div class="selbar" id="selbar" role="region" aria-label="Ma sélection">
+  <p id="seltext"></p>
+  <button type="button" class="ghost" id="clear">Tout retirer</button>
+  <button type="button" class="go" id="copy">Copier ma sélection</button>
+</div>
+<div class="copied" id="copied" role="status"></div>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const nf = v => new Intl.NumberFormat('fr-FR').format(Math.round(v));
+const ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+const IDEAS = [
+  { n: 313, t: `Le jumeau d'un joueur`, cat: ['feature'], eff: 'Moyen',
+    d: `Le site cherche dans ton historique un ancien joueur qui avait le même profil au même moment : même PR, même progression sur 3 mois. Il te montre ce que ce jumeau est devenu 6 mois plus tard.`,
+    w: `avoir un vrai précédent à citer quand tu dis à une orga « ce joueur va exploser ».`,
+    demo: `<div class="ju19 w"><div class="pl"><i class="av19">MA</i><div><b>Mako</b><span>PR 6 860 · +38 % en 3 mois</span></div></div><button type="button" id="juB">Trouver son jumeau</button><div class="rs" id="juR" hidden><div class="pl"><i class="av19 cy">NY</i><div><b>Nyxen, en mars 2025</b><span>PR 6 700 · +35 % en 3 mois</span></div></div><p>6 mois après : <b class="gr">13 020 pts</b>, signé chez Vortex.</p></div></div>` },
+  { n: 314, t: `Offres sous pli scellé`, cat: ['feature'], eff: 'Gros',
+    d: `Quand plusieurs orgas veulent le même joueur, tu leur envoies un lien. Chacune y dépose son offre sans voir celle des autres, et tout s'ouvre à l'heure que tu as choisie.`,
+    w: `obtenir la meilleure offre de chaque orga du premier coup, sans relancer chacune pour la faire monter.`,
+    demo: `<div class="pl19 w"><div class="hd"><b>Riko · 3 offres reçues</b><span id="plH">ouverture vendredi 18 h</span></div><ul id="plL"></ul><button type="button" id="plB">Ouvrir les plis</button></div>` },
+  { n: 315, t: `Promesses orales à faire écrire`, cat: ['feature'], eff: 'Petit',
+    d: `Pendant une négo, tu notes chaque promesse faite au téléphone : « on paie le setup », « LAN prises en charge ». Au moment de signer, le site te dit lesquelles ne sont pas encore écrites dans le contrat.`,
+    w: `ne plus jamais entendre « on n'a jamais dit ça » après la signature.`,
+    demo: `<div class="po19 w"><div class="hd"><b>Négo Kazu · Arkhe</b><span>avant signature</span></div><ul id="poL"></ul><p class="st" id="poS"></p></div>` },
+  { n: 316, t: `Rapport de force`, cat: ['feature'], eff: 'Moyen',
+    d: `Une jauge montre qui a l'avantage dans une négo. Elle tient compte des autres offres reçues, de la forme récente du joueur, du temps qu'il reste sur son contrat actuel et de l'urgence de l'orga.`,
+    w: `savoir s'il faut tenir ton prix ou lâcher un peu, avant même de décrocher.`,
+    demo: `<div class="rf19 w"><div class="ga"><svg viewBox="0 0 120 66" aria-hidden="true"><path class="tr" d="M10 60a50 50 0 0 1 100 0"/><path class="fi" id="rfA" d="M10 60a50 50 0 0 1 100 0" pathLength="100"/><line id="rfN" x1="60" y1="60" x2="60" y2="18"/></svg><b id="rfT"></b></div><div class="ch" id="rfC"><button type="button" data-v="18" class="on">2 autres offres</button><button type="button" data-v="14" class="on">PR en hausse</button><button type="button" data-v="12">L'orga doit boucler vite</button><button type="button" data-v="-16">Contrat fini dans 2 sem.</button></div></div>` },
+  { n: 317, t: `Le bon mois pour démarcher`, cat: ['feature'], eff: 'Petit',
+    d: `À partir de tes propres négos, le site trouve les mois où les orgas répondent le plus et ceux où elles signent le plus. Il te conseille quand lancer tes prochains démarchages.`,
+    w: `ne plus gaspiller tes messages au moment où toutes les orgas sont fermées.`,
+    demo: `<div class="mp19 w"><div class="sg" id="mpS"><button type="button" data-k="s" class="on">Signatures</button><button type="button" data-k="r">Réponses</button></div><div class="bars" id="mpG"></div><p class="small" id="mpT"></p></div>` },
+  { n: 318, t: `L'antisèche d'appel`, cat: ['feature'], eff: 'Moyen',
+    d: `Pendant un appel avec une orga, un écran simple affiche ton prix plancher, ton objectif et tes arguments. Tu tapes le chiffre qu'on t'annonce et tu vois tout de suite où il se situe.`,
+    w: `garder la tête froide au téléphone et ne jamais dire oui trop vite.`,
+    demo: `<div class="an19 w"><div class="bar"><i class="pf" style="left:30%"></i><i class="ob" style="left:70%"></i><i class="cu" id="anC"></i></div><div class="lg"><span>plancher 1 200 €</span><span>objectif 1 600 €</span></div><label class="rg"><span>Ils proposent</span><input type="range" min="900" max="1900" step="50" value="1100" id="anI" aria-label="Montant proposé"><b id="anV"></b></label><p class="st" id="anM"></p></div>` },
+  { n: 319, t: `Arguments chiffrés tout prêts`, cat: ['feature'], eff: 'Petit',
+    d: `En un tap, le site lit les résultats d'un joueur et écrit ses trois meilleurs arguments avec des chiffres : sa progression, sa régularité, ses meilleures places. Tu les copies dans ton message à l'orga.`,
+    w: `vendre un joueur avec des faits, sans passer 20 minutes à fouiller ses stats.`,
+    demo: `<div class="ar19 w"><div class="hd"><span><i class="av19">SO</i><b>Sora</b></span><button type="button" id="arB">Écrire les arguments</button></div><ol id="arL"></ol><button type="button" id="arK" hidden>Copier</button></div>` },
+  { n: 320, t: `Indice de régularité`, cat: ['feature'], eff: 'Petit',
+    d: `Une note sur 100 dit si un joueur fait des résultats stables ou en dents de scie. Elle se calcule sur ses dernières cups, et un petit nuage de points montre ses places.`,
+    w: `répondre aux orgas qui cherchent un joueur fiable plutôt qu'un coup d'éclat.`,
+    demo: `<div class="re19 w"><div class="sg" id="reS"><button type="button" data-k="0" class="on">Kazu</button><button type="button" data-k="1">Volta</button></div><div class="pt" id="reG"></div><p class="small" id="reT"></p></div>` },
+  { n: 321, t: `Embouteillage de fins de contrat`, cat: ['feature'], eff: 'Petit',
+    d: `Le site repère les mois où trop de contrats de ton roster finissent en même temps. Il te propose de commencer certaines renégociations plus tôt pour étaler le travail.`,
+    w: `éviter de devoir replacer quatre joueurs la même semaine.`,
+    demo: `<div class="em19 w"><div class="tl" id="emT"></div><p class="st or" id="emN"></p><button type="button" id="emB">Avancer la renégo de Kazu</button></div>` },
+  { n: 322, t: `Preuve jointe à chaque résultat`, cat: ['feature'], eff: 'Petit',
+    d: `Sur chaque résultat de cup, tu peux joindre la capture du classement final. Une petite pastille « preuve » s'affiche, et les preuves partent avec le dossier quand tu présentes le joueur.`,
+    w: `couper court aux doutes d'une orga sur un résultat.`,
+    demo: `<div class="pv19 w"><ul><li id="pvR"><b>Cash Cup EU</b><span>3e · 1 500 €</span><button type="button" id="pvB">Joindre la capture</button></li><li><b>Trio Cup</b><span>12e · 300 €</span><em>preuve</em></li></ul><div class="sh" id="pvP" hidden><div class="ss"><i></i><i></i><i class="me"></i><i></i></div><span>Classement final · 3e place repérée</span></div></div>` },
+  { n: 323, t: `La valeur de ton roster`, cat: ['feature'], eff: 'Moyen',
+    d: `Le site additionne ce que valent tes joueurs (salaires, gains de cups, cote) et suit ce total dans le temps, comme un portefeuille. Tu vois d'un coup d'œil si ton roster prend de la valeur.`,
+    w: `mesurer ton propre travail de manager avec un seul chiffre.`,
+    demo: `<div class="vp19 w"><div class="hd"><span>Valeur du roster</span><div class="sg" id="vpS"><button type="button" data-k="0">1 mois</button><button type="button" data-k="1" class="on">6 mois</button><button type="button" data-k="2">1 an</button></div></div><div class="nb"><b id="vpV"></b><span id="vpD"></span></div><svg viewBox="0 0 260 60" preserveAspectRatio="none" id="vpG" aria-hidden="true"><path class="ar"/><path class="ln"/></svg></div>` },
+  { n: 324, t: `Ton réseau au-delà des orgas`, cat: ['feature'], eff: 'Moyen',
+    d: `Coachs, organisateurs de cups, casters, autres managers : tu notes qui tu connais et qui t'a présenté qui. Une carte montre les liens, pour savoir qui appeler pour approcher une orga.`,
+    w: `trouver la bonne porte d'entrée au lieu d'écrire à froid.`,
+    demo: `<div class="nw19 w"><svg viewBox="0 0 260 110" id="nwG"><g class="ln"><line x1="130" y1="55" x2="50" y2="25"/><line x1="130" y1="55" x2="55" y2="90"/><line x1="130" y1="55" x2="210" y2="25"/><line x1="210" y1="25" x2="215" y2="88"/><line x1="50" y1="25" x2="130" y2="98"/></g></svg><div class="nd" id="nwN"></div><p class="small" id="nwT">Touche une personne.</p></div>` },
+  { n: 325, t: `Revenus probables du pipeline`, cat: ['feature'], eff: 'Petit',
+    d: `Chaque négo reçoit une chance de signer selon son étape et tes résultats passés. Le site en tire ce que tu vas probablement toucher en commissions, à côté du total si tout signait.`,
+    w: `prévoir tes revenus sans te faire d'illusions.`,
+    demo: `<div class="pp19 w"><ul id="ppL"></ul><div class="tt"><span>Probable <b id="ppP"></b></span><span>Si tout signe <b id="ppM"></b></span></div><p class="small">Touche une négo pour la faire avancer.</p></div>` },
+  { n: 326, t: `Feuille de route du joueur`, cat: ['feature'], eff: 'Petit',
+    d: `Avec chaque joueur, tu fixes ses grandes étapes : top 1000, première LAN, top 100, signer dans une grosse orga. Le site coche seul celles que les données confirment.`,
+    w: `montrer au joueur où il en est et ce qui reste, pour qu'il voie que tu as un plan pour lui.`,
+    demo: `<div class="fr19 w"><div class="hd"><b>Mako</b><span id="frN"></span></div><ol id="frL"></ol></div>` },
+
+  { n: 327, t: `Secouer pour annuler`, cat: ['ergo'], eff: 'Petit',
+    d: `Sur téléphone, tu secoues l'appareil pour annuler la dernière action, comme une suppression faite par erreur. Une petite fenêtre te demande de confirmer.`,
+    w: `rattraper une erreur d'un geste, même quand le bouton Annuler a déjà disparu.`,
+    demo: `<div class="se19 w"><div class="ph" id="seP"><p id="seT">Cup « Duo Cup » supprimée</p></div><button type="button" id="seB">Secouer le téléphone</button></div>` },
+  { n: 328, t: `La poche`, cat: ['ergo'], eff: 'Moyen',
+    d: `Tu glisses un joueur, une note ou un chiffre dans une petite poche en bas de l'écran. Tu changes d'onglet, puis tu le déposes où tu veux : dans une négo, une note, un événement.`,
+    w: `déplacer une info d'un onglet à l'autre sans copier-coller.`,
+    demo: `<div class="pc19 w"><div class="sg" id="pcS"><button type="button" data-k="j" class="on">Joueurs</button><button type="button" data-k="n">Négos</button></div><div class="ar" id="pcA"></div><div class="po" id="pcP"><span>Poche</span><b id="pcI"></b></div></div>` },
+  { n: 329, t: `Mode focus sur un joueur`, cat: ['ergo'], eff: 'Moyen',
+    d: `Un tap sur un avatar, et tout le site ne montre plus que ce joueur : son agenda, ses négos, ses cups, ses notes. Un autre tap et tout revient.`,
+    w: `préparer un appel avec un joueur en ayant tout sous les yeux.`,
+    demo: `<div class="fj19 w"><div class="ch" id="fjC"></div><ul id="fjL"></ul></div>` },
+  { n: 330, t: `Remonter le temps`, cat: ['ergo'], eff: 'Moyen',
+    d: `Un curseur en haut de l'écran te ramène à une date passée : ton roster, les orgas et les PR s'affichent tels qu'ils étaient ce jour-là.`,
+    w: `retrouver d'un geste « où on en était en septembre » pour un bilan ou une discussion.`,
+    demo: `<div class="tm19 w"><label class="rg"><span id="tmD"></span><input type="range" min="0" max="3" value="3" id="tmI" aria-label="Date"><b></b></label><ul id="tmL"></ul></div>` },
+  { n: 331, t: `Repères sur la courbe du PR`, cat: ['ergo'], eff: 'Petit',
+    d: `Tu poses un petit drapeau sur la courbe du PR pour marquer un événement : arrivée dans une orga, nouveau duo, blessure, changement de setup. On voit tout de suite ce qui a fait bouger le PR.`,
+    w: `expliquer une montée ou une chute sans fouiller dans les notes.`,
+    demo: `<div class="rc19 w"><div class="cv" id="rcG"><svg viewBox="0 0 260 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 78 L40 72 L80 70 L120 64 L150 40 L190 30 L230 22 L260 16"/></svg></div><div class="hd"><span class="small" id="rcT">Touche un drapeau.</span><button type="button" id="rcB">Ajouter un repère</button></div></div>` },
+  { n: 332, t: `Refaire la même chose au suivant`, cat: ['ergo'], eff: 'Petit',
+    d: `Après une action (ajouter une cup, changer un statut), une touche refait la même chose sur le joueur suivant. Tu n'as plus qu'à corriger la place ou le chiffre.`,
+    w: `saisir une même cup pour tout le roster en quelques secondes.`,
+    demo: `<div class="rl19 w"><p class="small">Dernière action : <b>Cash Cup EU</b> ajoutée</p><ul id="rlL"></ul><button type="button" id="rlB">Refaire au suivant <kbd>.</kbd></button></div>` },
+  { n: 333, t: `Coller le message de l'orga`, cat: ['ergo'], eff: 'Moyen',
+    d: `Tu colles le message reçu sur Discord ou par mail. Le site y trouve le salaire, la durée, la date de début et les primes, et remplit l'offre tout seul. Tu n'as plus qu'à vérifier.`,
+    w: `ne plus recopier une offre à la main, et ne plus rater une prime cachée dans un long message.`,
+    demo: `<div class="cm19 w"><p class="ms" id="cmI">Salut ! On peut proposer <u>1 400 €/mois</u> sur <u>12 mois</u>, début le <u>1er janvier</u>, avec <u>500 € si top 10</u> en FNCS.</p><button type="button" id="cmB">Lire le message</button><div class="fd" id="cmF" hidden></div></div>` },
+
+  { n: 334, t: `Coins de visée`, cat: ['design'], eff: 'Petit',
+    d: `Quand tu survoles ou sélectionnes une carte, quatre coins lumineux viennent s'y verrouiller, comme le viseur d'un jeu. Le reste de l'interface ne change pas.`,
+    w: `montrer clairement ce qui est sélectionné, avec une touche gaming.`,
+    demo: `<div class="hu19 w"><div class="cd" id="huC" tabindex="0"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="av19">VO</i><div><b>Volta</b><span>Zenith · 8 040 pts</span></div></div><button type="button" id="huB">Sélectionner</button></div>` },
+  { n: 335, t: `Cadre d'ancienneté`, cat: ['design'], eff: 'Petit',
+    d: `Le contour de l'avatar change avec le temps passé avec toi : bronze au début, puis argent, or et diamant. Les joueurs fidèles se repèrent au premier coup d'œil.`,
+    w: `valoriser la fidélité, et donner aux joueurs une raison de rester.`,
+    demo: `<div class="ca19 w"><div class="av" id="caA"><i class="av19">KA</i></div><b id="caT"></b><div class="sg" id="caS"><button type="button" data-k="0">3 mois</button><button type="button" data-k="1">1 an</button><button type="button" data-k="2" class="on">2 ans</button><button type="button" data-k="3">3 ans</button></div></div>` },
+  { n: 336, t: `Mini-carte des longues pages`, cat: ['design'], eff: 'Moyen',
+    d: `Sur les longues listes, une mini-carte de la page s'affiche sur le côté, comme dans un jeu. Les alertes y forment des points de couleur, et un tap t'emmène directement au bon endroit.`,
+    w: `te repérer dans 50 négos ou 200 cups sans défiler à l'aveugle.`,
+    demo: `<div class="mm19 w"><div class="vw" id="mmV"></div><div class="mi" id="mmM"><i class="fr" id="mmW"></i></div></div>` },
+  { n: 337, t: `Radar des négos`, cat: ['design'], eff: 'Moyen',
+    d: `Tes négos apparaissent comme des points sur un radar. Plus un point est près du centre, plus la négo est proche de la signature. Un balayage lumineux tourne doucement.`,
+    w: `voir d'un coup d'œil ce qui est chaud et ce qui s'éloigne.`,
+    demo: `<div class="rd19 w"><div class="ra" id="rdR"><i class="sw"></i></div><p class="small" id="rdT">Touche un point.</p></div>` },
+  { n: 338, t: `Résultats en tickets`, cat: ['design'], eff: 'Petit',
+    d: `Chaque résultat de cup s'affiche comme un ticket avec un talon détachable : nom de la cup, place, gains. Quand les gains sont reçus, tu détaches le talon.`,
+    w: `rendre le suivi des gains plus concret, et plus plaisant à cocher.`,
+    demo: `<div class="tk19 w"><div class="tk" id="tkT"><div class="mn"><span class="lb">Cash Cup EU · 6 déc.</span><b>3e place</b><span>Mako & Riko</span></div><div class="sb" id="tkS"><b>1 500 €</b><span>à recevoir</span></div></div><button type="button" id="tkB">Gains reçus</button></div>` },
+
+  { n: 339, t: `Téléportation vers la nouvelle orga`, cat: ['motion'], eff: 'Petit',
+    d: `Quand un joueur change d'orga, son avatar se dissout en lignes lumineuses, puis se reforme dans la nouvelle orga avec un petit flash.`,
+    w: `marquer un transfert comme un vrai moment.`,
+    demo: `<div class="tp19 w"><div class="os"><div class="o" id="tpA"><span>Zenith</span></div><div class="o" id="tpB"><span>Vortex</span></div></div><button type="button" id="tpX">Transférer Volta</button></div>` },
+  { n: 340, t: `Battement d'activité`, cat: ['motion'], eff: 'Petit',
+    d: `Autour de chaque avatar, une onde bat doucement. Elle bat vite quand le joueur joue beaucoup en ce moment, lentement s'il est calme, et s'arrête s'il n'a rien fait depuis longtemps.`,
+    w: `sentir qui est actif sans ouvrir une seule fiche.`,
+    demo: `<div class="ba19 w"><div class="as" id="baA"></div><label class="rg"><span>Mako</span><input type="range" min="0" max="3" value="2" id="baI" aria-label="Activité de Mako"><b id="baV"></b></label></div>` },
+  { n: 341, t: `Combo de saisie`, cat: ['motion'], eff: 'Petit',
+    d: `Quand tu enchaînes les saisies, un petit compteur « ×2, ×3, ×4 » grossit dans un coin, comme un combo dans un jeu. Il retombe dès que tu t'arrêtes.`,
+    w: `rendre la saisie du lundi moins pénible.`,
+    demo: `<div class="cb19 w"><div class="zn"><b id="cbC"></b></div><button type="button" id="cbB">Enregistrer un PR</button><p class="small" id="cbN">Clique plusieurs fois de suite.</p></div>` },
+  { n: 342, t: `Négo perdue qui se fissure`, cat: ['motion'], eff: 'Petit',
+    d: `Quand tu marques une négo comme perdue, des fissures parcourent sa carte, puis elle se ternit et glisse vers l'archive. C'est discret, sans dramatiser.`,
+    w: `clore une négo perdue d'un geste net, puis passer à la suite.`,
+    demo: `<div class="fi19 w"><div class="cd" id="fiC"><svg viewBox="0 0 220 64" preserveAspectRatio="none" aria-hidden="true"><path d="M110 0 L104 18 L116 28 L100 44 L108 64"/><path d="M104 18 L80 24 L62 20"/><path d="M116 28 L142 34 L160 30"/></svg><div><b>Kairos · Riko</b><span>Offre 1 100 € · étape 3</span></div></div><button type="button" id="fiB">Marquer perdue</button></div>` },
+];
+const CATS = [['all', 'Tout'], ['feature', 'Fonctionnalités'], ['ergo', 'Ergonomie'], ['design', 'Design'], ['motion', 'Animation'], ['sel', 'Ma sélection']];
+const CATN = { ergo: 'Ergonomie', design: 'Design', feature: 'Fonctionnalité', motion: 'Animation' };
+
+let sel = new Set();
+try { sel = new Set(JSON.parse(localStorage.getItem('lot19_sel') || '[]')); } catch (e) {}
+let filter = 'all';
+const save = () => { try { localStorage.setItem('lot19_sel', JSON.stringify([...sel])); } catch (e) {} };
+
+$('#grid').innerHTML = IDEAS.map(i => '<article class="card" data-n="' + i.n + '">' +
+  '<div class="demo" id="demo' + i.n + '">' + i.demo + '</div>' +
+  '<div class="body"><div class="meta"><span class="num">' + i.n + '</span>' + i.cat.map(c => '<span class="tag">' + CATN[c] + '</span>').join('') + '<span class="eff">Effort : ' + i.eff + '</span></div>' +
+  '<h3>' + i.t + '</h3><p>' + i.d + '</p><p class="why"><b>Pourquoi :</b> ' + i.w + '</p>' +
+  '<button type="button" class="pick" aria-pressed="false">' + ck + '<span>Je la veux</span></button></div></article>').join('');
+
+function renderChips() {
+  const count = k => k === 'all' ? IDEAS.length : k === 'sel' ? sel.size : IDEAS.filter(i => i.cat.includes(k)).length;
+  $('#chips').innerHTML = CATS.map(([k, l]) => '<button type="button" class="chip' + (filter === k ? ' on' : '') + '" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + l + '<b>' + count(k) + '</b></button>').join('');
+}
+function applyFilter() {
+  $$('.card').forEach(c => {
+    const i = IDEAS.find(x => x.n === +c.dataset.n);
+    c.hidden = !(filter === 'all' || (filter === 'sel' ? sel.has(i.n) : i.cat.includes(filter)));
+  });
+}
+function renderSel() {
+  $$('.card').forEach(c => {
+    const on = sel.has(+c.dataset.n);
+    c.classList.toggle('sel', on);
+    const b = $('.pick', c); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Choisie' : 'Je la veux';
+  });
+  const nums = [...sel].sort((a, b) => a - b);
+  $('#seltext').innerHTML = nums.length ? 'Ta sélection : <b>' + (nums.length > 1 ? 'les idées ' : 'l\'idée ') + nums.join(', ') + '</b>' : '';
+  $('#selbar').classList.toggle('on', nums.length > 0);
+  renderChips();
+  if (filter === 'sel') applyFilter();
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; renderChips(); applyFilter(); });
+$('#grid').addEventListener('click', e => {
+  const b = e.target.closest('.pick'); if (!b) return;
+  const n = +b.closest('.card').dataset.n;
+  sel.has(n) ? sel.delete(n) : sel.add(n); save(); renderSel();
+});
+$('#clear').addEventListener('click', () => { sel.clear(); save(); renderSel(); });
+$('#copy').addEventListener('click', async () => {
+  const txt = 'Je veux ' + $('#seltext').textContent.replace('Ta sélection : ', '') + '.';
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+  const c = $('#copied'); c.textContent = ok ? 'Copié : colle-le dans la conversation' : 'Copie refusée. Recopie : « ' + txt + ' »';
+  c.classList.add('on'); setTimeout(() => c.classList.remove('on'), ok ? 2200 : 6000);
+});
+function flip(list, mutate) {
+  const items = [...list.children];
+  const first = new Map(items.map(i => [i, i.getBoundingClientRect()]));
+  mutate();
+  if (RM) return;
+  items.forEach(i => {
+    const a = first.get(i), b = i.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    const dx = a.left - b.left, dy = a.top - b.top;
+    if (dx || dy) i.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.3,1.2,.5,1)' });
+  });
+}
+
+
+
+/* 313 jumeau */
+{
+  $('#juB').addEventListener('click', () => {
+    const R = $('#juR'), B = $('#juB');
+    if (!R.hidden) { R.hidden = true; B.textContent = 'Trouver son jumeau'; return; }
+    B.textContent = 'Recherche dans 14 anciens joueurs…'; B.disabled = true;
+    setTimeout(() => { R.hidden = false; R.classList.remove('in'); void R.offsetWidth; R.classList.add('in'); B.disabled = false; B.textContent = 'Masquer'; }, 650);
+  });
+}
+
+/* 314 plis scellés */
+{
+  const O = [['Vortex', '1 350 €', 0], ['Orbis', '1 600 €', 1], ['Kairos', '1 200 €', 0]];
+  let open = false;
+  const draw = () => {
+    $('#plL').innerHTML = O.map((o, i) => '<li class="' + (open ? 'op' + (o[2] ? ' best' : '') : '') + '" style="--d:' + i * 140 + 'ms"><span class="en"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 2h20v14H2z"/><path class="fl" d="M2 2l10 8 10-8"/></svg></span><b>' + o[0] + '</b><span class="am">' + (open ? o[1] + '/mois' : 'pli scellé') + '</span>' + (open && o[2] ? '<em>meilleure</em>' : '') + '</li>').join('');
+    $('#plB').textContent = open ? 'Refermer' : 'Ouvrir les plis';
+    $('#plH').textContent = open ? 'ouvert à 18 h' : 'ouverture vendredi 18 h';
+  };
+  $('#plB').addEventListener('click', () => { open = !open; draw(); });
+  draw();
+}
+
+/* 315 promesses */
+{
+  const P = [['Setup payé (écran 240 Hz)', 1], ['LAN prises en charge', 0], ['Prime top 10 FNCS : 500 €', 0], ['Coach 2 fois par semaine', 1]];
+  const draw = () => {
+    $('#poL').innerHTML = P.map((p, i) => '<li><button type="button" data-i="' + i + '" class="' + (p[1] ? 'ok' : '') + '"><span class="bx">' + (p[1] ? '✓' : '') + '</span><span>' + p[0] + '</span><em>' + (p[1] ? 'écrit' : 'oral') + '</em></button></li>').join('');
+    const n = P.filter(p => !p[1]).length, S = $('#poS');
+    S.className = 'st ' + (n ? 'or' : 'gr');
+    S.textContent = n ? n + ' promesse' + (n > 1 ? 's' : '') + ' pas encore dans le contrat' : 'Tout est écrit, tu peux signer.';
+  };
+  $('#poL').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; P[+b.dataset.i][1] ^= 1; draw(); });
+  draw();
+}
+
+/* 316 rapport de force */
+{
+  const draw = () => {
+    let v = 50; $$('#rfC button.on').forEach(b => v += +b.dataset.v);
+    v = Math.max(4, Math.min(96, v));
+    $('#rfN').style.transform = 'rotate(' + (v / 100 * 180 - 90) + 'deg)';
+    $('#rfA').style.strokeDasharray = v + ' 100';
+    const T = $('#rfT');
+    T.textContent = v >= 62 ? 'Avantage toi · tiens ton prix' : v <= 38 ? 'Avantage l\'orga · sois souple' : 'Équilibré · négocie les détails';
+    T.className = v >= 62 ? 'gr' : v <= 38 ? 'rd' : 'or';
+  };
+  $('#rfC').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.classList.toggle('on'); draw(); });
+  draw();
+}
+
+/* 317 bon mois */
+{
+  const M = 'JFMAMJJASOND'.split('');
+  const D = { s: [9, 4, 2, 2, 3, 8, 5, 1, 3, 4, 2, 1], r: [7, 8, 6, 5, 6, 9, 6, 3, 8, 9, 7, 3] };
+  const T = { s: 'Tes négos signent 2× plus en <b>janvier</b> et en <b>juin</b>. Lance tes démarchages 3 semaines avant.', r: 'Les orgas répondent le plus en <b>juin</b> et en <b>octobre</b>, presque jamais en août.' };
+  const draw = k => {
+    const d = D[k], mx = Math.max.apply(null, d);
+    $('#mpG').innerHTML = d.map((v, i) => '<span class="' + (v >= mx - 1 ? 'hi' : '') + '"><i style="height:' + Math.round(v / mx * 100) + '%"></i><em>' + M[i] + '</em></span>').join('');
+    $('#mpT').innerHTML = T[k];
+    $$('#mpS button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  };
+  $('#mpS').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.k); });
+  draw('s');
+}
+
+/* 318 antisèche */
+{
+  const I = $('#anI');
+  const draw = () => {
+    const v = +I.value, p = (v - 900) / 1000 * 100;
+    $('#anC').style.left = p + '%';
+    $('#anV').textContent = v.toLocaleString('fr-FR') + ' €';
+    const M = $('#anM');
+    if (v < 1200) { M.className = 'st rd'; M.textContent = 'Sous ton plancher · demande au moins 1 450 €'; }
+    else if (v < 1600) { M.className = 'st or'; M.textContent = 'Acceptable · vise ' + Math.min(1600, v + 150).toLocaleString('fr-FR') + ' € avec la régularité de Sora'; }
+    else { M.className = 'st gr'; M.textContent = 'Objectif atteint · tu peux dire oui'; }
+    $('#anC').className = 'cu ' + (v < 1200 ? 'rd' : v < 1600 ? 'or' : 'gr');
+  };
+  I.addEventListener('input', draw); draw();
+}
+
+/* 319 arguments */
+{
+  const A = ['<b>+38 %</b> de PR en 3 mois (6 860 → 9 470 pts)', '<b>Top 10</b> dans 4 de ses 6 dernières cups', 'Jamais sous la <b>40e place</b> depuis octobre'];
+  let t = [];
+  $('#arB').addEventListener('click', () => {
+    t.forEach(clearTimeout); t = [];
+    const L = $('#arL'); L.innerHTML = ''; $('#arK').hidden = true; $('#arK').textContent = 'Copier';
+    A.forEach((a, i) => t.push(setTimeout(() => { L.insertAdjacentHTML('beforeend', '<li>' + a + '</li>'); if (i === A.length - 1) $('#arK').hidden = false; }, 180 + i * 260)));
+  });
+  $('#arK').addEventListener('click', () => { $('#arK').textContent = 'Copié ✓'; });
+}
+
+/* 320 régularité */
+{
+  const P = [{ n: 'Kazu', p: [8, 12, 6, 10, 9, 14, 7, 11], s: 84 }, { n: 'Volta', p: [2, 48, 15, 70, 5, 39, 90, 9], s: 41 }];
+  const draw = k => {
+    const d = P[k];
+    $('#reG').innerHTML = '<span class="ax">1er</span><span class="ax b">100e</span>' + d.p.map((v, i) => '<i style="left:' + (6 + i * 11.4) + '%;top:' + (4 + v / 100 * 84) + '%"></i>').join('');
+    $('#reT').innerHTML = 'Régularité : <b class="' + (d.s > 70 ? 'gr' : 'or') + '">' + d.s + '/100</b> · ' + (d.s > 70 ? 'toujours dans le haut du tableau' : 'des coups d\'éclat, mais en dents de scie');
+    $$('#reS button').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+  };
+  $('#reS').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(+b.dataset.k); });
+  draw(0);
+}
+
+/* 321 embouteillage */
+{
+  const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai'];
+  let P = { 0: ['SO'], 2: ['KA', 'RI', 'MA', 'VO'], 4: ['NY'] }, moved = false;
+  const draw = () => {
+    $('#emT').innerHTML = M.map((m, i) => { const a = P[i] || []; return '<div class="' + (a.length >= 3 ? 'jam' : '') + '"><span class="ps">' + a.map(x => '<i class="av19' + (x === 'KA' && moved ? ' mv' : '') + '">' + x + '</i>').join('') + '</span><em>' + m + '</em></div>'; }).join('');
+    const N = $('#emN');
+    N.className = 'st ' + (moved ? 'gr' : 'or');
+    N.textContent = moved ? 'Mieux : 3 en mars, Kazu traité dès février.' : '4 contrats finissent en mars : trop pour un seul mois.';
+    $('#emB').textContent = moved ? 'Remettre' : 'Avancer la renégo de Kazu';
+  };
+  $('#emB').addEventListener('click', () => {
+    moved = !moved;
+    P = moved ? { 0: ['SO'], 1: ['KA'], 2: ['RI', 'MA', 'VO'], 4: ['NY'] } : { 0: ['SO'], 2: ['KA', 'RI', 'MA', 'VO'], 4: ['NY'] };
+    draw();
+  });
+  draw();
+}
+
+/* 322 preuve */
+{
+  $('#pvR').addEventListener('click', e => {
+    const B = e.target.closest('button'); if (!B) return;
+    const P = $('#pvP');
+    if (B.classList.contains('ok')) { P.hidden = true; B.className = ''; B.textContent = 'Joindre la capture'; return; }
+    P.hidden = false; P.classList.remove('in'); void P.offsetWidth; P.classList.add('in');
+    B.disabled = true; B.textContent = 'Lecture…';
+    setTimeout(() => { B.disabled = false; B.className = 'ok'; B.textContent = '✓ preuve'; }, 800);
+  });
+}
+
+/* 323 valeur du roster */
+{
+  const D = [[61, 60, 62, 63, 62, 64, 66], [42, 44, 43, 48, 51, 55, 58, 57, 61, 66], [24, 27, 26, 31, 35, 34, 40, 44, 49, 55, 58, 66]];
+  const draw = k => {
+    const d = D[k], mn = Math.min.apply(null, d) - 4, mx = Math.max.apply(null, d) + 2;
+    const pts = d.map((v, i) => [i / (d.length - 1) * 260, 58 - (v - mn) / (mx - mn) * 54]);
+    const l = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+    $('#vpG .ln').setAttribute('d', l); $('#vpG .ar').setAttribute('d', l + ' L260 60 L0 60Z');
+    const G = $('#vpG'); G.classList.remove('dw'); void G.getBoundingClientRect(); G.classList.add('dw');
+    $('#vpV').textContent = (d[d.length - 1] * 1000).toLocaleString('fr-FR') + ' €';
+    const pc = Math.round((d[d.length - 1] - d[0]) / d[0] * 100);
+    $('#vpD').textContent = '+' + pc + ' %'; $('#vpD').className = 'gr';
+    $$('#vpS button').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+  };
+  $('#vpS').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(+b.dataset.k); });
+  draw(1);
+}
+
+/* 324 réseau */
+{
+  const N = [[130, 55, 'Toi', 'me', 'Toi au centre de ton réseau.'], [50, 25, 'Lucas', 'co', '<b>Lucas</b> · coach · t\'a présenté Mako en 2024'], [55, 90, 'Inès', 'or', '<b>Inès</b> · organise les Cash Cups · connaît le staff d\'Orbis'], [210, 25, 'Théo', 'ca', '<b>Théo</b> · caster · proche du manager de Vortex'], [215, 88, 'Vortex', 'og', '<b>Vortex</b> · à approcher via Théo'], [130, 98, 'Mako', 'jo', '<b>Mako</b> · ton joueur, présenté par Lucas']];
+  $('#nwN').innerHTML = N.map((n, i) => '<button type="button" data-i="' + i + '" class="' + n[3] + '" style="left:' + (n[0] / 260 * 100) + '%;top:' + (n[1] / 110 * 100) + '%">' + n[2] + '</button>').join('');
+  $('#nwN').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('#nwN button').forEach(x => x.classList.toggle('on', x === b));
+    $('#nwT').innerHTML = N[+b.dataset.i][4];
+  });
+}
+
+/* 325 revenus probables */
+{
+  const S = ['Contact', 'Appel', 'Offre', 'Contrat'], C = [10, 30, 55, 85];
+  const L = [['Mako · Orbis', 1, 420], ['Riko · Kairos', 2, 330], ['Sora · Vantis', 0, 340]];
+  const draw = () => {
+    $('#ppL').innerHTML = L.map((l, i) => '<li><button type="button" data-i="' + i + '"><span>' + l[0] + '</span><em>' + S[l[1]] + '</em><span class="jg"><i style="width:' + C[l[1]] + '%"></i></span><b>' + C[l[1]] + ' %</b></button></li>').join('');
+    let p = 0, m = 0; L.forEach(l => { p += l[2] * C[l[1]] / 100; m += l[2]; });
+    $('#ppP').textContent = Math.round(p).toLocaleString('fr-FR') + ' €'; $('#ppM').textContent = m.toLocaleString('fr-FR') + ' €';
+  };
+  $('#ppL').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const l = L[+b.dataset.i]; l[1] = (l[1] + 1) % 4; draw(); });
+  draw();
+}
+
+/* 326 feuille de route */
+{
+  const E = [['Top 1000 du PR', 1, 'auto'], ['Première LAN', 1, ''], ['Top 100 du PR', 0, '70 %'], ['Signer en tier 1', 0, '']];
+  const draw = () => {
+    $('#frL').innerHTML = E.map((e, i) => '<li class="' + (e[1] ? 'ok' : '') + '"><button type="button" data-i="' + i + '"><span class="dt">' + (e[1] ? '✓' : i + 1) + '</span><span>' + e[0] + '</span><em>' + (e[1] ? (e[2] === 'auto' ? 'vu dans les données' : 'fait') : e[2]) + '</em></button></li>').join('');
+    $('#frN').textContent = E.filter(e => e[1]).length + ' / ' + E.length + ' étapes';
+  };
+  $('#frL').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; E[+b.dataset.i][1] ^= 1; draw(); });
+  draw();
+}
+
+/* 327 secouer */
+{
+  let st = 0;
+  $('#seB').addEventListener('click', () => {
+    const P = $('#seP'), T = $('#seT'), B = $('#seB');
+    if (st === 0) {
+      P.classList.remove('sh'); void P.offsetWidth; P.classList.add('sh');
+      setTimeout(() => { T.innerHTML = 'Annuler la suppression ?<span class="bt"><span>Non</span><b>Oui</b></span>'; B.textContent = 'Confirmer'; st = 1; }, 520);
+    } else if (st === 1) { T.innerHTML = '<span class="gr">✓ « Duo Cup » restaurée</span>'; B.textContent = 'Recommencer'; st = 2; }
+    else { T.textContent = 'Cup « Duo Cup » supprimée'; B.textContent = 'Secouer le téléphone'; st = 0; }
+  });
+}
+
+/* 328 poche */
+{
+  let tab = 'j', pocket = null, dropped = false;
+  const draw = () => {
+    const A = $('#pcA');
+    if (tab === 'j') A.innerHTML = ['MA|Mako', 'RI|Riko'].map(x => { const [a, n] = x.split('|'); return '<button type="button" class="it" data-n="' + n + '"' + (pocket === n ? ' disabled' : '') + '><i class="av19">' + a + '</i>' + n + '<span>' + (pocket === n ? 'dans la poche' : 'mettre en poche') + '</span></button>'; }).join('');
+    else A.innerHTML = '<div class="ng' + (dropped ? ' dp' : '') + '"><b>Négo Orbis</b><span>' + (dropped ? 'Joueur : <b>' + dropped + '</b> ✓' : pocket ? 'Touche la poche pour déposer ' + pocket : 'Aucun joueur') + '</span></div>';
+    $('#pcI').textContent = pocket || 'vide';
+    $('#pcP').classList.toggle('full', !!pocket);
+    $$('#pcS button').forEach(b => b.classList.toggle('on', b.dataset.k === tab));
+  };
+  $('#pcS').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; draw(); } });
+  $('#pcA').addEventListener('click', e => { const b = e.target.closest('.it'); if (!b) return; pocket = b.dataset.n; dropped = false; const P = $('#pcP'); P.classList.remove('bump'); void P.offsetWidth; P.classList.add('bump'); draw(); });
+  $('#pcP').addEventListener('click', () => { if (tab === 'n' && pocket) { dropped = pocket; pocket = null; draw(); } });
+  draw();
+}
+
+/* 329 focus joueur */
+{
+  const J = [['MA', 'Mako'], ['RI', 'Riko'], ['KA', 'Kazu']];
+  const L = [['MA', 'Négo Orbis · offre reçue'], ['RI', 'Cash Cup EU · 3e'], ['KA', 'Fin de contrat · 12 mars'], ['MA', 'Appel jeudi 18 h'], ['RI', 'Note : cherche un duo']];
+  let f = null;
+  const draw = () => {
+    $('#fjC').innerHTML = J.map(j => '<button type="button" data-a="' + j[0] + '" class="' + (f === j[0] ? 'on' : '') + '"><i class="av19">' + j[0] + '</i>' + j[1] + '</button>').join('');
+    $('#fjL').innerHTML = L.map(l => '<li class="' + (f && f !== l[0] ? 'off' : '') + '"><i class="av19">' + l[0] + '</i>' + l[1] + '</li>').join('');
+  };
+  $('#fjC').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; f = f === b.dataset.a ? null : b.dataset.a; draw(); });
+  draw();
+}
+
+/* 330 remonter le temps */
+{
+  const D = ['juin 2026', 'août 2026', 'oct. 2026', 'aujourd\'hui'];
+  const R = [
+    [['Mako', 'libre', '3 120'], ['Riko', 'Zenith', '2 900'], ['Kazu', 'Arkhe', '3 980']],
+    [['Mako', 'à l\'essai · Orbis', '4 400'], ['Riko', 'Zenith', '3 300'], ['Kazu', 'Arkhe', '4 100']],
+    [['Mako', 'Orbis', '6 860'], ['Riko', 'libre', '4 050'], ['Kazu', 'Arkhe', '4 310']],
+    [['Mako', 'Orbis', '9 470'], ['Riko', 'Kairos (négo)', '4 870'], ['Kazu', 'Arkhe', '4 420']]];
+  const draw = () => {
+    const k = +$('#tmI').value;
+    $('#tmD').textContent = D[k];
+    $('#tmL').innerHTML = R[k].map(r => '<li><b>' + r[0] + '</b><span>' + r[1] + '</span><em>' + r[2] + ' pts</em></li>').join('');
+    $('#tmL').classList.toggle('past', k < 3);
+  };
+  $('#tmI').addEventListener('input', draw); draw();
+}
+
+/* 331 repères */
+{
+  const F = [[57, 'Arrivée chez Orbis', 1]];
+  const draw = () => {
+    $$('#rcG .fg').forEach(x => x.remove());
+    F.forEach((f, i) => $('#rcG').insertAdjacentHTML('beforeend', '<button type="button" class="fg' + (f[2] ? '' : ' nw') + '" data-i="' + i + '" style="left:' + f[0] + '%" aria-label="' + f[1] + '"><span>⚑</span></button>'));
+  };
+  $('#rcG').addEventListener('click', e => { const b = e.target.closest('.fg'); if (b) $('#rcT').innerHTML = '<b>⚑ ' + F[+b.dataset.i][1] + '</b>'; });
+  $('#rcB').addEventListener('click', () => {
+    if (F.length > 1) { F.length = 1; $('#rcB').textContent = 'Ajouter un repère'; $('#rcT').textContent = 'Touche un drapeau.'; draw(); return; }
+    F.push([30, 'Nouveau duo avec Riko', 0]); draw(); $('#rcT').innerHTML = '<b>⚑ Nouveau duo avec Riko</b> ajouté'; $('#rcB').textContent = 'Retirer';
+  });
+  draw();
+}
+
+/* 332 refaire au suivant */
+{
+  const P = ['Mako', 'Riko', 'Kazu', 'Sora']; let n = 1;
+  const draw = () => {
+    $('#rlL').innerHTML = P.map((p, i) => '<li class="' + (i < n ? 'ok' : i === n ? 'nx' : '') + '"><b>' + p + '</b><span>' + (i < n ? 'Cash Cup EU · place ?' : i === n ? 'suivant' : '') + '</span></li>').join('');
+    $('#rlB').innerHTML = n >= P.length ? 'Recommencer' : 'Refaire au suivant <kbd>.</kbd>';
+  };
+  $('#rlB').addEventListener('click', () => { n = n >= P.length ? 1 : n + 1; draw(); const l = $$('#rlL li')[n - 1]; if (l) { l.classList.add('fl'); } });
+  draw();
+}
+
+/* 333 coller le message */
+{
+  $('#cmB').addEventListener('click', () => {
+    const F = $('#cmF'), I = $('#cmI'), B = $('#cmB');
+    if (!F.hidden) { F.hidden = true; I.hidden = false; I.classList.remove('hl'); B.textContent = 'Lire le message'; return; }
+    I.classList.add('hl'); B.disabled = true;
+    setTimeout(() => {
+      I.hidden = true; F.hidden = false; B.disabled = false; B.textContent = 'Revoir le message';
+      F.innerHTML = [['Salaire', '1 400 €/mois'], ['Durée', '12 mois'], ['Début', '01/01/2027'], ['Prime', '500 € si top 10 FNCS']].map((r, i) => '<div style="--d:' + i * 90 + 'ms"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+    }, 700);
+  });
+}
+
+/* 334 coins de visée */
+{
+  const C = $('#huC');
+  $('#huB').addEventListener('click', () => { const on = C.classList.toggle('lk'); $('#huB').textContent = on ? 'Désélectionner' : 'Sélectionner'; });
+}
+
+/* 335 ancienneté */
+{
+  const N = ['Bronze · 3 mois avec toi', 'Argent · 1 an avec toi', 'Or · 2 ans avec toi', 'Diamant · 3 ans avec toi'];
+  const draw = k => {
+    $('#caA').className = 'av t' + k; $('#caT').textContent = N[k];
+    $$('#caS button').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+  };
+  $('#caS').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(+b.dataset.k); });
+  draw(2);
+}
+
+/* 336 mini-carte */
+{
+  const V = $('#mmV'), M = $('#mmM'), W = $('#mmW');
+  const A = { 3: 'or', 9: 'rd', 14: 'gr', 19: 'or' };
+  let h = '';
+  for (let i = 0; i < 22; i++) h += '<div class="r ' + (A[i] || '') + '"><b>Négo ' + (i + 1) + '</b><span>' + (A[i] === 'rd' ? 'expire demain' : A[i] === 'gr' ? 'offre reçue' : A[i] === 'or' ? 'à relancer' : 'en cours') + '</span></div>';
+  V.innerHTML = h;
+  M.insertAdjacentHTML('beforeend', Array.from({ length: 22 }, (_, i) => '<i class="d ' + (A[i] || '') + '" style="top:' + (i / 22 * 100) + '%"></i>').join(''));
+  const sync = () => { const r = V.clientHeight / V.scrollHeight; W.style.height = r * 100 + '%'; W.style.top = V.scrollTop / V.scrollHeight * 100 + '%'; };
+  V.addEventListener('scroll', sync);
+  M.addEventListener('click', e => { const b = M.getBoundingClientRect(); const y = (e.clientY - b.top) / b.height; V.scrollTo({ top: y * V.scrollHeight - V.clientHeight / 2, behavior: 'smooth' }); });
+  sync();
+}
+
+/* 337 radar */
+{
+  const P = [[0.22, 40, 'Mako · Orbis', 'contrat en relecture', 'gr'], [0.5, 150, 'Riko · Kairos', 'offre reçue', 'or'], [0.78, 250, 'Sora · Vantis', 'premier contact', 'cy'], [0.62, 320, 'Kazu · Arkhe', 'renégo en pause', 'mu']];
+  $('#rdR').insertAdjacentHTML('beforeend', P.map((p, i) => { const a = p[1] * Math.PI / 180; return '<button type="button" class="pt ' + p[4] + '" data-i="' + i + '" style="left:' + (50 + Math.cos(a) * p[0] * 50) + '%;top:' + (50 + Math.sin(a) * p[0] * 50) + '%;--dl:' + (p[1] / 360 * 4) + 's" aria-label="' + p[2] + '"></button>'; }).join(''));
+  $('#rdR').addEventListener('click', e => { const b = e.target.closest('.pt'); if (!b) return; const p = P[+b.dataset.i]; $$('#rdR .pt').forEach(x => x.classList.toggle('on', x === b)); $('#rdT').innerHTML = '<b>' + p[2] + '</b> · ' + p[3] + ' · ' + Math.round((1 - p[0]) * 100) + ' % du chemin'; });
+}
+
+/* 338 ticket */
+{
+  $('#tkB').addEventListener('click', () => {
+    const T = $('#tkT'), on = !T.classList.contains('cut');
+    T.classList.toggle('cut', on);
+    $('#tkS span').textContent = on ? 'reçu ✓' : 'à recevoir';
+    $('#tkB').textContent = on ? 'Annuler' : 'Gains reçus';
+  });
+}
+
+/* 339 téléportation */
+{
+  let at = 'A', busy = false;
+  const av = () => '<i class="av19 ma">VO</i>';
+  $('#tpA').insertAdjacentHTML('beforeend', av());
+  $('#tpX').addEventListener('click', () => {
+    if (busy) return; busy = true;
+    const from = $('#tp' + at), to = $('#tp' + (at === 'A' ? 'B' : 'A')), a = from.querySelector('.ma');
+    a.classList.add('out');
+    setTimeout(() => {
+      a.remove(); to.insertAdjacentHTML('beforeend', av()); to.querySelector('.ma').classList.add('in');
+      to.classList.remove('fx'); void to.offsetWidth; to.classList.add('fx');
+      at = at === 'A' ? 'B' : 'A'; $('#tpX').textContent = at === 'A' ? 'Transférer Volta' : 'Revenir chez Zenith'; busy = false;
+    }, 620);
+  });
+}
+
+/* 340 battement */
+{
+  const R = ['arrêté', 'calme', 'actif', 'très actif'], S = [0, 2.4, 1.3, .7];
+  $('#baA').innerHTML = [['NY', 1.3, 'Nyxen'], ['MA', 0, 'Mako'], ['KA', 0, 'Kazu']].map((x, i) => '<span' + (i === 1 ? ' id="baM"' : '') + '><i class="hb" style="--s:' + x[1] + 's"></i><i class="hb b" style="--s:' + x[1] + 's"></i><i class="av19">' + x[0] + '</i><em>' + x[2] + '</em></span>').join('');
+  $$('#baA span')[2].classList.add('idl');
+  const draw = () => {
+    const k = +$('#baI').value, M = $('#baM');
+    M.classList.toggle('idl', k === 0);
+    $$('#baM .hb').forEach(h => h.style.setProperty('--s', S[k] + 's'));
+    $('#baV').textContent = R[k];
+  };
+  $('#baI').addEventListener('input', draw); draw();
+}
+
+/* 341 combo */
+{
+  let n = 0, t;
+  $('#cbB').addEventListener('click', () => {
+    n++; clearTimeout(t);
+    const C = $('#cbC');
+    if (n >= 2) { C.textContent = '×' + n; C.className = 'on' + (n >= 5 ? ' hot' : ''); C.style.animation = 'none'; void C.offsetWidth; C.style.animation = ''; }
+    $('#cbN').textContent = n === 1 ? 'Encore !' : 'Série en cours…';
+    t = setTimeout(() => { if (n >= 2) $('#cbN').textContent = 'Série de ' + n + ' saisies'; else $('#cbN').textContent = 'Clique plusieurs fois de suite.'; C.className = 'off'; n = 0; }, 1500);
+  });
+}
+
+/* 342 fissure */
+{
+  $('#fiB').addEventListener('click', () => {
+    const C = $('#fiC'), on = !C.classList.contains('lost');
+    C.classList.toggle('lost', on);
+    $('#fiC span').textContent = on ? 'Perdue · archivée' : 'Offre 1 100 € · étape 3';
+    $('#fiB').textContent = on ? 'Annuler' : 'Marquer perdue';
+  });
+}
+
+renderChips();
+renderSel();
+}
+</script>
+</body>
+</html>

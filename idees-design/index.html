@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shayex Manager · Idées design, fonctionnalités & animations</title>
+<style>
+  :root {
+    --bg-0: #07070b; --bg-1: #0d0d14; --bg-2: #14141d; --bg-3: #1c1c28;
+    --border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.16);
+    --text: #f3f3f7; --text-dim: #9a9aab; --text-mute: #5f5f70;
+    --purple: #a259ff; --pink: #ff3ea5; --cyan: #22d3ee; --green: #39ff84;
+    --orange: #ff8a3d; --yellow: #ffd23d; --red: #ff5252;
+    --grad: linear-gradient(135deg, #a259ff, #ff3ea5);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-0); color: var(--text); padding: 40px 0 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  .intro { padding: 8px 40px 0; }
+  .intro h1 { font-size: 34px; letter-spacing: -0.02em; }
+  .intro h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro p { color: var(--text-dim); margin-top: 8px; font-size: 15px; max-width: 760px; line-height: 1.55; }
+
+  .idea {
+    position: relative; overflow: hidden;
+    background: radial-gradient(900px 400px at 100% 0%, rgba(162,89,255,0.10), transparent 60%),
+                radial-gradient(700px 300px at 0% 100%, rgba(255,62,165,0.06), transparent 60%), var(--bg-1);
+    border: 1px solid var(--border); border-radius: 24px; padding: 36px 40px 40px;
+  }
+  .idea-head { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 26px; }
+  .num {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    font-weight: 800; font-size: 18px; background: var(--grad); box-shadow: 0 8px 24px rgba(162,89,255,0.35);
+  }
+  .idea-head h2 { font-size: 24px; letter-spacing: -0.01em; }
+  .idea-head p { color: var(--text-dim); font-size: 14.5px; margin-top: 6px; line-height: 1.5; max-width: 900px; }
+  .tags { display: flex; gap: 6px; margin-top: 10px; }
+  .tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; border: 1px solid; }
+  .tag.d { color: var(--purple); border-color: rgba(162,89,255,.4); background: rgba(162,89,255,.08); }
+  .tag.f { color: var(--cyan); border-color: rgba(34,211,238,.4); background: rgba(34,211,238,.08); }
+  .tag.a { color: var(--pink); border-color: rgba(255,62,165,.4); background: rgba(255,62,165,.08); }
+  .stage {
+    background: var(--bg-0); border: 1px solid var(--border); border-radius: 18px; padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .note { display: flex; gap: 22px; margin-top: 18px; color: var(--text-dim); font-size: 13px; }
+  .note b { color: var(--text); font-weight: 600; }
+  .note div::before { content: "→ "; color: var(--purple); }
+  .lbl { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-mute); font-weight: 600; }
+
+  /* ========== 1. Cartes holographiques ========== */
+  .cards-row { display: flex; gap: 34px; justify-content: center; perspective: 1200px; padding: 10px 0; }
+  .pcard {
+    width: 250px; height: 360px; border-radius: 20px; position: relative; padding: 18px;
+    transform-style: preserve-3d; transition: transform .2s ease-out;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .pcard::before { /* holo shine */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: color-dodge; opacity: .55;
+    background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.55) 38%, rgba(34,211,238,.4) 45%, rgba(255,62,165,.4) 52%, transparent 65%);
+    background-size: 250% 250%; background-position: var(--sx, 30%) var(--sy, 30%);
+    animation: holo 5s ease-in-out infinite;
+  }
+  @keyframes holo { 0%,100% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } }
+  .pcard.gold { background: linear-gradient(160deg, #3a2a08, #1a1408 55%, #0d0b07); border: 1.5px solid #ffd23d; box-shadow: 0 20px 50px rgba(255,210,61,.18), inset 0 0 40px rgba(255,210,61,.08); }
+  .pcard.diam { background: linear-gradient(160deg, #0a2b38, #0a1720 55%, #070b10); border: 1.5px solid #22d3ee; box-shadow: 0 20px 50px rgba(34,211,238,.2), inset 0 0 40px rgba(34,211,238,.08); }
+  .pcard.elite { background: linear-gradient(160deg, #2c0f45, #1a0b26 50%, #0e0714); border: 1.5px solid #ff3ea5; box-shadow: 0 24px 60px rgba(255,62,165,.28), inset 0 0 50px rgba(162,89,255,.15); transform: rotateY(-8deg) rotateX(6deg) scale(1.04); }
+  .pc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .ovr { font-size: 44px; font-weight: 900; line-height: .9; letter-spacing: -0.03em; }
+  .ovr small { display: block; font-size: 10px; letter-spacing: .14em; font-weight: 700; margin-top: 4px; opacity: .8; }
+  .rar { font-size: 10px; font-weight: 800; letter-spacing: .14em; padding: 4px 8px; border-radius: 6px; }
+  .gold .ovr, .gold .rar { color: #ffd23d; } .gold .rar { background: rgba(255,210,61,.12); }
+  .diam .ovr, .diam .rar { color: #22d3ee; } .diam .rar { background: rgba(34,211,238,.12); }
+  .elite .ovr { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .elite .rar { color: #ff3ea5; background: rgba(255,62,165,.14); }
+  .avatar-big { width: 118px; height: 118px; margin: 12px auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 40px; font-weight: 800; position: relative; }
+  .gold .avatar-big { background: radial-gradient(circle at 35% 30%, #ffe58a, #b8860b); color: #2a1d00; }
+  .diam .avatar-big { background: radial-gradient(circle at 35% 30%, #a5f3fc, #0891b2); color: #022c36; }
+  .elite .avatar-big { background: radial-gradient(circle at 35% 30%, #ff9ad5, #7c3aed); color: #fff; }
+  .avatar-big::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px dashed currentColor; opacity: .3; animation: spin 18s linear infinite; }
+  .gold .avatar-big::after { color: #ffd23d; } .diam .avatar-big::after { color: #22d3ee; } .elite .avatar-big::after { color: #ff3ea5; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pc-name { text-align: center; font-size: 20px; font-weight: 800; letter-spacing: .02em; }
+  .pc-sub { text-align: center; color: var(--text-dim); font-size: 11.5px; margin-top: 2px; }
+  .pc-stats { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; }
+  .pc-stats div { text-align: center; }
+  .pc-stats b { display: block; font-size: 15px; }
+  .pc-stats span { font-size: 9.5px; letter-spacing: .1em; color: var(--text-dim); font-weight: 600; }
+  .cursor-hint { position: absolute; right: 270px; top: 120px; font-size: 12px; color: var(--pink); display: flex; align-items: center; gap: 6px; }
+
+  /* ========== 2. Dashboard KPI vivant ========== */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .kpi { background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px; padding: 18px 18px 12px; position: relative; overflow: hidden; }
+  .kpi .v { font-size: 30px; font-weight: 800; margin-top: 8px; letter-spacing: -0.02em; }
+  .kpi .d { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; padding: 3px 7px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  .up { color: var(--green); background: rgba(57,255,132,.1); }
+  .down { color: var(--red); background: rgba(255,82,82,.1); }
+  .kpi svg { display: block; width: 100%; height: 48px; margin-top: 6px; }
+  .kpi .glow { position: absolute; width: 140px; height: 140px; border-radius: 50%; filter: blur(40px); opacity: .25; right: -40px; top: -50px; }
+  .spark { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.6s ease-out forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .ring-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 16px; }
+  .panel { background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+  .panel h4 { font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .panel h4 span { font-size: 11.5px; color: var(--text-mute); font-weight: 500; }
+  .goals { display: flex; gap: 22px; justify-content: space-around; margin-top: 14px; }
+  .goal { text-align: center; }
+  .goal svg { width: 96px; height: 96px; }
+  .goal .t { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .arc { animation: arc 1.8s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes arc { from { stroke-dashoffset: 264; } }
+  .feed { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .feed-item { display: flex; gap: 10px; align-items: center; font-size: 12.5px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.025); }
+  .feed-item .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+  .feed-item em { margin-left: auto; color: var(--text-mute); font-style: normal; font-size: 11px; }
+
+  /* ========== 3. Pipeline Kanban ========== */
+  .kanban { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .col { background: var(--bg-1); border: 1px solid var(--border); border-radius: 14px; padding: 12px; min-height: 330px; }
+  .col-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  .col-h .c { width: 8px; height: 8px; border-radius: 50%; }
+  .col-h .n { margin-left: auto; font-size: 11px; color: var(--text-dim); background: var(--bg-3); padding: 2px 8px; border-radius: 999px; }
+  .col-h .sum { font-size: 11px; color: var(--text-mute); font-weight: 500; }
+  .deal { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .deal .top { display: flex; align-items: center; gap: 8px; }
+  .mini-av { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 10px; font-weight: 800; background: var(--grad); }
+  .deal .who { font-size: 13px; font-weight: 700; }
+  .deal .org { font-size: 11.5px; color: var(--text-dim); margin-top: 8px; display: flex; justify-content: space-between; }
+  .deal .bar { height: 4px; background: var(--bg-3); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+  .deal .bar i { display: block; height: 100%; border-radius: 4px; }
+  .deal .meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-mute); margin-top: 6px; }
+  .deal.dragging { transform: rotate(-4deg) translate(30px, -6px); box-shadow: 0 24px 50px rgba(0,0,0,.6), 0 0 0 1.5px var(--purple); position: relative; z-index: 3; background: var(--bg-3); animation: wiggle 2.4s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100% { transform: rotate(-4deg) translate(30px,-6px); } 50% { transform: rotate(-2deg) translate(36px,-10px); } }
+  .drop-zone { border: 1.5px dashed rgba(162,89,255,.55); border-radius: 12px; height: 92px; background: rgba(162,89,255,.06); display: grid; place-items: center; font-size: 12px; color: var(--purple); animation: pulseZone 1.4s ease-in-out infinite; }
+  @keyframes pulseZone { 50% { background: rgba(162,89,255,.12); } }
+  .won { border-color: rgba(57,255,132,.35); box-shadow: inset 0 0 20px rgba(57,255,132,.06); }
+
+  /* ========== 4. Radar ========== */
+  .radar-wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 26px; align-items: center; }
+  .radar-wrap svg { width: 100%; max-width: 480px; display: block; margin: 0 auto; }
+  .poly { transform-origin: 240px 230px; animation: grow 1.2s cubic-bezier(.2,.9,.3,1.2) both; }
+  .poly.b { animation-delay: .25s; }
+  @keyframes grow { from { transform: scale(0); opacity: 0; } }
+  .vs { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .vs .p { display: flex; align-items: center; gap: 10px; flex: 1; padding: 12px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--border); }
+  .vs .p .mini-av { width: 36px; height: 36px; font-size: 12px; border-radius: 10px; }
+  .vs .x { font-weight: 900; color: var(--text-mute); }
+  .cmp { display: flex; flex-direction: column; gap: 10px; }
+  .cmp-row { display: grid; grid-template-columns: 60px 1fr 110px 1fr 60px; align-items: center; gap: 10px; font-size: 13px; }
+  .cmp-row .l { text-align: right; font-weight: 700; } .cmp-row .r { font-weight: 700; }
+  .cmp-row .m { text-align: center; font-size: 11.5px; color: var(--text-dim); }
+  .hb { height: 8px; background: var(--bg-3); border-radius: 6px; overflow: hidden; display: flex; }
+  .hb.left { justify-content: flex-end; }
+  .hb i { display: block; height: 100%; border-radius: 6px; }
+  .win { color: var(--green); }
+  .verdict { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(90deg, rgba(162,89,255,.14), rgba(34,211,238,.08)); border: 1px solid rgba(162,89,255,.3); font-size: 13px; line-height: 1.5; }
+
+  /* ========== 5. Timeline contrats ========== */
+  .gantt { position: relative; }
+  .g-months { display: grid; grid-template-columns: 170px repeat(12, 1fr); font-size: 11px; color: var(--text-mute); padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .g-months span { padding-left: 6px; border-left: 1px solid rgba(255,255,255,.04); }
+  .g-row { display: grid; grid-template-columns: 170px 1fr; align-items: center; height: 54px; border-bottom: 1px solid rgba(255,255,255,.04); }
+  .g-who { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+  .g-who small { display: block; color: var(--text-mute); font-weight: 500; font-size: 11px; }
+  .g-track { position: relative; height: 100%; background-image: linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+  .g-bar { position: absolute; top: 13px; height: 28px; border-radius: 8px; display: flex; align-items: center; padding: 0 10px; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+  .g-bar.ok { background: linear-gradient(90deg, rgba(162,89,255,.35), rgba(162,89,255,.18)); border: 1px solid rgba(162,89,255,.55); }
+  .g-bar.warn { background: linear-gradient(90deg, rgba(255,138,61,.35), rgba(255,138,61,.15)); border: 1px solid rgba(255,138,61,.6); }
+  .g-bar.crit { background: linear-gradient(90deg, rgba(255,82,82,.4), rgba(255,82,82,.15)); border: 1px solid rgba(255,82,82,.7); animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { box-shadow: 0 0 18px rgba(255,82,82,.5); } }
+  .g-bar.ghost { background: repeating-linear-gradient(45deg, rgba(34,211,238,.08) 0 6px, transparent 6px 12px); border: 1px dashed rgba(34,211,238,.6); color: var(--cyan); }
+  .g-bar.free { background: rgba(255,255,255,.04); border: 1px dashed var(--border-strong); color: var(--text-dim); }
+  .today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--pink); box-shadow: 0 0 12px var(--pink); left: calc(170px + (100% - 170px) * 0.92); }
+  .today::before { content: "Aujourd'hui"; position: absolute; top: -26px; left: -36px; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--pink); padding: 3px 8px; border-radius: 6px; }
+  .legend { display: flex; gap: 18px; margin-top: 16px; font-size: 12px; color: var(--text-dim); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+
+  /* ========== 6. Fiche joueur héro ========== */
+  .hero { border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-1); }
+  .hero-banner { height: 150px; position: relative; background:
+      radial-gradient(400px 200px at 20% 120%, rgba(255,62,165,.55), transparent 70%),
+      radial-gradient(500px 220px at 80% -20%, rgba(34,211,238,.45), transparent 70%),
+      linear-gradient(120deg, #1d0b33, #0b1830); }
+  .hero-banner::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(to bottom, #000, transparent); }
+  .hero-main { display: flex; gap: 22px; padding: 0 28px; margin-top: -54px; position: relative; z-index: 1; align-items: flex-end; }
+  .hero-av { width: 112px; height: 112px; border-radius: 28px; background: var(--grad); display: grid; place-items: center; font-size: 38px; font-weight: 900; border: 4px solid var(--bg-1); box-shadow: 0 10px 30px rgba(162,89,255,.45); }
+  .hero-id { padding-bottom: 6px; flex: 1; }
+  .hero-id h3 { font-size: 28px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+  .badge-live { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: #fff; background: #9146FF; padding: 4px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; }
+  .badge-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .2; } }
+  .hero-id p { color: var(--text-dim); font-size: 13px; margin-top: 4px; }
+  .hero-actions { display: flex; gap: 8px; padding-bottom: 8px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 600; border-radius: 10px; padding: 9px 14px; border: 1px solid var(--border-strong); background: var(--bg-2); color: var(--text); }
+  .btn.p { background: var(--grad); border: 0; box-shadow: 0 6px 20px rgba(255,62,165,.3); }
+  .hero-body { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; padding: 22px 28px 26px; }
+  .chart-pr svg { width: 100%; height: 210px; display: block; }
+  .ach { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .ach div { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; font-size: 11px; color: var(--text-dim); }
+  .ach div b { display: block; font-size: 22px; margin-bottom: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; background: var(--bg-3); color: var(--text-dim); border: 1px solid var(--border); }
+
+  /* ========== 7. Célébration ========== */
+  .celebrate { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; min-height: 360px; }
+  .signed {
+    position: relative; text-align: center; padding: 34px 26px; border-radius: 22px; background: var(--bg-2);
+    border: 1px solid rgba(57,255,132,.35); box-shadow: 0 0 60px rgba(57,255,132,.12); z-index: 1;
+    animation: pop .7s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+  .check { width: 74px; height: 74px; border-radius: 50%; margin: 0 auto 14px; background: rgba(57,255,132,.12); border: 2px solid var(--green); display: grid; place-items: center; box-shadow: 0 0 30px rgba(57,255,132,.4); }
+  .check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: ck .5s .4s ease-out forwards; }
+  @keyframes ck { to { stroke-dashoffset: 0; } }
+  .signed h3 { font-size: 22px; }
+  .signed p { color: var(--text-dim); font-size: 13.5px; margin-top: 6px; }
+  .signed .amt { font-size: 34px; font-weight: 900; color: var(--green); margin-top: 14px; letter-spacing: -0.02em; text-shadow: 0 0 24px rgba(57,255,132,.5); }
+  .confetti { position: absolute; inset: 0; pointer-events: none; }
+  .confetti i { position: absolute; width: 8px; height: 14px; border-radius: 2px; opacity: .9; animation: fall 3.2s linear infinite; }
+  @keyframes fall { from { transform: translateY(-40px) rotate(0); } to { transform: translateY(420px) rotate(540deg); } }
+  .toasts { display: flex; flex-direction: column; gap: 12px; z-index: 1; position: relative; }
+  .toast { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; background: rgba(20,20,29,.85); backdrop-filter: blur(10px); border: 1px solid var(--border-strong); box-shadow: 0 14px 40px rgba(0,0,0,.5); animation: slideIn .6s cubic-bezier(.2,1,.3,1) both; position: relative; overflow: hidden; }
+  .toast:nth-child(2) { animation-delay: .15s; } .toast:nth-child(3) { animation-delay: .3s; }
+  @keyframes slideIn { from { transform: translateX(60px); opacity: 0; } }
+  .toast .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; flex: 0 0 auto; }
+  .toast b { font-size: 13.5px; display: block; } .toast span { font-size: 12px; color: var(--text-dim); }
+  .toast .prog { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--grad); animation: prog 4s linear infinite; }
+  @keyframes prog { from { width: 100%; } to { width: 0; } }
+  .toast .undo { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--purple); }
+
+  /* ========== 8. Mobile ========== */
+  .phones { display: flex; gap: 44px; justify-content: center; align-items: flex-start; }
+  .phone { width: 300px; height: 620px; border-radius: 44px; background: #000; padding: 12px; box-shadow: 0 0 0 2px #2a2a36, 0 30px 70px rgba(0,0,0,.6); position: relative; }
+  .screen { width: 100%; height: 100%; border-radius: 34px; background: var(--bg-0); overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 26px; background: #000; border-radius: 16px; z-index: 5; }
+  .m-head { padding: 46px 18px 10px; display: flex; justify-content: space-between; align-items: center; }
+  .m-head h5 { font-size: 22px; }
+  .m-head .ic-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--border); display: grid; place-items: center; }
+  .m-search { margin: 4px 18px 12px; padding: 10px 12px; background: var(--bg-2); border-radius: 12px; font-size: 13px; color: var(--text-mute); border: 1px solid var(--border); }
+  .m-list { flex: 1; padding: 0 12px; display: flex; flex-direction: column; gap: 8px; }
+  .m-item { position: relative; border-radius: 14px; overflow: hidden; }
+  .m-item .inner { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; position: relative; z-index: 1; }
+  .m-item .inner .mini-av { width: 38px; height: 38px; border-radius: 12px; font-size: 12px;  flex: 0 0 auto; }
+  .m-item .nm { font-size: 14px; font-weight: 700; } .m-item .sb { font-size: 11.5px; color: var(--text-dim); }
+  .m-item .pr { margin-left: auto; text-align: right; font-size: 13px; font-weight: 800; }
+  .m-item .pr small { display: block; font-size: 10.5px; font-weight: 700; }
+  .m-item.swiped .inner { margin-right: 120px; border-radius: 14px 0 0 14px; }
+  .m-actions { position: absolute; right: 0; top: 0; bottom: 0; display: flex; }
+  .m-actions div { width: 60px; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; }
+  .tabbar { margin: 0 12px 14px; height: 64px; border-radius: 22px; background: rgba(28,28,40,.8); backdrop-filter: blur(14px); border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: space-around; position: relative; }
+  .tabbar .t { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9.5px; color: var(--text-mute); font-weight: 600; }
+  .tabbar .t.on { color: #fff; }
+  .tabbar .t.on svg { stroke: var(--pink); filter: drop-shadow(0 0 6px var(--pink)); }
+  .fab { width: 52px; height: 52px; border-radius: 18px; background: var(--grad); display: grid; place-items: center; margin-top: -30px; box-shadow: 0 10px 26px rgba(255,62,165,.5); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: var(--bg-2); border-radius: 26px 26px 0 0; border-top: 1px solid var(--border-strong); padding: 10px 18px; box-shadow: 0 -20px 50px rgba(0,0,0,.6); z-index: 4; }
+  .sheet .grab { width: 40px; height: 5px; border-radius: 4px; background: var(--border-strong); margin: 0 auto 14px; }
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.55); z-index: 3; }
+  .qa { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .qa div { background: var(--bg-3); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; font-size: 12.5px; font-weight: 600; }
+  .qa div span { display: block; font-size: 20px; margin-bottom: 6px; }
+  .phone-cap { text-align: center; font-size: 12.5px; color: var(--text-dim); margin-top: 14px; }
+
+  /* ========== 9. Transitions onglets + skeleton ========== */
+  .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .frame { background: var(--bg-1); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .frame .cap { font-size: 11.5px; color: var(--text-dim); margin-bottom: 10px; display: flex; gap: 6px; align-items: center; }
+  .frame .cap b { color: var(--pink); }
+  .tabs { position: relative; display: flex; gap: 2px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 4px; font-size: 12px; }
+  .tabs span { flex: 1; text-align: center; padding: 7px 0; position: relative; z-index: 1; color: var(--text-dim); font-weight: 600; }
+  .tabs span.on { color: #fff; }
+  .tabs .ind { position: absolute; top: 4px; bottom: 4px; border-radius: 9px; background: var(--grad); box-shadow: 0 4px 16px rgba(255,62,165,.4); }
+  .sk { background: linear-gradient(90deg, var(--bg-2) 0%, var(--bg-3) 40%, var(--bg-2) 80%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 8px; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .fake-card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; gap: 10px; align-items: center; }
+  .stagger > * { animation: rise .6s cubic-bezier(.2,.9,.3,1) both; }
+  .stagger > *:nth-child(2) { animation-delay: .08s; } .stagger > *:nth-child(3) { animation-delay: .16s; }
+  @keyframes rise { from { transform: translateY(14px); opacity: 0; } }
+  .motion-trail { position: absolute; top: 4px; bottom: 4px; border-radius: 9px; background: linear-gradient(90deg, transparent, rgba(255,62,165,.35)); filter: blur(2px); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="intro">
+    <h1>Shayex Manager · <span>idées pour la suite</span></h1>
+    <p>9 maquettes qui reprennent le thème actuel du site (fond sombre, violet, rose et touches néon). Chaque idée indique s'il s'agit de design, d'une fonctionnalité ou d'une animation. Les animations tournent quand la page est ouverte dans un navigateur.</p>
+  </div>
+
+  <!-- 1 -->
+  <section class="idea" id="idea1">
+    <div class="idea-head"><div class="num">1</div><div>
+      <h2>Cartes joueurs « collection » à rareté</h2>
+      <p>Chaque joueur devient une carte à collectionner. La rareté (Or, Diamant, Élite) dépend du Power Ranking. Au survol, la carte s'incline en 3D et un reflet holographique suit la souris.</p>
+      <div class="tags"><span class="tag d">Design</span><span class="tag a">Animation</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="cards-row">
+        <div class="pcard gold">
+          <div class="pc-top"><div class="ovr">78<small>NOTE</small></div><span class="rar">OR</span></div>
+          <div class="avatar-big">RK</div>
+          <div class="pc-name">RIKO</div><div class="pc-sub">🇧🇪 Belgique · 17 ans · Free agent</div>
+          <div class="pc-stats"><div><b>#412</b><span>PR</span></div><div><b>3</b><span>CUPS</span></div><div><b>4,2k€</b><span>GAINS</span></div></div>
+        </div>
+        <div class="pcard elite">
+          <div class="pc-top"><div class="ovr">94<small>NOTE</small></div><span class="rar">ÉLITE</span></div>
+          <div class="avatar-big">NX</div>
+          <div class="pc-name">NYXEN</div><div class="pc-sub">🇫🇷 France · 19 ans · Sous contrat</div>
+          <div class="pc-stats"><div><b>#18</b><span>PR</span></div><div><b>21</b><span>CUPS</span></div><div><b>86k€</b><span>GAINS</span></div></div>
+        </div>
+        <div class="pcard diam">
+          <div class="pc-top"><div class="ovr">87<small>NOTE</small></div><span class="rar">DIAMANT</span></div>
+          <div class="avatar-big">VT</div>
+          <div class="pc-name">VOLTA</div><div class="pc-sub">🇨🇭 Suisse · 18 ans · Expire bientôt</div>
+          <div class="pc-stats"><div><b>#97</b><span>PR</span></div><div><b>9</b><span>CUPS</span></div><div><b>27k€</b><span>GAINS</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> on voit d'un coup d'œil qui est le joueur le plus fort.</div><div><b>Bonus :</b> exporter une carte en PNG pour la poster sur X.</div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="idea" id="idea2">
+    <div class="idea-head"><div class="num">2</div><div>
+      <h2>Dashboard vivant : compteurs animés, mini-courbes et objectifs</h2>
+      <p>Les chiffres défilent de 0 jusqu'à leur valeur au chargement. Chaque carte affiche une mini-courbe sur 30 jours et la variation en %. Des anneaux montrent l'avancée des objectifs, et un fil d'activité résume les derniers événements.</p>
+      <div class="tags"><span class="tag d">Design</span><span class="tag a">Animation</span><span class="tag f">Fonctionnalité</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="kpis">
+        <div class="kpi"><div class="glow" style="background:#a259ff"></div><div class="lbl">Joueurs</div><div class="v"><span class="count" data-to="12">12</span><span class="d up">▲ 2</span></div>
+          <svg viewBox="0 0 200 48" preserveAspectRatio="none"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a259ff" stop-opacity=".35"/><stop offset="1" stop-color="#a259ff" stop-opacity="0"/></linearGradient></defs><path d="M0,40 L25,38 L50,36 L75,36 L100,30 L125,28 L150,22 L175,20 L200,12 L200,48 L0,48Z" fill="url(#g1)"/><path class="spark" d="M0,40 L25,38 L50,36 L75,36 L100,30 L125,28 L150,22 L175,20 L200,12" fill="none" stroke="#a259ff" stroke-width="2"/></svg></div>
+        <div class="kpi"><div class="glow" style="background:#22d3ee"></div><div class="lbl">PR moyen roster</div><div class="v">#<span class="count" data-to="164">164</span><span class="d up">▲ 31</span></div>
+          <svg viewBox="0 0 200 48" preserveAspectRatio="none"><defs><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs><path d="M0,30 L25,34 L50,26 L75,28 L100,22 L125,24 L150,16 L175,18 L200,10 L200,48 L0,48Z" fill="url(#g2)"/><path class="spark" d="M0,30 L25,34 L50,26 L75,28 L100,22 L125,24 L150,16 L175,18 L200,10" fill="none" stroke="#22d3ee" stroke-width="2"/></svg></div>
+        <div class="kpi"><div class="glow" style="background:#39ff84"></div><div class="lbl">Gains totaux</div><div class="v"><span class="count" data-to="148">148</span>k€<span class="d up">▲ 12%</span></div>
+          <svg viewBox="0 0 200 48" preserveAspectRatio="none"><defs><linearGradient id="g3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#39ff84" stop-opacity=".35"/><stop offset="1" stop-color="#39ff84" stop-opacity="0"/></linearGradient></defs><path d="M0,42 L25,40 L50,40 L75,32 L100,32 L125,26 L150,26 L175,14 L200,8 L200,48 L0,48Z" fill="url(#g3)"/><path class="spark" d="M0,42 L25,40 L50,40 L75,32 L100,32 L125,26 L150,26 L175,14 L200,8" fill="none" stroke="#39ff84" stroke-width="2"/></svg></div>
+        <div class="kpi"><div class="glow" style="background:#ff5252"></div><div class="lbl">Contrats à surveiller</div><div class="v"><span class="count" data-to="3">3</span><span class="d down">▲ 1</span></div>
+          <svg viewBox="0 0 200 48" preserveAspectRatio="none"><path class="spark" d="M0,36 L25,36 L50,30 L75,30 L100,30 L125,24 L150,24 L175,24 L200,18" fill="none" stroke="#ff5252" stroke-width="2"/><circle cx="200" cy="18" r="4" fill="#ff5252"/></svg></div>
+      </div>
+      <div class="ring-row">
+        <div class="panel"><h4>Objectifs du trimestre <span>Q4 2026</span></h4>
+          <div class="goals">
+            <div class="goal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#1c1c28" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="#a259ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="66" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">75%</text></svg><div class="t">3/4 signatures</div></div>
+            <div class="goal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#1c1c28" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="#39ff84" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="106" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">60%</text></svg><div class="t">150k€ de gains</div></div>
+            <div class="goal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#1c1c28" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="#22d3ee" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="190" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">28%</text></svg><div class="t">3 joueurs top 100</div></div>
+          </div>
+        </div>
+        <div class="panel"><h4>Activité récente <span>temps réel</span></h4>
+          <div class="feed">
+            <div class="feed-item"><span class="dot" style="background:#39ff84;box-shadow:0 0 8px #39ff84"></span>Nyxen gagne la Cash Cup EU<em>2 h</em></div>
+            <div class="feed-item"><span class="dot" style="background:#22d3ee"></span>Volta : PR #97 (+41)<em>hier</em></div>
+            <div class="feed-item"><span class="dot" style="background:#ff8a3d"></span>Contrat de Kazu expire dans 23 j<em>hier</em></div>
+            <div class="feed-item"><span class="dot" style="background:#a259ff"></span>Offre reçue : Team Aurora<em>2 j</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> aujourd'hui les cartes ne montrent qu'un chiffre, sans savoir s'il monte ou s'il baisse.</div></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="idea" id="idea3">
+    <div class="idea-head"><div class="num">3</div><div>
+      <h2>Pipeline de négociations en Kanban (glisser-déposer)</h2>
+      <p>Les négociations sont rangées en colonnes : Prospect, Contact, Offre, Signé. Une carte se glisse d'une colonne à l'autre. Chaque colonne affiche le total en €, et chaque carte montre sa probabilité de signature et sa date de relance.</p>
+      <div class="tags"><span class="tag f">Fonctionnalité</span><span class="tag a">Animation</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="kanban">
+        <div class="col"><div class="col-h"><span class="c" style="background:#5f5f70"></span>Prospect <span class="sum">· 2</span><span class="n">12k€</span></div>
+          <div class="deal"><div class="top"><span class="mini-av">RK</span><span class="who">Riko</span></div><div class="org"><span>Nova Esports</span><span>4k€/mois</span></div><div class="bar"><i style="width:20%;background:#5f5f70"></i></div><div class="meta"><span>20 % de chances</span><span>Relance : 8 déc.</span></div></div>
+          <div class="deal"><div class="top"><span class="mini-av" style="background:linear-gradient(135deg,#22d3ee,#a259ff)">AS</span><span class="who">Aster</span></div><div class="org"><span>Lumen GG</span><span>8k€ total</span></div><div class="bar"><i style="width:15%;background:#5f5f70"></i></div><div class="meta"><span>15 % de chances</span><span>—</span></div></div>
+        </div>
+        <div class="col"><div class="col-h"><span class="c" style="background:#22d3ee"></span>Contact <span class="sum">· 1</span><span class="n">18k€</span></div>
+          <div class="deal"><div class="top"><span class="mini-av" style="background:linear-gradient(135deg,#ff8a3d,#ff3ea5)">KZ</span><span class="who">Kazu</span></div><div class="org"><span>Team Aurora</span><span>18k€</span></div><div class="bar"><i style="width:45%;background:#22d3ee"></i></div><div class="meta"><span>45 % de chances</span><span style="color:#ff8a3d">Relance aujourd'hui</span></div></div>
+          <div class="deal dragging"><div class="top"><span class="mini-av" style="background:linear-gradient(135deg,#22d3ee,#39ff84)">VT</span><span class="who">Volta</span></div><div class="org"><span>Zenith</span><span>32k€</span></div><div class="bar"><i style="width:55%;background:#22d3ee"></i></div><div class="meta"><span>55 % de chances</span><span>Relance : 6 déc.</span></div></div>
+        </div>
+        <div class="col"><div class="col-h"><span class="c" style="background:#ff8a3d"></span>Offre envoyée <span class="sum">· 1</span><span class="n">45k€</span></div>
+          <div class="drop-zone">Déposer ici</div>
+          <div class="deal" style="margin-top:10px"><div class="top"><span class="mini-av">NX</span><span class="who">Nyxen</span></div><div class="org"><span>Vortex</span><span>45k€</span></div><div class="bar"><i style="width:75%;background:#ff8a3d"></i></div><div class="meta"><span>75 % de chances</span><span>Réponse : 10 déc.</span></div></div>
+        </div>
+        <div class="col"><div class="col-h"><span class="c" style="background:#39ff84"></span>Signé <span class="sum">· 2</span><span class="n" style="color:#39ff84">61k€</span></div>
+          <div class="deal won"><div class="top"><span class="mini-av" style="background:linear-gradient(135deg,#39ff84,#22d3ee)">LO</span><span class="who">Lorento</span></div><div class="org"><span>Helix</span><span>26k€</span></div><div class="bar"><i style="width:100%;background:#39ff84"></i></div><div class="meta"><span>✓ Signé le 28 nov.</span><span>Commission 2,6k€</span></div></div>
+          <div class="deal won"><div class="top"><span class="mini-av" style="background:linear-gradient(135deg,#ffd23d,#ff8a3d)">MI</span><span class="who">Mirage</span></div><div class="org"><span>Orbit</span><span>35k€</span></div><div class="bar"><i style="width:100%;background:#39ff84"></i></div><div class="meta"><span>✓ Signé le 14 nov.</span><span>Commission 3,5k€</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pourquoi :</b> l'onglet Négociations devient un vrai outil de travail, pas seulement une liste.</div><div><b>Bonus :</b> des confettis quand une carte arrive dans « Signé » (voir idée 7).</div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="idea" id="idea4">
+    <div class="idea-head"><div class="num">4</div><div>
+      <h2>Comparateur en radar, avec un verdict automatique</h2>
+      <p>Le comparateur actuel gagne un graphique en toile d'araignée. Les deux profils se superposent avec une animation, des barres face à face montrent qui gagne chaque stat, et un résumé en une phrase est généré.</p>
+      <div class="tags"><span class="tag f">Fonctionnalité</span><span class="tag d">Design</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="radar-wrap">
+        <svg viewBox="-30 0 540 460">
+          <g stroke="rgba(255,255,255,.08)" fill="none">
+            <polygon points="240,50 411,149 411,311 240,410 69,311 69,149"/>
+            <polygon points="240,95 368,174 368,286 240,365 112,286 112,174"/>
+            <polygon points="240,140 325,199 325,261 240,320 155,261 155,199"/>
+            <polygon points="240,185 283,215 283,245 240,275 197,245 197,215"/>
+            <line x1="240" y1="230" x2="240" y2="50"/><line x1="240" y1="230" x2="411" y2="149"/><line x1="240" y1="230" x2="411" y2="311"/>
+            <line x1="240" y1="230" x2="240" y2="410"/><line x1="240" y1="230" x2="69" y2="311"/><line x1="240" y1="230" x2="69" y2="149"/>
+          </g>
+          <polygon class="poly a" points="240,68 394,157 360,288 240,374 120,286 95,162" fill="rgba(162,89,255,.25)" stroke="#a259ff" stroke-width="2.5"/>
+          <polygon class="poly b" points="240,104 342,182 397,320 240,338 89,317 146,186" fill="rgba(34,211,238,.18)" stroke="#22d3ee" stroke-width="2.5"/>
+          <g font-size="13" fill="#9a9aab" font-weight="600" text-anchor="middle">
+            <text x="240" y="36">Power Ranking</text><text x="438" y="144">Cups gagnées</text><text x="438" y="330">Régularité</text>
+            <text x="240" y="434">Gains</text><text x="44" y="330">Audience</text><text x="44" y="144">Progression</text>
+          </g>
+        </svg>
+        <div>
+          <div class="vs">
+            <div class="p"><span class="mini-av">NX</span><div><b>Nyxen</b><div style="font-size:11.5px;color:#a259ff">● PR #18</div></div></div>
+            <span class="x">VS</span>
+            <div class="p"><span class="mini-av" style="background:linear-gradient(135deg,#22d3ee,#39ff84)">VT</span><div><b>Volta</b><div style="font-size:11.5px;color:#22d3ee">● PR #97</div></div></div>
+          </div>
+          <div class="cmp">
+            <div class="cmp-row"><span class="l win">#18</span><div class="hb left"><i style="width:92%;background:#a259ff"></i></div><span class="m">Power Ranking</span><div class="hb"><i style="width:58%;background:#22d3ee"></i></div><span class="r">#97</span></div>
+            <div class="cmp-row"><span class="l win">21</span><div class="hb left"><i style="width:90%;background:#a259ff"></i></div><span class="m">Cups gagnées</span><div class="hb"><i style="width:40%;background:#22d3ee"></i></div><span class="r">9</span></div>
+            <div class="cmp-row"><span class="l">72%</span><div class="hb left"><i style="width:72%;background:#a259ff"></i></div><span class="m">Régularité</span><div class="hb"><i style="width:88%;background:#22d3ee"></i></div><span class="r win">88%</span></div>
+            <div class="cmp-row"><span class="l win">86k€</span><div class="hb left"><i style="width:85%;background:#a259ff"></i></div><span class="m">Gains</span><div class="hb"><i style="width:30%;background:#22d3ee"></i></div><span class="r">27k€</span></div>
+            <div class="cmp-row"><span class="l">+12</span><div class="hb left"><i style="width:35%;background:#a259ff"></i></div><span class="m">Progression 30 j</span><div class="hb"><i style="width:80%;background:#22d3ee"></i></div><span class="r win">+41</span></div>
+          </div>
+          <div class="verdict">💡 <b>Nyxen</b> domine sur les résultats bruts. <b>Volta</b> est plus régulier et progresse 3× plus vite : c'est le meilleur pari sur 6 mois.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="idea" id="idea5">
+    <div class="idea-head"><div class="num">5</div><div>
+      <h2>Frise des contrats sur 12 mois</h2>
+      <p>Tous les contrats du roster sur une seule frise. La couleur indique l'urgence : violet = tranquille, orange = moins de 90 jours, rouge clignotant = moins de 30 jours. Les offres en cours apparaissent en pointillés.</p>
+      <div class="tags"><span class="tag f">Fonctionnalité</span><span class="tag d">Design</span></div>
+    </div></div>
+    <div class="stage" style="padding-top:44px">
+      <div class="gantt">
+        <div class="g-months"><span></span><span>Jan</span><span>Fév</span><span>Mar</span><span>Avr</span><span>Mai</span><span>Juin</span><span>Juil</span><span>Août</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Déc</span></div>
+        <div class="g-row"><div class="g-who"><span class="mini-av">NX</span><div>Nyxen<small>Vortex</small></div></div><div class="g-track"><div class="g-bar ok" style="left:0;right:0">Contrat jusqu'en juin 2027 · 3,5k€/mois</div></div></div>
+        <div class="g-row"><div class="g-who"><span class="mini-av" style="background:linear-gradient(135deg,#ff8a3d,#ff3ea5)">KZ</span><div>Kazu<small>Team Aurora</small></div></div><div class="g-track"><div class="g-bar crit" style="left:8%;width:86%">⚠ Expire le 27 déc. · J-23</div></div></div>
+        <div class="g-row"><div class="g-who"><span class="mini-av" style="background:linear-gradient(135deg,#22d3ee,#39ff84)">VT</span><div>Volta<small>Zenith</small></div></div><div class="g-track"><div class="g-bar ok" style="left:16%;width:58%">Zenith · 2k€/mois</div><div class="g-bar warn" style="left:74%;width:26%">J-74</div></div></div>
+        <div class="g-row"><div class="g-who"><span class="mini-av" style="background:linear-gradient(135deg,#39ff84,#22d3ee)">LO</span><div>Lorento<small>Helix</small></div></div><div class="g-track"><div class="g-bar free" style="left:0;width:91%">Free agent</div><div class="g-bar ok" style="left:91%;right:0">Helix →</div></div></div>
+        <div class="g-row"><div class="g-who"><span class="mini-av">RK</span><div>Riko<small>—</small></div></div><div class="g-track"><div class="g-bar free" style="left:0;width:92%">Free agent</div><div class="g-bar ghost" style="left:92%;right:0">Offre</div></div></div>
+        <div class="today"></div>
+      </div>
+      <div class="legend"><span><i style="background:#a259ff"></i>Actif</span><span><i style="background:#ff8a3d"></i>&lt; 90 jours</span><span><i style="background:#ff5252"></i>&lt; 30 jours</span><span><i style="border:1px dashed #22d3ee"></i>Offre en cours</span><span><i style="border:1px dashed #5f5f70"></i>Sans contrat</span></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="idea" id="idea6">
+    <div class="idea-head"><div class="num">6</div><div>
+      <h2>Fiche joueur façon profil esport</h2>
+      <p>Une grande bannière, un avatar mis en avant, un badge « LIVE » quand le joueur est en stream sur Twitch, une courbe de PR annotée avec les tournois, puis les trophées et les tags.</p>
+      <div class="tags"><span class="tag d">Design</span><span class="tag f">Fonctionnalité</span></div>
+    </div></div>
+    <div class="stage" style="padding:0;border:0;background:none">
+      <div class="hero">
+        <div class="hero-banner"></div>
+        <div class="hero-main">
+          <div class="hero-av">NX</div>
+          <div class="hero-id"><h3>Nyxen <span class="badge-live">LIVE · 2,4k</span></h3><p>🇫🇷 France · 19 ans · Vortex jusqu'en juin 2027 · Solo / Duo</p></div>
+          <div class="hero-actions"><button class="btn">✉ Message</button><button class="btn">⇄ Comparer</button><button class="btn p">＋ Ajouter un résultat</button></div>
+        </div>
+        <div class="hero-body">
+          <div class="panel chart-pr"><h4>Évolution du Power Ranking <span>6 mois</span></h4>
+            <svg viewBox="0 0 640 210" preserveAspectRatio="none">
+              <defs><linearGradient id="prg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff3ea5" stop-opacity=".35"/><stop offset="1" stop-color="#a259ff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="prl" x1="0" x2="1"><stop offset="0" stop-color="#a259ff"/><stop offset="1" stop-color="#ff3ea5"/></linearGradient></defs>
+              <g stroke="rgba(255,255,255,.05)"><line x1="0" y1="50" x2="640" y2="50"/><line x1="0" y1="100" x2="640" y2="100"/><line x1="0" y1="150" x2="640" y2="150"/></g>
+              <path d="M0,170 C60,165 90,150 130,148 C170,146 190,120 240,118 C290,116 300,135 340,128 C390,120 420,70 470,64 C520,58 560,40 640,26 L640,210 L0,210Z" fill="url(#prg)"/>
+              <path class="spark" style="stroke-dasharray:900;stroke-dashoffset:900;animation-duration:2.2s" d="M0,170 C60,165 90,150 130,148 C170,146 190,120 240,118 C290,116 300,135 340,128 C390,120 420,70 470,64 C520,58 560,40 640,26" fill="none" stroke="url(#prl)" stroke-width="3"/>
+              <g><circle cx="240" cy="118" r="6" fill="#0d0d14" stroke="#ffd23d" stroke-width="2.5"/><rect x="188" y="78" width="104" height="24" rx="6" fill="#1c1c28" stroke="rgba(255,210,61,.5)"/><text x="240" y="94" text-anchor="middle" fill="#ffd23d" font-size="11" font-weight="700">🏆 FNCS Q2 · 4e</text></g>
+              <g><circle cx="470" cy="64" r="6" fill="#0d0d14" stroke="#39ff84" stroke-width="2.5"/><rect x="408" y="24" width="124" height="24" rx="6" fill="#1c1c28" stroke="rgba(57,255,132,.5)"/><text x="470" y="40" text-anchor="middle" fill="#39ff84" font-size="11" font-weight="700">✍ Signe chez Vortex</text></g>
+              <circle cx="634" cy="28" r="5" fill="#ff3ea5"><animate attributeName="r" values="5;9;5" dur="1.6s" repeatCount="indefinite"/></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="panel"><h4>Palmarès <span>2026</span></h4>
+              <div class="ach"><div><b style="color:#ffd23d">21</b>Cups</div><div><b style="color:#22d3ee">3</b>Top 10 FNCS</div><div><b style="color:#39ff84">86k€</b>Gains</div></div>
+              <div class="chips"><span class="chip">🎯 Fragger</span><span class="chip">🧠 IGL</span><span class="chip">📈 En forme</span><span class="chip">🇬🇧 Parle anglais</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="idea" id="idea7">
+    <div class="idea-head"><div class="num">7</div><div>
+      <h2>Fêter les moments clés : confettis et notifications animées</h2>
+      <p>Signer un contrat, battre un record de PR ou gagner une cup déclenche une explosion de confettis et une carte qui rebondit. Les notifications arrivent en glissant, avec une barre de temps et un bouton « Annuler ».</p>
+      <div class="tags"><span class="tag a">Animation</span><span class="tag d">Design</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="confetti" id="confetti"></div>
+      <div class="celebrate">
+        <div class="signed">
+          <div class="check"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M8 19 L15 26 L28 11" fill="none" stroke="#39ff84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Contrat signé ! 🎉</h3>
+          <p>Lorento rejoint <b style="color:#fff">Helix</b> pour 12 mois</p>
+          <div class="amt">+26 000 €</div>
+          <p style="margin-top:4px">Ta commission : 2 600 €</p>
+        </div>
+        <div class="toasts">
+          <div class="toast"><div class="ic" style="background:rgba(57,255,132,.12)">🏆</div><div><b>Nouveau record de PR</b><span>Volta passe #97 (meilleur score)</span></div><div class="prog"></div></div>
+          <div class="toast"><div class="ic" style="background:rgba(162,89,255,.15)">💾</div><div><b>Joueur supprimé</b><span>Aster a été retiré du roster</span></div><span class="undo">Annuler</span><div class="prog"></div></div>
+          <div class="toast"><div class="ic" style="background:rgba(255,138,61,.15)">⏰</div><div><b>Relance prévue</b><span>Team Aurora × Kazu, aujourd'hui à 18 h</span></div><div class="prog"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="idea" id="idea8">
+    <div class="idea-head"><div class="num">8</div><div>
+      <h2>Version mobile : barre d'onglets en bas, glisser pour agir, panneau d'actions</h2>
+      <p>Le site est déjà installable sur l'écran d'accueil. Sur téléphone, on peut aller plus loin : une barre d'onglets en bas, accessible au pouce, un geste de glissement sur une ligne pour noter ou archiver, et un bouton ＋ qui ouvre un panneau d'actions rapides.</p>
+      <div class="tags"><span class="tag d">Design</span><span class="tag f">Fonctionnalité</span><span class="tag a">Animation</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="phones">
+        <div>
+          <div class="phone"><div class="screen"><div class="notch"></div>
+            <div class="m-head"><h5>Joueurs</h5><div class="ic-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a9aab" stroke-width="2"><path d="M3 6h18M6 12h12M10 18h4"/></svg></div></div>
+            <div class="m-search">🔍 Rechercher un joueur…</div>
+            <div class="m-list">
+              <div class="m-item"><div class="inner"><span class="mini-av">NX</span><div><div class="nm">Nyxen</div><div class="sb">Vortex · juin 2027</div></div><div class="pr">#18<small class="win">▲ 4</small></div></div></div>
+              <div class="m-item swiped"><div class="m-actions"><div style="background:#a259ff">📝<br>Note</div><div style="background:#ff5252">🗄<br>Archiver</div></div><div class="inner"><span class="mini-av" style="background:linear-gradient(135deg,#ff8a3d,#ff3ea5)">KZ</span><div><div class="nm">Kazu</div><div class="sb" style="color:#ff5252">J-23</div></div><div class="pr">#203<small style="color:#ff5252">▼ 12</small></div></div></div>
+              <div class="m-item"><div class="inner"><span class="mini-av" style="background:linear-gradient(135deg,#22d3ee,#39ff84)">VT</span><div><div class="nm">Volta</div><div class="sb">Zenith · J-74</div></div><div class="pr">#97<small class="win">▲ 41</small></div></div></div>
+              <div class="m-item"><div class="inner"><span class="mini-av" style="background:linear-gradient(135deg,#39ff84,#22d3ee)">LO</span><div><div class="nm">Lorento</div><div class="sb">Helix · nouveau</div></div><div class="pr">#640<small class="win">▲ 88</small></div></div></div>
+              <div class="m-item"><div class="inner"><span class="mini-av">RK</span><div><div class="nm">Riko</div><div class="sb">Free agent</div></div><div class="pr">#412<small style="color:#9a9aab">=</small></div></div></div>
+            </div>
+            <div class="tabbar">
+              <div class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Accueil</div>
+              <div class="t on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Joueurs</div>
+              <div class="fab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Données</div>
+              <div class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Agenda</div>
+            </div>
+          </div></div>
+          <div class="phone-cap">Glisser une ligne vers la gauche pour noter ou archiver</div>
+        </div>
+        <div>
+          <div class="phone"><div class="screen"><div class="notch"></div>
+            <div class="m-head"><h5>Accueil</h5><div class="ic-btn">🔔</div></div>
+            <div style="padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div class="kpi" style="padding:12px"><div class="lbl">Gains</div><div class="v" style="font-size:22px">148k€</div></div>
+              <div class="kpi" style="padding:12px"><div class="lbl">PR moyen</div><div class="v" style="font-size:22px">#164</div></div>
+            </div>
+            <div class="dim"></div>
+            <div class="sheet"><div class="grab"></div>
+              <div style="font-weight:800;font-size:17px">Action rapide</div>
+              <div style="font-size:12px;color:#9a9aab;margin-top:2px">Que veux-tu ajouter ?</div>
+              <div class="qa">
+                <div><span>👤</span>Nouveau joueur</div>
+                <div><span>📈</span>Saisir un PR</div>
+                <div><span>🤝</span>Nouvelle négo</div>
+                <div><span>📝</span>Note rapide</div>
+                <div><span>🏆</span>Résultat de cup</div>
+                <div><span>📅</span>Événement</div>
+              </div>
+            </div>
+          </div></div>
+          <div class="phone-cap">Le bouton ＋ ouvre un panneau qui remonte du bas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="idea" id="idea9">
+    <div class="idea-head"><div class="num">9</div><div>
+      <h2>Transitions fluides entre les onglets</h2>
+      <p>La pastille de l'onglet actif glisse d'un onglet à l'autre au lieu de sauter. Pendant le chargement, des blocs gris scintillants remplacent le contenu, puis les cartes apparaissent l'une après l'autre en montant légèrement.</p>
+      <div class="tags"><span class="tag a">Animation</span></div>
+    </div></div>
+    <div class="stage">
+      <div class="frames">
+        <div class="frame"><div class="cap"><b>①</b> Clic sur « Données »</div>
+          <div class="tabs"><div class="ind" style="left:4px;width:calc(33.3% - 4px)"></div><span class="on">Joueurs</span><span>Données</span><span>Notes</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;opacity:.5">
+            <div class="fake-card"><span class="mini-av">NX</span><div style="flex:1"><div style="font-size:12px;font-weight:700">Nyxen</div><div style="font-size:11px;color:#5f5f70">PR #18</div></div></div>
+            <div class="fake-card"><span class="mini-av">VT</span><div style="flex:1"><div style="font-size:12px;font-weight:700">Volta</div><div style="font-size:11px;color:#5f5f70">PR #97</div></div></div>
+            <div class="fake-card"><span class="mini-av">KZ</span><div style="flex:1"><div style="font-size:12px;font-weight:700">Kazu</div><div style="font-size:11px;color:#5f5f70">PR #203</div></div></div>
+          </div>
+        </div>
+        <div class="frame"><div class="cap"><b>②</b> La pastille glisse, blocs de chargement</div>
+          <div class="tabs"><div class="motion-trail" style="left:12%;width:30%"></div><div class="ind" style="left:30%;width:calc(36% - 4px)"></div><span>Joueurs</span><span class="on">Données</span><span>Notes</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+            <div class="fake-card"><div class="sk" style="width:26px;height:26px"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="sk" style="height:10px;width:60%"></div><div class="sk" style="height:8px;width:35%"></div></div></div>
+            <div class="fake-card"><div class="sk" style="width:26px;height:26px"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="sk" style="height:10px;width:50%"></div><div class="sk" style="height:8px;width:40%"></div></div></div>
+            <div class="fake-card"><div class="sk" style="width:26px;height:26px"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="sk" style="height:10px;width:66%"></div><div class="sk" style="height:8px;width:30%"></div></div></div>
+          </div>
+        </div>
+        <div class="frame"><div class="cap"><b>③</b> Les cartes apparaissent l'une après l'autre</div>
+          <div class="tabs"><div class="ind" style="left:calc(33.3% + 2px);width:calc(33.3% - 4px)"></div><span>Joueurs</span><span class="on">Données</span><span>Notes</span></div>
+          <div class="stagger" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+            <div class="fake-card"><span style="font-size:18px">📈</span><div style="flex:1"><div style="font-size:12px;font-weight:700">PR Nyxen · 2 déc.</div><div style="font-size:11px;color:#39ff84">#18 (+4)</div></div></div>
+            <div class="fake-card"><span style="font-size:18px">🏆</span><div style="flex:1"><div style="font-size:12px;font-weight:700">Cash Cup EU</div><div style="font-size:11px;color:#ffd23d">Nyxen 1er · 3 000 €</div></div></div>
+            <div class="fake-card"><span style="font-size:18px">📈</span><div style="flex:1"><div style="font-size:12px;font-weight:700">PR Volta · 1 déc.</div><div style="font-size:11px;color:#39ff84">#97 (+41)</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Confettis (idée 7)
+  (function () {
+    const box = document.getElementById('confetti');
+    const colors = ['#a259ff', '#ff3ea5', '#22d3ee', '#39ff84', '#ffd23d', '#ff8a3d'];
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement('i');
+      c.style.left = (Math.random() * 100) + '%';
+      c.style.top = (Math.random() * 60 - 10) + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+      c.style.animationDelay = (-Math.random() * 3.2) + 's';
+      c.style.animationDuration = (2.6 + Math.random() * 1.6) + 's';
+      if (i % 3 === 0) { c.style.width = '7px'; c.style.height = '7px'; c.style.borderRadius = '50%'; }
+      box.appendChild(c);
+    }
+  })();
+
+  // Effet 3D + reflet au survol (idée 1)
+  document.querySelectorAll('.pcard').forEach(card => {
+    const base = card.style.transform;
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = 'rotateY(' + ((x - .5) * 24) + 'deg) rotateX(' + ((.5 - y) * 24) + 'deg) scale(1.05)';
+      card.style.setProperty('--sx', (x * 100) + '%');
+      card.style.setProperty('--sy', (y * 100) + '%');
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = base; });
+  });
+
+  // Compteurs animés (idée 2)
+  if (!location.hash.includes('static')) {
+    document.querySelectorAll('.count').forEach(el => {
+      const to = +el.dataset.to, t0 = performance.now(), dur = 1400;
+      (function tick(t) {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(to * e);
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+name: Notifications téléphone
+
+on:
+  schedule:
+    - cron: '7 * * * *'   # toutes les heures (GitHub peut décaler de quelques minutes)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notifications
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+      - run: node .github/scripts/notifications.mjs
+        env:
+          SUPABASE_URL: https://bwbcmjcdveiejpktzaxm.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VAPID_PUBLIC_KEY: BKvNZlVHk1darjyktstYME4gabTNi5nmjxPvT4vgGfU3kSE62KBi75pCJ5b2AeuyHia1EWCHNaH_yPNEWl7QNYM
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
